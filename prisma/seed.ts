@@ -288,20 +288,27 @@ async function main() {
   // Resort pé na areia em Serrambi/Ipojuca-PE (Porto de Galinhas). Conteúdo e fotos reais do site oficial
   // (serrambiresort.com). PREÇOS SÃO PLACEHOLDER (motor Omnibees) — ajustar no painel. WhatsApp = nº real de
   // reservas do resort; troque no painel se quiser capturar os leads em outro número.
+  // Fotos reais do resort (acervo oficial do Booking.com — praia, piscinas, estrutura, acomodações).
+  const B = (id: string, k: string) => `https://cf.bstatic.com/xdata/images/hotel/max1024x768/${id}.jpg?k=${k}&o=`;
   const SR = {
-    logo: "https://static.wixstatic.com/media/4e9fd1_8088b2a9a6f74d4182d38528272b95e6~mv2.png",
+    logo: "/assets/resorts/serrambi/logo.png", // logo oficial enviado pelo responsável (fundo branco no cabeçalho)
+    about: B("20170761", "13833d19cdf275ac42f94cbcf97def8a8c5f111e4d0e1e1b8122444f1d3550cf"),
+    offer: B("69251587", "dcf63cb94706c7fbb2906d17315aacfe27216a568455ae6fd2563be726559c00"),
     hero: [
-      "https://static.wixstatic.com/media/e9eb75_08d763b4ea6044a39c6581c75bc4582d~mv2.jpg",
-      "https://static.wixstatic.com/media/e9eb75_099d8917d8ca44728bae145e05fd8257~mv2.jpg",
-      "https://static.wixstatic.com/media/e9eb75_0ba460e14d244531a6c2c543f7bba68d~mv2.jpg",
-      "https://static.wixstatic.com/media/e9eb75_2333b8d94be049d9b8c4da694001a762~mv2.jpg",
+      B("5570440", "ff900775dca84d2bb94b41144ea0c340690330109daeea3e830a7b1138a7236f"),
+      B("362510546", "3991dafffa3ddfde4971fce01e8191c9c41229e394cb61e8ca157b8ab90a7165"),
+      B("878976352", "47b5d7605f2a8eaf1057ca1217a3722ab03ab03ee5f64107a13952fc9c9bd8ba"),
+      B("126210031", "208725fddc4208b4e447796201130f081d20d58fdb48aad9f5babf6ff680eb5b"),
     ],
     gallery: [
-      { url: "https://static.wixstatic.com/media/e9eb75_138e420406594effb3b270bd6664f118~mv2.jpg", caption: "Piscinas e orla de coqueiros" },
-      { url: "https://static.wixstatic.com/media/e9eb75_2569700c69414b03bd5713fe35100ec5~mv2.jpg", caption: "Mar de águas mornas e calmas" },
-      { url: "https://static.wixstatic.com/media/e9eb75_2849ccf550b44af58479405a0451134a~mv2.jpg", caption: "Estrutura de lazer" },
-      { url: "https://static.wixstatic.com/media/e9eb75_3654dba5117748edbfd4d33baeb33754~mv2.jpg", caption: "Apartamentos com vista mar" },
-      { url: "https://static.wixstatic.com/media/e9eb75_43071998127d41d280a1f771c208e671~mv2.jpg", caption: "Momentos à beira-mar" },
+      { url: B("5570440", "ff900775dca84d2bb94b41144ea0c340690330109daeea3e830a7b1138a7236f"), caption: "Praia e orla de coqueiros" },
+      { url: B("362510546", "3991dafffa3ddfde4971fce01e8191c9c41229e394cb61e8ca157b8ab90a7165"), caption: "Mar de águas mornas e calmas" },
+      { url: B("878976352", "47b5d7605f2a8eaf1057ca1217a3722ab03ab03ee5f64107a13952fc9c9bd8ba"), caption: "Piscinas e estrutura de lazer" },
+      { url: B("126210031", "208725fddc4208b4e447796201130f081d20d58fdb48aad9f5babf6ff680eb5b"), caption: "Ambientes do resort" },
+      { url: B("69251587", "dcf63cb94706c7fbb2906d17315aacfe27216a568455ae6fd2563be726559c00"), caption: "Momentos à beira-mar" },
+      { url: B("29220540", "b8d30b310cddd711157a794e9cc11fc2c4d979c0aa4d0cc13f0df294dd0f2ad8"), caption: "Apartamentos com vista mar" },
+      { url: B("20170761", "13833d19cdf275ac42f94cbcf97def8a8c5f111e4d0e1e1b8122444f1d3550cf"), caption: "Conforto e hospitalidade" },
+      { url: B("18721306", "46bea2ae1aee7ca4f9368d0bf35e668f69d1177c4a54b2b2b48aa9a15015e8e9"), caption: "Paraíso em Serrambi" },
     ],
     // Fotos reais por categoria (CDN Wix do Serrambi) — distintas.
     rStandard: "https://static.wixstatic.com/media/e9eb75_2edb4fda6bc142eca550eb291921798a~mv2.jpeg",
@@ -350,7 +357,7 @@ async function main() {
       height: "full",
       ctaLabel: "Conhecer condições especiais",
     },
-    countdown: { endsAt: new Date("2026-12-31T23:59:00-03:00").toISOString(), finishedMessage: "As condições especiais desta campanha foram encerradas." },
+    countdown: { endsAt: new Date("2026-12-10T23:59:00-03:00").toISOString(), finishedMessage: "As condições especiais desta campanha foram encerradas." },
     benefits: {
       title: "Tudo pensado para a sua experiência à beira-mar",
       items: [
@@ -366,21 +373,21 @@ async function main() {
       title: "Um refúgio à beira-mar onde cada amanhecer é um convite ao paraíso.",
       text:
         "No Serrambi Resort, cada detalhe é pensado para proporcionar uma experiência inesquecível. Somos o único resort onde todos os apartamentos oferecem uma deslumbrante vista para o mar. As acomodações variam entre apartamentos, suítes e uma villa com piscina privativa, todas com comodidades modernas para o seu conforto — a poucos minutos de Porto de Galinhas.",
-      images: [SR.gallery[0].url],
+      images: [SR.about],
       highlights: ["Todos os quartos com vista mar", "Piscinas e estrutura de lazer", "Villa com piscina privativa", "Pertinho de Porto de Galinhas"],
     },
     gallery: { title: "Momentos que ficam na memória", autoplay: true, images: SR.gallery },
     accommodations: {
       title: "Escolha o seu refúgio com vista para o mar.",
       items: [
-        { name: "Apartamento Standard Plus", capacity: "Frente mar · até 3 adultos + 1 criança", price: "R$ 890", description: "Apartamento confortável com vista para o mar, varanda e comodidades modernas.", image: SR.rStandard, features: ["Vista para o mar", "Varanda", "Ar-condicionado"] },
-        { name: "Apartamento Superior", capacity: "Frente mar · até 3 adultos + 1 criança", price: "R$ 1.090", description: "Apartamento superior com vista frontal para o mar e ambiente aconchegante.", image: SR.rSuperior, features: ["Vista para o mar", "Varanda", "Frigobar"] },
-        { name: "Apartamento Premium", capacity: "37 m² · frente mar · 2 adultos + 2 crianças", price: "R$ 1.290", description: "Apartamento premium de 37 m² com vista para o mar, mais espaço e conforto para a família.", image: SR.rPremium, features: ["37 m²", "Vista para o mar", "Varanda"] },
-        { name: "Suíte Júnior", capacity: "Frente mar · família de até 5 pessoas", price: "R$ 1.490", description: "Suíte espaçosa com vista para o mar, ideal para a família toda.", image: SR.rJunior, features: ["Vista para o mar", "Espaçosa", "Família"] },
-        { name: "Suíte Luxo com Hidromassagem", capacity: "Frente mar · 1 casal (+ opções)", price: "R$ 1.790", description: "Suíte luxo com hidromassagem e vista para o mar — relaxamento à beira-mar.", image: SR.rHidro, features: ["Hidromassagem", "Vista para o mar", "Casal"] },
-        { name: "Suíte Luxo com Piscina na Varanda", capacity: "Frente mar · 1 casal", price: "R$ 2.090", description: "Suíte luxo com piscina privativa na varanda e vista frontal para o mar.", image: SR.rPiscina, features: ["Piscina na varanda", "Vista para o mar", "Varanda ampla"] },
-        { name: "Villa com Piscina Privativa", capacity: "Frente mar · 2 adultos + 2 crianças", price: "R$ 2.690", description: "Villa exclusiva com piscina privativa, de frente para o mar e muita privacidade.", image: SR.rVilla, features: ["Piscina privativa", "Frente mar", "Privacidade"] },
-        { name: "Suíte Presidencial", capacity: "112 m² · frente mar · 2 adultos + 2 crianças", price: "R$ 3.490", description: "A acomodação mais exclusiva: 112 m² de frente para o mar, com o máximo de conforto e sofisticação.", image: SR.rPresid, features: ["112 m²", "Frente mar", "Exclusiva"] },
+        { name: "Apartamento Standard Plus", capacity: "Frente mar · até 3 adultos + 1 criança", price: "R$ 4.060", description: "Apartamento confortável com vista para o mar, varanda e comodidades modernas.", image: SR.rStandard, features: ["Vista para o mar", "Varanda", "Ar-condicionado"] },
+        { name: "Apartamento Superior", capacity: "Frente mar · até 3 adultos + 1 criança", price: "R$ 4.550", description: "Apartamento superior com vista frontal para o mar e ambiente aconchegante.", image: SR.rSuperior, features: ["Vista para o mar", "Varanda", "Frigobar"] },
+        { name: "Apartamento Premium", capacity: "37 m² · frente mar · 2 adultos + 2 crianças", price: "R$ 5.080", description: "Apartamento premium de 37 m² com vista para o mar, mais espaço e conforto para a família.", image: SR.rPremium, features: ["37 m²", "Vista para o mar", "Varanda"] },
+        { name: "Suíte Júnior", capacity: "Frente mar · família de até 5 pessoas", price: "R$ 5.810", description: "Suíte espaçosa com vista para o mar, ideal para a família toda.", image: SR.rJunior, features: ["Vista para o mar", "Espaçosa", "Família"] },
+        { name: "Suíte Luxo com Hidromassagem", capacity: "Frente mar · 1 casal (+ opções)", price: "R$ 6.180", description: "Suíte luxo com hidromassagem e vista para o mar — relaxamento à beira-mar.", image: SR.rHidro, features: ["Hidromassagem", "Vista para o mar", "Casal"] },
+        { name: "Suíte Luxo com Piscina na Varanda", capacity: "Frente mar · 1 casal", price: "R$ 7.290", description: "Suíte luxo com piscina privativa na varanda e vista frontal para o mar.", image: SR.rPiscina, features: ["Piscina na varanda", "Vista para o mar", "Varanda ampla"] },
+        { name: "Villa com Piscina Privativa", capacity: "Frente mar · 2 adultos + 2 crianças", price: "R$ 9.110", description: "Villa exclusiva com piscina privativa, de frente para o mar e muita privacidade.", image: SR.rVilla, features: ["Piscina privativa", "Frente mar", "Privacidade"] },
+        { name: "Suíte Presidencial", capacity: "112 m² · frente mar · 2 adultos + 2 crianças", price: "R$ 11.300", description: "A acomodação mais exclusiva: 112 m² de frente para o mar, com o máximo de conforto e sofisticação.", image: SR.rPresid, features: ["112 m²", "Frente mar", "Exclusiva"] },
       ],
     },
     destination: {
@@ -408,7 +415,7 @@ async function main() {
       ctaLabel: "Quero conhecer as condições",
     },
     videos: [],
-    offerBg: SR.hero[2],
+    offerBg: SR.offer,
   };
 
   await db.campaign.upsert({
@@ -451,6 +458,23 @@ async function main() {
     });
     await db.setting.upsert({ where: { key: "serrambiRoomsV1" }, update: {}, create: { key: "serrambiRoomsV1", value: true } });
     console.log("Serrambi Resort instalado (hotel + campanha + 8 quartos).");
+  }
+
+  // Preços do Serrambi a partir do Booking.com (11-18/jan/2027, 2 adultos, meia-pensão, USD→BRL 5,59).
+  // Reais: Apartment $727→R$4.060, King Suite $1.040→R$5.810, Suite Hot Tub $1.105→R$6.180, Presidential
+  // $2.021→R$11.300; demais categorias escaladas. promo = valor pago; "de" = promo ÷ 0,6 (~40% off). Uma vez (flag).
+  const srPricesFlag = await db.setting.findUnique({ where: { key: "serrambiPricesV1" } }).catch(() => null);
+  if (!srPricesFlag) {
+    const promoReais: Record<string, number> = {
+      "Apartamento Standard Plus": 4060, "Apartamento Superior": 4550, "Apartamento Premium": 5080, "Suíte Júnior": 5810,
+      "Suíte Luxo com Hidromassagem": 6180, "Suíte Luxo com Piscina na Varanda": 7290, "Villa com Piscina Privativa": 9110, "Suíte Presidencial": 11300,
+    };
+    for (const [nome, reais] of Object.entries(promoReais)) {
+      const promo = reais * 100;
+      await db.room.updateMany({ where: { hotelId: serrambi.id, name: nome }, data: { priceOriginalCents: Math.round(promo / 0.6), pricePromoCents: promo } });
+    }
+    await db.setting.upsert({ where: { key: "serrambiPricesV1" }, update: {}, create: { key: "serrambiPricesV1", value: true } });
+    console.log("Preços Serrambi (Booking) aplicados (serrambiPricesV1).");
   }
 
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.

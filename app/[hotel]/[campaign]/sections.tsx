@@ -100,7 +100,7 @@ export function Hero({
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 pb-8 text-center">
         <Reveal>
           <div className="flex flex-col items-center gap-4">
-            <Martini className="size-8 drop-shadow" style={{ color: accent }} />
+            <Sun className="size-8 drop-shadow" style={{ color: accent }} />
             <h1 className="mx-auto max-w-[15ch] text-balance font-display text-4xl font-semibold leading-[1.08] drop-shadow-lg sm:text-6xl sm:leading-[1.05] lg:text-7xl">
               {data.title}
             </h1>
