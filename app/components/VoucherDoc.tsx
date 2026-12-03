@@ -3,7 +3,7 @@
 import { centsToBRL, maskCpf } from "@/app/lib/reservation";
 import { formatIsoDate } from "@/app/lib/format";
 import { normalizeReservation } from "@/app/lib/content";
-import { AuthSeal } from "./AuthSeal";
+import { AuthSeal, PrintSeal } from "./AuthSeal";
 
 type RawReservation = {
   code: string; guestName: string; guestCpf?: string | null; guestPhone?: string | null; guestEmail?: string | null;
@@ -101,7 +101,7 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr }: { r: VoucherData; c
   const meal = r.mealPlan || "Café da manhã e jantar, conforme as condições da categoria e tarifa contratada.";
   const pay = r.paymentMethod || "PIX";
   return (
-    <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-[#fcfaf5] shadow-sm print:border-0 print:shadow-none">
+    <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-[#fcfaf5] shadow-sm print:max-w-full print:rounded-none print:border-0 print:text-[11px] print:shadow-none">
       {/* Cabeçalho verde */}
       <header className="relative overflow-hidden bg-gradient-to-r from-[#0f3a33] to-[#1c4d44] px-6 py-5 sm:px-8">
         <span className="pointer-events-none absolute -right-10 -top-16 size-48 rounded-full border-[6px] border-[#a58a64]/25" />
@@ -162,19 +162,35 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr }: { r: VoucherData; c
           </div>
         </section>
 
-        {/* Hóspede principal */}
-        <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
-          <SectionTitle>Hóspede principal</SectionTitle>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Nome completo" value={r.guestName} />
-            <Field label="CPF" value={maskCpf(r.guestCpf) || "Não informado"} />
-            <Field label="E-mail" value={r.guestEmail} />
-            <Field label="Telefone" value={r.guestPhone} />
-          </div>
-        </section>
+        {/* Hóspede principal + Valores lado a lado (compacta o PDF) */}
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 print:mt-3">
+          <section className="rounded-xl border border-slate-200 bg-white p-4">
+            <SectionTitle>Hóspede principal</SectionTitle>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Nome completo" value={r.guestName} />
+              <Field label="CPF" value={maskCpf(r.guestCpf) || "Não informado"} />
+              <Field label="E-mail" value={r.guestEmail} />
+              <Field label="Telefone" value={r.guestPhone} />
+            </div>
+          </section>
+
+          {/* Valores e pagamento */}
+          <section className="rounded-xl border border-slate-200 bg-white p-4">
+            <SectionTitle>Valores e pagamento</SectionTitle>
+            <div className="rounded-lg border border-slate-200 p-4 text-sm">
+              <div className="flex justify-between py-1"><span className="text-slate-500">Valor da hospedagem</span><span className="font-semibold tabular-nums">{centsToBRL(r.totalPromoCents)}</span></div>
+              <div className="flex justify-between py-1"><span className="text-slate-500">Valor pago</span><span className="font-semibold tabular-nums">{confirmed ? centsToBRL(r.totalPromoCents) : "R$ 0,00"}</span></div>
+              <div className="flex justify-between border-t border-slate-100 py-1 pt-2"><span className="text-slate-500">Saldo restante</span><span className="font-semibold tabular-nums">{confirmed ? "R$ 0,00" : "A definir"}</span></div>
+            </div>
+            <div className={`mt-3 rounded-lg p-3 text-sm ${confirmed ? "bg-green-50" : "bg-amber-50"}`}>
+              <p className={`font-bold ${confirmed ? "text-green-700" : "text-amber-700"}`}>{confirmed ? "Pago integralmente" : "Aguardando pagamento"}</p>
+              <p className="mt-0.5 text-slate-600">Forma de pagamento: <strong>{pay}</strong>{r.discountPercent ? ` · desconto ${r.discountPercent}%` : ""}</p>
+            </div>
+          </section>
+        </div>
 
         {/* Acomodação + plano de alimentação */}
-        <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+        <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4 print:mt-3">
           <SectionTitle>Acomodação e plano de alimentação</SectionTitle>
           <div className="grid gap-4 sm:grid-cols-[1.4fr_1fr]">
             <div className="flex gap-4">
@@ -197,27 +213,8 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr }: { r: VoucherData; c
           </div>
         </section>
 
-        {/* Valores e pagamento */}
-        <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
-          <SectionTitle>Valores e pagamento</SectionTitle>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-slate-200 p-4 text-sm">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Resumo financeiro</p>
-              <div className="flex justify-between py-1"><span className="text-slate-500">Valor da hospedagem</span><span className="font-semibold tabular-nums">{centsToBRL(r.totalPromoCents)}</span></div>
-              <div className="flex justify-between py-1"><span className="text-slate-500">Valor pago</span><span className="font-semibold tabular-nums">{confirmed ? centsToBRL(r.totalPromoCents) : "R$ 0,00"}</span></div>
-              <div className="flex justify-between border-t border-slate-100 py-1 pt-2"><span className="text-slate-500">Saldo restante</span><span className="font-semibold tabular-nums">{confirmed ? "R$ 0,00" : "A definir"}</span></div>
-            </div>
-            <div className={`rounded-lg p-4 text-sm ${confirmed ? "bg-green-50" : "bg-amber-50"}`}>
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Status do pagamento</p>
-              <p className={`text-lg font-bold ${confirmed ? "text-green-700" : "text-amber-700"}`}>{confirmed ? "Pago integralmente" : "Aguardando pagamento"}</p>
-              <p className="mt-1 text-slate-600">Forma de pagamento: <strong>{pay}</strong></p>
-              {r.discountPercent ? <p className="mt-1 text-xs text-slate-500">Desconto aplicado: {r.discountPercent}%</p> : null}
-            </div>
-          </div>
-        </section>
-
         {/* Informações + selo */}
-        <section className="mt-5 flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mt-5 flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-4 print:mt-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 flex-1">
             <SectionTitle>Informações importantes</SectionTitle>
             <ul className="space-y-1 text-xs text-slate-500">
@@ -229,7 +226,8 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr }: { r: VoucherData; c
           </div>
           {confirmed && (
             <div className="flex flex-col items-center gap-2">
-              <AuthSeal code={r.code} />
+              <div className="print:hidden"><AuthSeal code={r.code} /></div>
+              <div className="hidden print:block"><PrintSeal code={r.code} date={formatIsoDate(r.checkIn)} /></div>
               <p className="text-[9px] uppercase tracking-wide text-slate-400">Autenticidade · {r.code}</p>
             </div>
           )}

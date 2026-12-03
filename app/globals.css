@@ -190,6 +190,8 @@ h3 {
   background: linear-gradient(118deg, transparent 36%, rgba(255,255,255,.85) 49%, transparent 62%);
   mix-blend-mode: screen; animation: holo-sheen 3.4s ease-in-out infinite; }
 @keyframes holo-sheen { 0%, 100% { transform: translateX(-36%); opacity: 0; } 46% { opacity: .95; } 50% { transform: translateX(36%); opacity: .95; } 54% { opacity: 0; } }
+/* Carimbo de impressão: garante que as cores sólidas saiam no PDF. */
+.print-seal svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media print {
   .holo-seal__bg, .holo-seal__mesh, .holo-seal__num, .holo-seal__mini, .holo-seal__sheen { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .holo-seal__sheen { animation: none; }
