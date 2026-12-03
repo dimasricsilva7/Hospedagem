@@ -284,6 +284,175 @@ async function main() {
     console.log("Desconto da campanha ajustado para 46% (discount46V1).");
   }
 
+  // ─────────────────────────────── SERRAMBI RESORT ───────────────────────────────
+  // Resort pé na areia em Serrambi/Ipojuca-PE (Porto de Galinhas). Conteúdo e fotos reais do site oficial
+  // (serrambiresort.com). PREÇOS SÃO PLACEHOLDER (motor Omnibees) — ajustar no painel. WhatsApp = nº real de
+  // reservas do resort; troque no painel se quiser capturar os leads em outro número.
+  const SR = {
+    logo: "https://static.wixstatic.com/media/4e9fd1_8088b2a9a6f74d4182d38528272b95e6~mv2.png",
+    hero: [
+      "https://static.wixstatic.com/media/e9eb75_08d763b4ea6044a39c6581c75bc4582d~mv2.jpg",
+      "https://static.wixstatic.com/media/e9eb75_099d8917d8ca44728bae145e05fd8257~mv2.jpg",
+      "https://static.wixstatic.com/media/e9eb75_0ba460e14d244531a6c2c543f7bba68d~mv2.jpg",
+      "https://static.wixstatic.com/media/e9eb75_2333b8d94be049d9b8c4da694001a762~mv2.jpg",
+    ],
+    gallery: [
+      { url: "https://static.wixstatic.com/media/e9eb75_138e420406594effb3b270bd6664f118~mv2.jpg", caption: "Piscinas e orla de coqueiros" },
+      { url: "https://static.wixstatic.com/media/e9eb75_2569700c69414b03bd5713fe35100ec5~mv2.jpg", caption: "Mar de águas mornas e calmas" },
+      { url: "https://static.wixstatic.com/media/e9eb75_2849ccf550b44af58479405a0451134a~mv2.jpg", caption: "Estrutura de lazer" },
+      { url: "https://static.wixstatic.com/media/e9eb75_3654dba5117748edbfd4d33baeb33754~mv2.jpg", caption: "Apartamentos com vista mar" },
+      { url: "https://static.wixstatic.com/media/e9eb75_43071998127d41d280a1f771c208e671~mv2.jpg", caption: "Momentos à beira-mar" },
+    ],
+    // Fotos reais por categoria (CDN Wix do Serrambi) — distintas.
+    rStandard: "https://static.wixstatic.com/media/e9eb75_2edb4fda6bc142eca550eb291921798a~mv2.jpeg",
+    rSuperior: "https://static.wixstatic.com/media/4e9fd1_95be7536c0e04e7b9710c23d7286ce23~mv2.png",
+    rPremium: "https://static.wixstatic.com/media/e9eb75_c5cdbc051c62413ba0d1b2c1ab52a4ae~mv2.jpg",
+    rJunior: "https://static.wixstatic.com/media/e9eb75_17bff9ac48b24dc5a8761e2008f7d12e~mv2.jpg",
+    rHidro: "https://static.wixstatic.com/media/e9eb75_566952ac9eb54d718c990207ab3c59d6~mv2.jpg",
+    rPiscina: "https://static.wixstatic.com/media/e9eb75_529c2e141f44470fa185df4f0c44695a~mv2.jpg",
+    rVilla: "https://static.wixstatic.com/media/e9eb75_790be8d0e0e34b1488dc82423eb36652~mv2.jpeg",
+    rPresid: "https://static.wixstatic.com/media/4e9fd1_d81b635416174771beb98d5c6dc3385d~mv2.png",
+  };
+  const serrambi = await db.hotel.upsert({
+    where: { slug: "serrambi-resort" },
+    update: { name: "Serrambi Resort", shortCode: "SERRAMBI", primaryColor: "#0e5666", secondaryColor: "#cfa24e", city: "Serrambi · Ipojuca — Pernambuco", logoUrl: SR.logo },
+    create: {
+      name: "Serrambi Resort",
+      slug: "serrambi-resort",
+      shortCode: "SERRAMBI",
+      description: "Resort pé na areia em Serrambi, Ipojuca — onde todos os apartamentos têm vista para o mar.",
+      logoUrl: SR.logo,
+      primaryColor: "#0e5666",
+      secondaryColor: "#cfa24e",
+      whatsapp: "5581994211561", // nº real de reservas do Serrambi — troque no painel se quiser outro
+      email: null,
+      city: "Serrambi · Ipojuca — Pernambuco",
+      isActive: true,
+    },
+  });
+
+  const serrambiContent: CampaignContent = {
+    ...defaultContent(),
+    theme: { brand: "#0e5666", accent: "#cfa24e" },
+    order: ["promo", "hero", "countdown", "about", "benefits", "gallery", "accommodations", "destination", "form", "finalCta", "faq"],
+    promo: { text: "SERRAMBI RESORT — temporada com condições especiais. Todos os quartos com vista para o mar.", cta: "Ver condições", ctaHref: "#form" },
+    hero: {
+      kicker: "SERRAMBI RESORT · PORTO DE GALINHAS · PERNAMBUCO",
+      title: "O paraíso existe, e tem vista para o mar",
+      subtitle:
+        "Pé na areia em Serrambi, Ipojuca. O único resort onde todos os apartamentos têm vista para o mar — piscinas, gastronomia e o som das ondas do seu quarto, a poucos minutos de Porto de Galinhas.",
+      offer: "Condições especiais de hospedagem",
+      images: SR.hero,
+      bgDesktop: SR.hero[0],
+      bgMobile: SR.hero[0],
+      overlay: 0.45,
+      align: "center",
+      height: "full",
+      ctaLabel: "Conhecer condições especiais",
+    },
+    countdown: { endsAt: new Date("2026-12-31T23:59:00-03:00").toISOString(), finishedMessage: "As condições especiais desta campanha foram encerradas." },
+    benefits: {
+      title: "Tudo pensado para a sua experiência à beira-mar",
+      items: [
+        { icon: "mar praia", title: "Todos com vista mar" },
+        { icon: "piscina estrutura", title: "Piscinas e lazer" },
+        { icon: "gastronomia", title: "Gastronomia" },
+        { icon: "destino paraíso", title: "Pé na areia" },
+        { icon: "spa bem-estar", title: "Bem-estar" },
+        { icon: "atendimento", title: "Atendimento dedicado" },
+      ],
+    },
+    about: {
+      title: "Um refúgio à beira-mar onde cada amanhecer é um convite ao paraíso.",
+      text:
+        "No Serrambi Resort, cada detalhe é pensado para proporcionar uma experiência inesquecível. Somos o único resort onde todos os apartamentos oferecem uma deslumbrante vista para o mar. As acomodações variam entre apartamentos, suítes e uma villa com piscina privativa, todas com comodidades modernas para o seu conforto — a poucos minutos de Porto de Galinhas.",
+      images: [SR.gallery[0].url],
+      highlights: ["Todos os quartos com vista mar", "Piscinas e estrutura de lazer", "Villa com piscina privativa", "Pertinho de Porto de Galinhas"],
+    },
+    gallery: { title: "Momentos que ficam na memória", autoplay: true, images: SR.gallery },
+    accommodations: {
+      title: "Escolha o seu refúgio com vista para o mar.",
+      items: [
+        { name: "Apartamento Standard Plus", capacity: "Frente mar · até 3 adultos + 1 criança", price: "R$ 890", description: "Apartamento confortável com vista para o mar, varanda e comodidades modernas.", image: SR.rStandard, features: ["Vista para o mar", "Varanda", "Ar-condicionado"] },
+        { name: "Apartamento Superior", capacity: "Frente mar · até 3 adultos + 1 criança", price: "R$ 1.090", description: "Apartamento superior com vista frontal para o mar e ambiente aconchegante.", image: SR.rSuperior, features: ["Vista para o mar", "Varanda", "Frigobar"] },
+        { name: "Apartamento Premium", capacity: "37 m² · frente mar · 2 adultos + 2 crianças", price: "R$ 1.290", description: "Apartamento premium de 37 m² com vista para o mar, mais espaço e conforto para a família.", image: SR.rPremium, features: ["37 m²", "Vista para o mar", "Varanda"] },
+        { name: "Suíte Júnior", capacity: "Frente mar · família de até 5 pessoas", price: "R$ 1.490", description: "Suíte espaçosa com vista para o mar, ideal para a família toda.", image: SR.rJunior, features: ["Vista para o mar", "Espaçosa", "Família"] },
+        { name: "Suíte Luxo com Hidromassagem", capacity: "Frente mar · 1 casal (+ opções)", price: "R$ 1.790", description: "Suíte luxo com hidromassagem e vista para o mar — relaxamento à beira-mar.", image: SR.rHidro, features: ["Hidromassagem", "Vista para o mar", "Casal"] },
+        { name: "Suíte Luxo com Piscina na Varanda", capacity: "Frente mar · 1 casal", price: "R$ 2.090", description: "Suíte luxo com piscina privativa na varanda e vista frontal para o mar.", image: SR.rPiscina, features: ["Piscina na varanda", "Vista para o mar", "Varanda ampla"] },
+        { name: "Villa com Piscina Privativa", capacity: "Frente mar · 2 adultos + 2 crianças", price: "R$ 2.690", description: "Villa exclusiva com piscina privativa, de frente para o mar e muita privacidade.", image: SR.rVilla, features: ["Piscina privativa", "Frente mar", "Privacidade"] },
+        { name: "Suíte Presidencial", capacity: "112 m² · frente mar · 2 adultos + 2 crianças", price: "R$ 3.490", description: "A acomodação mais exclusiva: 112 m² de frente para o mar, com o máximo de conforto e sofisticação.", image: SR.rPresid, features: ["112 m²", "Frente mar", "Exclusiva"] },
+      ],
+    },
+    destination: {
+      title: "Serrambi: um dos cenários mais bonitos do litoral de Pernambuco",
+      text:
+        "A Praia de Serrambi, em Ipojuca, é conhecida pelas águas mornas e calmas, piscinas naturais e pela orla de coqueiros. Um refúgio tranquilo a poucos minutos de Porto de Galinhas, no litoral sul de Pernambuco.",
+      images: [SR.gallery[1].url],
+      airportDistance: "A cerca de 1h do Aeroporto do Recife",
+      centerDistance: "Pertinho de Porto de Galinhas",
+    },
+    faq: {
+      title: "Perguntas frequentes",
+      items: [
+        { q: "Onde fica o Serrambi Resort?", a: "Na Praia de Serrambi, em Ipojuca, litoral sul de Pernambuco, a poucos minutos de Porto de Galinhas." },
+        { q: "Todos os quartos têm vista para o mar?", a: "Sim. O Serrambi é o único resort onde todos os apartamentos oferecem vista para o mar." },
+        { q: "Quais são as categorias de acomodação?", a: "Apartamentos (Standard Plus, Superior, Premium), Suítes (Júnior, Luxo com Hidromassagem, Luxo com Piscina na Varanda, Presidencial) e Villa com piscina privativa." },
+        { q: "O que está incluído na diária?", a: "As inclusões (café da manhã, meia-pensão e pacotes) variam conforme a tarifa contratada. Confirme as condições no atendimento." },
+        { q: "Como solicito disponibilidade?", a: "Preencha o formulário ou envie sua solicitação pelo WhatsApp. O atendimento verifica a disponibilidade para as suas datas." },
+      ],
+    },
+    finalCta: {
+      title: "Sua viagem dos sonhos começa em Serrambi.",
+      subtitle: "Garanta sua data e viva o paraíso pé na areia, com vista para o mar.",
+      bg: SR.hero[1],
+      ctaLabel: "Quero conhecer as condições",
+    },
+    videos: [],
+    offerBg: SR.hero[2],
+  };
+
+  await db.campaign.upsert({
+    where: { hotelId_slug: { hotelId: serrambi.id, slug: "black-friday" } },
+    update: { content: serrambiContent, status: "PUBLISHED", name: "Black Friday" },
+    create: {
+      hotelId: serrambi.id,
+      name: "Black Friday",
+      slug: "black-friday",
+      status: "PUBLISHED",
+      endsAt: new Date(Date.now() + 30 * 86400_000),
+      timezone: "America/Sao_Paulo",
+      content: serrambiContent,
+      formConfig: defaultFormConfig(),
+      trackingConfig: defaultTracking(),
+      reservationConfig: defaultReservation(),
+    },
+  });
+
+  // Quartos do Serrambi — instala uma vez (flag). Preços PLACEHOLDER (promo = "por"; original ~30% acima).
+  const srRoomsFlag = await db.setting.findUnique({ where: { key: "serrambiRoomsV1" } }).catch(() => null);
+  if (!srRoomsFlag) {
+    await db.reservationRequest.updateMany({ where: { hotelId: serrambi.id }, data: { roomId: null } });
+    await db.room.deleteMany({ where: { hotelId: serrambi.id } });
+    const R = (nome: string, img: string, promo: number, maxA: number, maxC: number, sort: number, beds: string, desc: string, amen: string[], badge: number | null) => ({
+      hotelId: serrambi.id, name: nome, description: desc, mainImage: img, beds, maxAdults: maxA, maxChildren: maxC,
+      priceOriginalCents: Math.round((promo / 0.7) * 100), pricePromoCents: promo * 100, badgeCount: badge, sortOrder: sort, amenities: amen,
+    });
+    await db.room.createMany({
+      data: [
+        R("Apartamento Standard Plus", SR.rStandard, 890, 3, 1, 1, "", "Apartamento confortável com vista para o mar, varanda e comodidades modernas.", ["Vista para o mar", "Varanda", "Ar-condicionado", "Frigobar"], 6),
+        R("Apartamento Superior", SR.rSuperior, 1090, 3, 1, 2, "", "Apartamento superior com vista frontal para o mar e ambiente aconchegante.", ["Vista para o mar", "Varanda", "Frigobar", "TV"], 5),
+        R("Apartamento Premium", SR.rPremium, 1290, 2, 2, 3, "37 m²", "Apartamento premium de 37 m² com vista para o mar, mais espaço e conforto para a família.", ["37 m²", "Vista para o mar", "Varanda", "Ar-condicionado"], 4),
+        R("Suíte Júnior", SR.rJunior, 1490, 4, 1, 4, "", "Suíte espaçosa com vista para o mar, ideal para a família toda.", ["Vista para o mar", "Espaçosa", "Família", "Frigobar"], 4),
+        R("Suíte Luxo com Hidromassagem", SR.rHidro, 1790, 3, 1, 5, "", "Suíte luxo com hidromassagem e vista para o mar — relaxamento à beira-mar.", ["Hidromassagem", "Vista para o mar", "Varanda"], 3),
+        R("Suíte Luxo com Piscina na Varanda", SR.rPiscina, 2090, 2, 0, 6, "", "Suíte luxo com piscina privativa na varanda e vista frontal para o mar.", ["Piscina na varanda", "Vista para o mar", "Varanda ampla"], 3),
+        R("Villa com Piscina Privativa", SR.rVilla, 2690, 2, 2, 7, "Frente mar", "Villa exclusiva com piscina privativa, de frente para o mar e muita privacidade.", ["Piscina privativa", "Frente mar", "Privacidade"], 2),
+        R("Suíte Presidencial", SR.rPresid, 3490, 2, 2, 8, "112 m²", "A acomodação mais exclusiva: 112 m² de frente para o mar, com o máximo de conforto e sofisticação.", ["112 m²", "Frente mar", "Exclusiva"], 2),
+      ],
+    });
+    await db.setting.upsert({ where: { key: "serrambiRoomsV1" }, update: {}, create: { key: "serrambiRoomsV1", value: true } });
+    console.log("Serrambi Resort instalado (hotel + campanha + 8 quartos).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
