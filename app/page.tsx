@@ -1,7 +1,18 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowRight, LayoutDashboard } from "lucide-react";
+import { db } from "@/app/lib/db";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  // Domínio raiz (facasuareserva.online) aponta direto para o resort principal (hotel ativo mais antigo).
+  // Ao cadastrar novos resorts, o primeiro ativo é o destino; cada resort continua acessível em /<slug>.
+  const hotel = await db.hotel
+    .findFirst({ where: { isActive: true }, orderBy: { createdAt: "asc" }, select: { slug: true } })
+    .catch(() => null);
+  if (hotel) redirect(`/${hotel.slug}`);
+
   return (
     <main className="min-h-screen bg-[color:var(--color-night)] text-white">
       <div className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 py-20">
@@ -14,7 +25,7 @@ export default function Home() {
           painel administrativo para gerenciar tudo sem tocar em código.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
-          <Link href="/resort-exemplo/black-friday" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-4 font-semibold text-[color:var(--color-night)]">
+          <Link href="/nannai-muroalto" className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-4 font-semibold text-[color:var(--color-night)]">
             Ver campanha demonstrativa <ArrowRight className="size-5" />
           </Link>
           <Link href="/admin" className="inline-flex items-center gap-2 rounded-xl px-6 py-4 font-semibold ring-1 ring-white/30">

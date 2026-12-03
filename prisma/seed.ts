@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { defaultContent, defaultFormConfig, defaultReservation, defaultTracking, type CampaignContent } from "../app/lib/content";
+import { defaultContent, defaultFormConfig, defaultReservation, defaultTracking, normalizeReservation, type CampaignContent } from "../app/lib/content";
 import { hashPassword } from "../app/lib/crypto";
 
 const db = new PrismaClient();
@@ -243,6 +243,25 @@ async function main() {
     }
     await db.setting.upsert({ where: { key: "pricesBookingV1" }, update: {}, create: { key: "pricesBookingV1", value: true } });
     console.log("Preços reais aplicados (pricesBookingV1).");
+  }
+
+  // Domínio público padrão (links do cliente, QR, canonical/OG). Só cria se nunca configurado no painel.
+  const domRow = await db.setting.findUnique({ where: { key: "publicDomain" } }).catch(() => null);
+  if (!domRow) {
+    await db.setting.create({ data: { key: "publicDomain", value: "https://www.facasuareserva.online" } });
+    console.log("Domínio público padrão definido.");
+  }
+
+  // Desconto da campanha → 46% (uma vez, flag). Aplica nas acomodações: promo = original × 0,54.
+  const d46 = await db.setting.findUnique({ where: { key: "discount46V1" } }).catch(() => null);
+  if (!d46) {
+    const camp = await db.campaign.findFirst({ where: { hotelId: hotel.id, slug: "black-friday" }, select: { id: true, reservationConfig: true } });
+    if (camp) {
+      const rc = normalizeReservation(camp.reservationConfig);
+      await db.campaign.update({ where: { id: camp.id }, data: { reservationConfig: { ...rc, discountPercent: 46 } } });
+    }
+    await db.setting.upsert({ where: { key: "discount46V1" }, update: {}, create: { key: "discount46V1", value: true } });
+    console.log("Desconto da campanha ajustado para 46% (discount46V1).");
   }
 
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
