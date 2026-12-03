@@ -7,7 +7,7 @@ import { useReducedMotion } from "framer-motion";
  * Caso contrário usa vídeo ou imagem única. Usa <img> simples porque as URLs são
  * arbitrárias (CDNs/thumbnails variados) — evita falhas do otimizador de imagem.
  */
-export function HeroBg({ images, bgDesktop, bgMobile, videoUrl }: { images: string[]; bgDesktop?: string; bgMobile?: string; videoUrl?: string }) {
+export function HeroBg({ images, bgDesktop, bgMobile, videoUrl, kenburns }: { images: string[]; bgDesktop?: string; bgMobile?: string; videoUrl?: string; kenburns?: boolean }) {
   const reduce = useReducedMotion();
   const list = images.length ? images : [bgDesktop || bgMobile || ""].filter(Boolean);
   const [i, setI] = useState(0);
@@ -36,7 +36,7 @@ export function HeroBg({ images, bgDesktop, bgMobile, videoUrl }: { images: stri
           src={src}
           alt=""
           aria-hidden
-          className="absolute inset-0 size-full object-cover transition-opacity duration-[1200ms]"
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-[1200ms] ${kenburns && !reduce ? "kenburns" : ""}`}
           style={{ opacity: idx === i ? 1 : 0 }}
         />
       ))}

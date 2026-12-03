@@ -119,7 +119,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
         return null; // consumida pelo hero
       case "hero":
         return [
-          <S.Hero key="hero" data={content.hero} countdown={content.countdown} showCountdown={showCountdown} hotel={hotelInfo} accent={accent} trust={trust} reservarPath={reserveHref} />,
+          <S.Hero key="hero" data={content.hero} countdown={content.countdown} showCountdown={showCountdown} hotel={hotelInfo} accent={accent} trust={trust} reservarPath={reserveHref} variant={content.theme.variant} />,
           <S.TrustBadges key="badges" brand={brand} />,
           <S.UrgencyBand key="urgency" brand={brand} accent={accent} reservarPath={reserveHref} image={content.offerBg} />,
         ];

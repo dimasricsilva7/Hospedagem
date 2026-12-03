@@ -16,6 +16,7 @@ import { TestimonialRotator } from "@/app/components/TestimonialRotator";
 import { HeroBg } from "@/app/components/HeroBg";
 import { DSun, DPalm, DShell, DWave, DHibiscus, DMonstera, DStar, DLeaves } from "@/app/components/Doodles";
 import { Faq } from "@/app/components/Faq";
+import { RoomMedia } from "@/app/components/RoomMedia";
 
 export type HotelInfo = {
   name: string;
@@ -66,6 +67,7 @@ export function Hero({
   accent,
   trust,
   reservarPath,
+  variant,
 }: {
   data: CampaignContent["hero"];
   countdown: CampaignContent["countdown"];
@@ -74,12 +76,13 @@ export function Hero({
   accent: string;
   trust: string[];
   reservarPath?: string;
+  variant?: string;
 }) {
   const endLabel = countdown.endsAt ? shortDate(countdown.endsAt) : "";
   return (
     <section className="relative flex min-h-[94vh] flex-col overflow-hidden text-white">
       <div className="absolute inset-0">
-        <HeroBg images={data.images ?? []} bgDesktop={data.bgDesktop} bgMobile={data.bgMobile} videoUrl={data.videoUrl} />
+        <HeroBg images={data.images ?? []} bgDesktop={data.bgDesktop} bgMobile={data.bgMobile} videoUrl={data.videoUrl} kenburns={variant === "coastal"} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80" />
       <div className="absolute inset-0 bg-black" style={{ opacity: data.overlay * 0.4 }} />
@@ -91,8 +94,8 @@ export function Hero({
         ) : (
           <span className="font-display text-lg font-semibold tracking-tight drop-shadow sm:text-xl">{hotel.name}</span>
         )}
-        <a href="#form" className="rounded-md px-4 py-2 text-sm font-bold uppercase tracking-wide text-black shadow-lg transition hover:brightness-110" style={{ backgroundColor: accent }}>
-          Cadastre-se
+        <a href={reservarPath || "#form"} className="rounded-md px-4 py-2 text-sm font-bold uppercase tracking-wide text-black shadow-lg transition hover:brightness-110" style={{ backgroundColor: accent }}>
+          Reservar
         </a>
       </div>
 
@@ -405,6 +408,7 @@ export function GallerySection({ data, brand }: { data: CampaignContent["gallery
 type AccCard = {
   name: string;
   image?: string;
+  images?: string[];
   capacity?: string;
   description?: string;
   features: string[];
@@ -422,6 +426,7 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
     ? rooms.map((r) => ({
         name: r.name,
         image: r.mainImage || undefined,
+        images: r.images?.length ? r.images : r.mainImage ? [r.mainImage] : undefined,
         capacity: `${r.beds ? `${r.beds} · ` : ""}até ${r.maxAdults + r.maxChildren} hóspedes`,
         description: r.description || undefined,
         features: r.amenities,
@@ -450,15 +455,17 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
             const hasDiscount = c.originalCents != null && c.promoCents != null && (c.discount ?? 0) > 0 && c.originalCents > c.promoCents;
             return (
               <Reveal key={i} delay={i * 0.05}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition duration-300 hover:shadow-xl">
-                  {c.image && (
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  {c.images && c.images.length > 1 ? (
+                    <RoomMedia images={c.images} alt={c.name} badge={c.badge} brand={brand} />
+                  ) : c.image ? (
                     <div className="relative aspect-4/3 overflow-hidden">
                       <Image src={c.image} alt={c.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
                       {c.badge && c.badge > 0 ? (
                         <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">Restam apenas {c.badge}</span>
                       ) : null}
                     </div>
-                  )}
+                  ) : null}
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-xl font-semibold">{c.name}</h3>
                     {c.capacity && <p className="mt-1 text-sm text-[color:var(--color-mute)]">{c.capacity}</p>}
