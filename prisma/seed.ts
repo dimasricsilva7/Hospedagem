@@ -227,6 +227,24 @@ async function main() {
     console.log("Textos all inclusive normalizados (allInclusiveV1).");
   }
 
+  // Preços reais (uma vez, flag). Âncora: Booking.com NANNAI Muro Alto, 11-18/jan/2027, 2 adultos, meia-pensão:
+  // Bangalô Vista Mar US$1.348/noite e Beira Mar US$1.653/noite (câmbio USD→BRL 5,589 em 03/12/2026).
+  // Demais categorias reescaladas pela hierarquia do catálogo ancorada no Vista Mar. promo = original × 0,64
+  // (campanha a 36%). Atualiza SÓ preços — não toca imagens/descrições. All inclusive tende a ser mais caro.
+  const pricesFlag = await db.setting.findUnique({ where: { key: "pricesBookingV1" } }).catch(() => null);
+  if (!pricesFlag) {
+    const originalReais: Record<string, number> = {
+      "Apartamento Jardim": 3290, "Apartamento Vista Mar": 3970, "Bangalô Jardim": 6300, "Bangalô Piscina": 6850,
+      "Bangalô Vista Mar": 7535, "Bangalô Beira Mar": 9239, "Suíte Villa": 9860, "Bangalô Master": 14250,
+    };
+    for (const [nome, reais] of Object.entries(originalReais)) {
+      const orig = reais * 100;
+      await db.room.updateMany({ where: { hotelId: hotel.id, name: nome }, data: { priceOriginalCents: orig, pricePromoCents: Math.round(orig * 0.64) } });
+    }
+    await db.setting.upsert({ where: { key: "pricesBookingV1" }, update: {}, create: { key: "pricesBookingV1", value: true } });
+    console.log("Preços reais aplicados (pricesBookingV1).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
