@@ -292,12 +292,15 @@ function featureIcon(text: string): LucideIcon {
 }
 
 // Seção "Motivos" como faixa de emblemas hexagonais (editável no painel via Benefícios).
-export function Benefits({ data }: { data: CampaignContent["benefits"] }) {
+export function Benefits({ data, accent, variant }: { data: CampaignContent["benefits"]; accent?: string; variant?: string }) {
   if (!data.items.length) return null;
   const mid = Math.floor(data.items.length / 2);
-  const line = "#2ecc71"; // verde natureza vivo (estilo do print)
+  const coastal = variant === "coastal";
+  const line = coastal ? (accent || "#cfa24e") : "#2ecc71"; // coastal: dourado do tema; padrão: verde do print
+  const glow = coastal ? "drop-shadow(0 0 12px rgba(207,162,78,.5))" : "drop-shadow(0 0 12px rgba(46,204,113,.55))";
+  const bigBg = coastal ? "#06232b" : "#06201d";
   return (
-    <section className="bg-black px-5 py-20 text-white">
+    <section className="bg-black px-5 py-20 text-white" style={coastal ? { backgroundColor: "#06232b" } : undefined}>
       <div className="mx-auto max-w-5xl">
         <Reveal>
           <SectionTitle kicker="Por que escolher" title={data.title} brand={line} light />
@@ -311,10 +314,10 @@ export function Benefits({ data }: { data: CampaignContent["benefits"] }) {
               <Reveal key={i} delay={i * 0.04}>
                 <figure className="flex w-36 flex-col items-center text-center sm:w-40">
                   {/* contorno duplo teal com brilho, sobre preto (estilo do print) */}
-                  <div className={`relative ${size} drop-shadow-[0_0_12px_rgba(46,204,113,0.55)]`} style={{ clipPath: HEX, background: line }}>
+                  <div className={`relative ${size}`} style={{ clipPath: HEX, background: line, filter: glow }}>
                     <div className="absolute inset-[3px]" style={{ clipPath: HEX, background: "#000" }}>
                       <div className="absolute inset-[6px]" style={{ clipPath: HEX, background: line }}>
-                        <div className="absolute inset-[2px] flex flex-col items-center justify-center gap-2" style={{ clipPath: HEX, background: big ? "#06201d" : "#000" }}>
+                        <div className="absolute inset-[2px] flex flex-col items-center justify-center gap-2" style={{ clipPath: HEX, background: big ? bigBg : "#000" }}>
                           <Icon className={big ? "size-9" : "size-7"} style={{ color: big ? line : "#ffffff" }} strokeWidth={1.6} />
                           <figcaption className="mx-auto max-w-[62%] text-[9.5px] font-bold uppercase leading-[1.12] tracking-wide text-white">{b.title}</figcaption>
                         </div>

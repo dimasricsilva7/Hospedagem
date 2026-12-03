@@ -126,7 +126,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       case "form":
         return <S.FormSection key={k} form={form} campaignId={c.id} brand={brand} hero={content.hero} reservarPath={reservarFull} />;
       case "benefits":
-        return <S.Benefits key={k} data={content.benefits} />;
+        return <S.Benefits key={k} data={content.benefits} accent={accent} variant={content.theme.variant} />;
       case "about":
         return <S.About key={k} data={content.about} brand={brand} accent={accent} />;
       case "gallery":

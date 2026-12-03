@@ -40,7 +40,7 @@ export type Testimonial = { name: string; text: string; rating?: number; source?
 export type Faq = { q: string; a: string };
 
 export type CampaignContent = {
-  theme: { brand: string; accent: string };
+  theme: { brand: string; accent: string; variant?: "coastal" };
   order: SectionKey[];
   hidden: SectionKey[];
   promo: { text: string; cta?: string; ctaHref?: string };

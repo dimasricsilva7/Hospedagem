@@ -289,26 +289,31 @@ async function main() {
   // (serrambiresort.com). PREÇOS SÃO PLACEHOLDER (motor Omnibees) — ajustar no painel. WhatsApp = nº real de
   // reservas do resort; troque no painel se quiser capturar os leads em outro número.
   // Fotos reais do resort (acervo oficial do Booking.com — praia, piscinas, estrutura, acomodações).
-  const B = (id: string, k: string) => `https://cf.bstatic.com/xdata/images/hotel/max1024x768/${id}.jpg?k=${k}&o=`;
+  // Fotos reais do site oficial (serrambiresort.com · CDN Wix) em alta resolução (fill 1600px). Sem fauna.
+  // Cada seção usa uma imagem distinta; a galeria "Momentos" tem legenda coerente com o que a foto mostra.
+  const W = (id: string) => `https://static.wixstatic.com/media/e9eb75_${id}~mv2.jpg/v1/fill/w_1600,h_1067,al_c,q_82/e9eb75_${id}~mv2.jpg`;
   const SR = {
     logo: "/assets/resorts/serrambi/logo.png", // logo oficial enviado pelo responsável (fundo branco no cabeçalho)
-    about: B("20170761", "13833d19cdf275ac42f94cbcf97def8a8c5f111e4d0e1e1b8122444f1d3550cf"),
-    offer: B("69251587", "dcf63cb94706c7fbb2906d17315aacfe27216a568455ae6fd2563be726559c00"),
+    about: W("f363e666cc1a46d9a3eb7dfe29b6af14"),       // jardins e coqueiral com acesso à praia
+    offer: W("6a554129f23e4526be19881cd07918cf"),       // fim de tarde na orla (banner Natal/Ano Novo)
+    destination: W("2849ccf550b44af58479405a0451134a"), // piscinas naturais / peixes
+    finalcta: W("099d8917d8ca44728bae145e05fd8257"),     // entardecer em família sob os coqueiros
     hero: [
-      B("5570440", "ff900775dca84d2bb94b41144ea0c340690330109daeea3e830a7b1138a7236f"),
-      B("362510546", "3991dafffa3ddfde4971fce01e8191c9c41229e394cb61e8ca157b8ab90a7165"),
-      B("878976352", "47b5d7605f2a8eaf1057ca1217a3722ab03ab03ee5f64107a13952fc9c9bd8ba"),
-      B("126210031", "208725fddc4208b4e447796201130f081d20d58fdb48aad9f5babf6ff680eb5b"),
+      W("2333b8d94be049d9b8c4da694001a762"), // vista aérea do resort pé na areia
+      W("784b064828034dc8bd5c6b72cfb325b5"), // beach club à beira-mar
+      W("2569700c69414b03bd5713fe35100ec5"), // piscina de borda infinita
     ],
     gallery: [
-      { url: B("5570440", "ff900775dca84d2bb94b41144ea0c340690330109daeea3e830a7b1138a7236f"), caption: "Praia e orla de coqueiros" },
-      { url: B("362510546", "3991dafffa3ddfde4971fce01e8191c9c41229e394cb61e8ca157b8ab90a7165"), caption: "Mar de águas mornas e calmas" },
-      { url: B("878976352", "47b5d7605f2a8eaf1057ca1217a3722ab03ab03ee5f64107a13952fc9c9bd8ba"), caption: "Piscinas e estrutura de lazer" },
-      { url: B("126210031", "208725fddc4208b4e447796201130f081d20d58fdb48aad9f5babf6ff680eb5b"), caption: "Ambientes do resort" },
-      { url: B("69251587", "dcf63cb94706c7fbb2906d17315aacfe27216a568455ae6fd2563be726559c00"), caption: "Momentos à beira-mar" },
-      { url: B("29220540", "b8d30b310cddd711157a794e9cc11fc2c4d979c0aa4d0cc13f0df294dd0f2ad8"), caption: "Apartamentos com vista mar" },
-      { url: B("20170761", "13833d19cdf275ac42f94cbcf97def8a8c5f111e4d0e1e1b8122444f1d3550cf"), caption: "Conforto e hospitalidade" },
-      { url: B("18721306", "46bea2ae1aee7ca4f9368d0bf35e668f69d1177c4a54b2b2b48aa9a15015e8e9"), caption: "Paraíso em Serrambi" },
+      { url: W("2333b8d94be049d9b8c4da694001a762"), caption: "Vista aérea do resort, pé na areia" },
+      { url: W("784b064828034dc8bd5c6b72cfb325b5"), caption: "Beach club à beira-mar" },
+      { url: W("2569700c69414b03bd5713fe35100ec5"), caption: "Piscina de borda infinita de frente para o mar" },
+      { url: W("6a554129f23e4526be19881cd07918cf"), caption: "Fim de tarde na orla do resort" },
+      { url: W("2849ccf550b44af58479405a0451134a"), caption: "Piscinas naturais e peixes à beira da praia" },
+      { url: W("65aa732cc50d40b285f18718b0d6cbe8"), caption: "Mergulho nos recifes de Serrambi" },
+      { url: W("c063be8a41f245c599215d889dc5c96f"), caption: "Diversão em família na piscina" },
+      { url: W("b826bc185ff54e3280ef8a9081d83e3b"), caption: "Descanso à sombra dos coqueiros" },
+      { url: W("08d763b4ea6044a39c6581c75bc4582d"), caption: "Dias de sol na areia" },
+      { url: W("f363e666cc1a46d9a3eb7dfe29b6af14"), caption: "Jardins e coqueiral com acesso à praia" },
     ],
     // Fotos reais por categoria (CDN Wix do Serrambi) — distintas.
     rStandard: "https://static.wixstatic.com/media/e9eb75_2edb4fda6bc142eca550eb291921798a~mv2.jpeg",
@@ -340,7 +345,7 @@ async function main() {
 
   const serrambiContent: CampaignContent = {
     ...defaultContent(),
-    theme: { brand: "#0e5666", accent: "#cfa24e" },
+    theme: { brand: "#0e5666", accent: "#cfa24e", variant: "coastal" },
     order: ["promo", "hero", "countdown", "about", "benefits", "gallery", "accommodations", "destination", "form", "finalCta", "faq"],
     promo: { text: "SERRAMBI RESORT — temporada com condições especiais. Todos os quartos com vista para o mar.", cta: "Ver condições", ctaHref: "#form" },
     hero: {
@@ -394,7 +399,7 @@ async function main() {
       title: "Serrambi: um dos cenários mais bonitos do litoral de Pernambuco",
       text:
         "A Praia de Serrambi, em Ipojuca, é conhecida pelas águas mornas e calmas, piscinas naturais e pela orla de coqueiros. Um refúgio tranquilo a poucos minutos de Porto de Galinhas, no litoral sul de Pernambuco.",
-      images: [SR.gallery[1].url],
+      images: [SR.destination],
       airportDistance: "A cerca de 1h do Aeroporto do Recife",
       centerDistance: "Pertinho de Porto de Galinhas",
     },
@@ -411,7 +416,7 @@ async function main() {
     finalCta: {
       title: "Sua viagem dos sonhos começa em Serrambi.",
       subtitle: "Garanta sua data e viva o paraíso pé na areia, com vista para o mar.",
-      bg: SR.hero[1],
+      bg: SR.finalcta,
       ctaLabel: "Quero conhecer as condições",
     },
     videos: [],
