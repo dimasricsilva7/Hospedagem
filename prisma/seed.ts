@@ -431,9 +431,18 @@ async function main() {
       content: serrambiContent,
       formConfig: defaultFormConfig(),
       trackingConfig: defaultTracking(),
-      reservationConfig: defaultReservation(),
+      // Serrambi: desconto global 0 → usa o promo salvo de cada quarto (valor do Booking); o "de" já vem do banco.
+      reservationConfig: { ...defaultReservation(), discountPercent: 0 },
     },
   });
+
+  // Zera o desconto global do Serrambi no que já existe (default do seed era 36%, sobrescrevia o promo). Uma vez.
+  const srDisc0 = await db.setting.findUnique({ where: { key: "serrambiDiscount0V1" } }).catch(() => null);
+  if (!srDisc0) {
+    const c = await db.campaign.findFirst({ where: { hotelId: serrambi.id, slug: "black-friday" }, select: { id: true, reservationConfig: true } });
+    if (c) await db.campaign.update({ where: { id: c.id }, data: { reservationConfig: { ...normalizeReservation(c.reservationConfig), discountPercent: 0 } } });
+    await db.setting.upsert({ where: { key: "serrambiDiscount0V1" }, update: {}, create: { key: "serrambiDiscount0V1", value: true } });
+  }
 
   // Quartos do Serrambi — instala uma vez (flag). Preços PLACEHOLDER (promo = "por"; original ~30% acima).
   const srRoomsFlag = await db.setting.findUnique({ where: { key: "serrambiRoomsV1" } }).catch(() => null);
