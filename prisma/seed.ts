@@ -245,6 +245,26 @@ async function main() {
     console.log("Preços reais aplicados (pricesBookingV1).");
   }
 
+  // Preços OFICIAIS (letsbook, print do cliente — 29/01 a 05/02/2027, 2 adultos, por noite, all inclusive).
+  // Modelo: o valor oficial é o PROMO (o que o cliente paga). O riscado "de" = oficial ÷ 0,54, pra que o selo
+  // de 46% (desconto da campanha, configurável no admin) resulte exatamente no oficial. Atualiza só preços.
+  // (*) As categorias sem valor no print ficam ESTIMADAS ancoradas nos oficiais — trocar quando o cliente enviar.
+  const pricesOffFlag = await db.setting.findUnique({ where: { key: "pricesOfficialV3" } }).catch(() => null);
+  if (!pricesOffFlag) {
+    const promoReais: Record<string, number> = {
+      "Apartamento Jardim": 3642.5, "Apartamento Vista Mar": 4400 /* estimado */, "Bangalô Jardim": 7735.5,
+      "Bangalô Piscina": 5245.5, "Bangalô Vista Mar": 6520, "Bangalô Beira Mar": 7175,
+      "Suíte Villa": 6411, "Bangalô Master": 11000 /* estimado */,
+    };
+    for (const [nome, reais] of Object.entries(promoReais)) {
+      const promo = Math.round(reais * 100);
+      const original = Math.round(promo / 0.54); // 46% off do "de" devolve o oficial
+      await db.room.updateMany({ where: { hotelId: hotel.id, name: nome }, data: { priceOriginalCents: original, pricePromoCents: promo } });
+    }
+    await db.setting.upsert({ where: { key: "pricesOfficialV3" }, update: {}, create: { key: "pricesOfficialV3", value: true } });
+    console.log("Preços oficiais aplicados (pricesOfficialV3).");
+  }
+
   // Domínio público padrão (links do cliente, QR, canonical/OG). Só cria se nunca configurado no painel.
   const domRow = await db.setting.findUnique({ where: { key: "publicDomain" } }).catch(() => null);
   if (!domRow) {
