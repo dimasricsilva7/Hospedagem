@@ -120,6 +120,10 @@ export const reservationSchema = z.object({
   website: z.string().optional(), // honeypot
 });
 
+// Formas de pagamento que o admin pode registrar (coletado via WhatsApp).
+export const PAYMENT_METHODS = ["PIX", "Boleto", "Cartão parcelado"] as const;
+export const paymentMethodSchema = z.enum(PAYMENT_METHODS).default("PIX");
+
 // Reserva criada manualmente pelo admin (dados coletados via WhatsApp). Mais permissivo que a pública.
 export const manualReservationSchema = z.object({
   hotelId: z.string().min(1, "Selecione o hotel"),
@@ -135,6 +139,7 @@ export const manualReservationSchema = z.object({
   adults: z.coerce.number().int().min(1).max(50).default(2),
   children: z.coerce.number().int().min(0).max(50).default(0),
   rooms: z.coerce.number().int().min(1).max(20).default(1),
+  paymentMethod: paymentMethodSchema,
   status: z.enum(["PENDENTE", "EM_ATENDIMENTO", "CONFIRMADA", "CANCELADA"]).default("PENDENTE"),
 });
 

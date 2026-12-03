@@ -2,6 +2,7 @@
 import { useActionState, useMemo, useState } from "react";
 import { Loader2, Check } from "lucide-react";
 import { applyDiscount, centsToBRL } from "@/app/lib/reservation";
+import { PAYMENT_METHODS } from "@/app/lib/validators";
 import { createManualReservationAction, type ManualState } from "./actions";
 
 type RoomOpt = { id: string; name: string; mainImage: string | null; beds: string | null; maxAdults: number; maxChildren: number; priceOriginalCents: number; pricePromoCents: number; active: boolean };
@@ -89,6 +90,15 @@ export function ManualReservationForm({ hotels }: { hotels: HotelOpt[] }) {
             <label><span className={label}>Crianças</span><input name="children" type="number" min={0} max={50} defaultValue={0} className={input} /></label>
           </div>
         </div>
+      </section>
+
+      {/* Pagamento */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <label className={label}>Forma de pagamento</label>
+        <select name="paymentMethod" defaultValue="PIX" className={input}>
+          {PAYMENT_METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
+        </select>
+        <p className="mt-1 text-xs text-slate-500">Como o cliente pagou/vai pagar. Aparece no voucher.</p>
       </section>
 
       {/* Status */}

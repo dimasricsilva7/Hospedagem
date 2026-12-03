@@ -169,7 +169,7 @@ export async function listReservations(f: ReservationFilters, page = 1, pageSize
   return { items, total, page, pageSize, pages: Math.max(1, Math.ceil(total / pageSize)) };
 }
 
-export async function updateReservation(id: string, data: { status?: ReservationStatus; notes?: string }) {
+export async function updateReservation(id: string, data: { status?: ReservationStatus; notes?: string; paymentMethod?: string }) {
   await db.reservationRequest.update({ where: { id }, data });
 }
 
@@ -239,7 +239,7 @@ export async function getHotelDiscountPercent(hotelId: string): Promise<number> 
 type AdminReservationInput = {
   hotelId: string; roomId: string; guestName: string; guestCpf?: string; guestPhone?: string; guestEmail?: string;
   checkIn: string; checkInTime: string; checkOut: string; checkOutTime: string;
-  adults: number; children: number; rooms: number;
+  adults: number; children: number; rooms: number; paymentMethod: string;
   status: "PENDENTE" | "EM_ATENDIMENTO" | "CONFIRMADA" | "CANCELADA";
 };
 
@@ -272,7 +272,7 @@ export async function createAdminReservation(input: AdminReservationInput): Prom
       code, hotelId: hotel.id, campaignId: campaign?.id ?? null, roomId: room.id, roomName: room.name,
       guestName: input.guestName, guestCpf: input.guestCpf || null, guestPhone: input.guestPhone || null, guestEmail: input.guestEmail || null,
       checkIn: input.checkIn, checkInTime: input.checkInTime, checkOut: input.checkOut, checkOutTime: input.checkOutTime,
-      nights, adults: input.adults, children: input.children, rooms: input.rooms,
+      nights, adults: input.adults, children: input.children, rooms: input.rooms, paymentMethod: input.paymentMethod,
       priceOriginalCents: totals.priceOriginalCents, pricePromoCents: totals.pricePromoCents, discountPercent: totals.discountPercent,
       totalOriginalCents: totals.totalOriginalCents, totalPromoCents: totals.totalPromoCents, status: input.status,
     },

@@ -5,6 +5,7 @@ import { db } from "@/app/lib/db";
 import { centsToBRL, slugify, maskCpf } from "@/app/lib/reservation";
 import { formatDateTime, formatIsoDate } from "@/app/lib/format";
 import type { ReservationStatus } from "@prisma/client";
+import { PAYMENT_METHODS } from "@/app/lib/validators";
 import { updateReservationAction } from "../actions";
 import { STATUS_LABEL } from "../page";
 
@@ -64,6 +65,7 @@ export default async function ReservationDetail({ params, searchParams }: { para
           <Item label="Check-in" value={`${formatIsoDate(r.checkIn)} · ${r.checkInTime}`} />
           <Item label="Check-out" value={`${formatIsoDate(r.checkOut)} · ${r.checkOutTime}`} />
           <Item label="Diárias" value={String(r.nights)} />
+          <Item label="Forma de pagamento" value={r.paymentMethod || "—"} />
           <Item label="Solicitada em" value={formatDateTime(r.createdAt)} />
         </dl>
 
@@ -81,13 +83,19 @@ export default async function ReservationDetail({ params, searchParams }: { para
 
       <form action={updateReservationAction} className="rounded-2xl border border-slate-200 bg-white p-6">
         <input type="hidden" name="id" value={r.id} />
-        <div className="grid gap-4 sm:grid-cols-[200px_1fr] sm:items-start">
+        <div className="grid gap-4 sm:grid-cols-[200px_200px_1fr] sm:items-start">
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Status</span>
             <select name="status" defaultValue={r.status} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900">
               {(Object.keys(STATUS_LABEL) as ReservationStatus[]).map((s) => (
                 <option key={s} value={s}>{STATUS_LABEL[s]}</option>
               ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-sm font-medium">Forma de pagamento</span>
+            <select name="paymentMethod" defaultValue={r.paymentMethod ?? "PIX"} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900">
+              {PAYMENT_METHODS.map((m) => <option key={m} value={m}>{m}</option>)}
             </select>
           </label>
           <label className="block">

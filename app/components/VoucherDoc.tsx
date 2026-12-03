@@ -9,7 +9,7 @@ type RawReservation = {
   code: string; guestName: string; guestCpf?: string | null; guestPhone?: string | null; guestEmail?: string | null;
   adults: number; children: number; checkIn: string; checkInTime: string; checkOut: string; checkOutTime: string;
   rooms: number; nights: number; totalPromoCents: number; discountPercent: number; pricePromoCents: number; priceOriginalCents: number;
-  roomName: string;
+  roomName: string; paymentMethod?: string | null;
   hotel?: { name: string; logoUrl: string | null; city: string | null; whatsapp: string | null } | null;
   campaign?: { name: string; reservationConfig: unknown } | null;
   room?: { mainImage: string | null; description: string | null; beds: string | null; maxAdults: number; maxChildren: number } | null;
@@ -25,6 +25,7 @@ export function buildVoucherData(r: RawReservation): VoucherData {
     rooms: r.rooms, nights: r.nights, totalPromoCents: r.totalPromoCents, discountPercent: r.discountPercent,
     pricePromoCents: r.pricePromoCents, priceOriginalCents: r.priceOriginalCents,
     roomName: r.roomName, roomImage: r.room?.mainImage, roomArea: r.room?.beds, roomCapacity: cap, roomDescription: r.room?.description,
+    paymentMethod: r.paymentMethod,
     campaignName: r.campaign?.name, rules: r.campaign ? normalizeReservation(r.campaign.reservationConfig).rules : "",
   };
 }
@@ -98,7 +99,7 @@ function Field({ label, value }: { label: string; value?: string | null }) {
 
 export function VoucherDoc({ r, confirmed, consultUrl, qr }: { r: VoucherData; confirmed: boolean; consultUrl: string; qr: string }) {
   const capacity = r.roomCapacity || `até ${r.adults + r.children} hóspedes`;
-  const meal = r.mealPlan || "Café da manhã e jantar, conforme as condições da categoria e tarifa contratada.";
+  const meal = r.mealPlan || "Regime ALL INCLUSIVE: todas as refeições (café da manhã, almoço e jantar), bebidas, drinks e serviços de gastronomia inclusos na reserva.";
   const pay = r.paymentMethod || "PIX";
   return (
     <article className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-[#fcfaf5] shadow-sm print:max-w-full print:rounded-none print:border-0 print:text-[11px] print:shadow-none">

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BedDouble, Calendar as CalIcon, Check, ChevronLeft, ChevronRight, ImageIcon, Loader2, Minus, Plus, ShieldCheck, X } from "lucide-react";
@@ -83,6 +83,9 @@ export function ReservaFlow({
   embedded?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const topRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
   const [step, setStep] = useState(0);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
@@ -101,6 +104,16 @@ export function ReservaFlow({
   const [error, setError] = useState("");
   const [done, setDone] = useState<{ code: string; whatsappUrl: string } | null>(null);
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
+
+  // Rola para o topo do passo ao avançar/voltar (não no 1º render), p/ não deixar o usuário perdido no fim da página.
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [step]);
+  // Ao selecionar o quarto, traz o botão "Continuar" à vista (sem pular de tela).
+  useEffect(() => {
+    if (step === 2 && roomId) navRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [roomId, step]);
 
   const nights = nightsBetween(checkIn, checkOut);
   const guests = adults + children;
@@ -185,7 +198,7 @@ export function ReservaFlow({
   const anim = reduce ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -12 } };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 lg:py-12">
+    <div ref={topRef} className="mx-auto max-w-6xl scroll-mt-24 px-4 py-8 lg:py-12">
       {/* progresso */}
       <ol className="mb-8 flex items-center gap-2 text-xs sm:text-sm">
         {STEPS.map((label, i) => (
@@ -251,7 +264,7 @@ export function ReservaFlow({
 
           {error && <p className="mt-5 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
 
-          <div className="mt-8 flex items-center justify-between gap-3">
+          <div ref={navRef} className="mt-8 flex scroll-mt-24 items-center justify-between gap-3">
             <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium text-[color:var(--color-mute)] transition hover:bg-slate-50 disabled:invisible">
               Voltar
             </button>

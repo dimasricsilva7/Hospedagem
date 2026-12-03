@@ -202,6 +202,7 @@ model ReservationRequest {
   totalOriginalCents Int
   totalPromoCents    Int
   notes              String?
+  paymentMethod      String?           // forma informada pelo admin: PIX | Boleto | Cartão parcelado
   status             ReservationStatus @default(PENDENTE)
   createdAt          DateTime          @default(now())
   hotel              Hotel             @relation(fields: [hotelId], references: [id], onDelete: Cascade)
