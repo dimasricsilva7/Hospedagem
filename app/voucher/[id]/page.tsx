@@ -51,7 +51,7 @@ export default async function VoucherPage({ params }: { params: Promise<{ id: st
     <main className="min-h-screen bg-slate-100 px-4 py-8 print:bg-white print:p-0">
       <style>{`@media print { .no-print { display:none !important; } @page { margin: 14mm; } body { background:#fff; } }`}</style>
 
-      <div className="mx-auto mb-5 flex max-w-3xl flex-wrap items-center justify-between gap-3 no-print">
+      <div className="mx-auto mb-5 flex max-w-5xl flex-wrap items-center justify-between gap-3 no-print">
         <Link href={`/admin/solicitacoes/${r.id}`} className="text-sm text-slate-500 hover:underline">← Voltar</Link>
         <div className="flex items-center gap-2">
           <Link href={clientLink} target="_blank" className="rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-white">
@@ -62,7 +62,7 @@ export default async function VoucherPage({ params }: { params: Promise<{ id: st
       </div>
 
       {!confirmed && (
-        <div className="mx-auto mb-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 no-print">
+        <div className="mx-auto mb-4 max-w-5xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 no-print">
           Esta é a <strong>pré-reserva</strong> (pagamento pendente). Para gerar o <strong>voucher validado</strong> com selo de autenticação, marque o status da solicitação como <strong>“Confirmada”</strong> e depois use <strong>“Abrir voucher do cliente”</strong>.
         </div>
       )}

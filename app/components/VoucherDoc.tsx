@@ -101,7 +101,7 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr }: { r: VoucherData; c
   const meal = r.mealPlan || "Café da manhã e jantar, conforme as condições da categoria e tarifa contratada.";
   const pay = r.paymentMethod || "PIX";
   return (
-    <article className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-[#fcfaf5] shadow-sm print:max-w-full print:rounded-none print:border-0 print:text-[11px] print:shadow-none">
+    <article className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-[#fcfaf5] shadow-sm print:max-w-full print:rounded-none print:border-0 print:text-[11px] print:shadow-none">
       {/* Cabeçalho verde */}
       <header className="relative overflow-hidden bg-gradient-to-r from-[#0f3a33] to-[#1c4d44] px-6 py-5 sm:px-8">
         <span className="pointer-events-none absolute -right-10 -top-16 size-48 rounded-full border-[6px] border-[#a58a64]/25" />

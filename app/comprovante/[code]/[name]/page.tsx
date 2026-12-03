@@ -68,7 +68,7 @@ export default async function ComprovantePage({ params }: { params: Promise<{ co
     <main className="min-h-screen bg-slate-100 px-4 py-8 print:bg-white print:p-0">
       <style>{`@media print { .no-print { display:none !important; } @page { margin: 14mm; } body { background:#fff; } }`}</style>
 
-      <div className="mx-auto mb-5 flex max-w-3xl items-center justify-between no-print">
+      <div className="mx-auto mb-5 flex max-w-5xl items-center justify-between no-print">
         <p className="text-sm font-semibold text-slate-600">Seu comprovante de reserva</p>
         <PrintButton filename={filename} />
       </div>
