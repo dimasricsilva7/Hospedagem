@@ -28,3 +28,8 @@ next-env.d.ts
 .vercel
 
 .firecrawl/
+
+.playwright-cli/
+.firecrawl/
+omni-*.md
+omni-*.yml

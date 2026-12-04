@@ -1,8 +1,0 @@
-[    1875ms] [LOG] PixelYourSite Free version 11.4.7.1 @ https://lafleurcollection.com.br/:12
-[    2082ms] [LOG] JQMIGRATE: Migrate is installed, version 3.4.1 @ https://lafleurcollection.com.br/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1:1
-[    2106ms] [WARNING] PixelYourSite: no pixel configured. @ https://lafleurcollection.com.br/:214
-[    3808ms] [LOG] params 1 {isTest: undefined, param: undefined} @ https://cdn.asksuite.com/app.js?v=1793372331454:0
-[    3810ms] [LOG] [Asksuite] - Started App @ https://cdn.asksuite.com/app.js?v=1793372331454:0
-[    3817ms] [LOG] [Asksuite] - Loaded @ https://cdn.asksuite.com/infochat.js?dataConfig=https://control.asksuite.com/api/companies/la-fleur-collection-hospitalidade:0
-[    3820ms] [LOG] Layout from getCtaHtml @ https://cdn.asksuite.com/infochat.js?dataConfig=https://control.asksuite.com/api/companies/la-fleur-collection-hospitalidade:0
-[    3890ms] [LOG] [initPageScripts] params undefined @ https://cdn.asksuite.com/app.js?v=1793372331454:0

@@ -1,1 +1,0 @@
-No matches found for /A partir de|R$\s?[0-9][0-9.]{2,}/.
