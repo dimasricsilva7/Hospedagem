@@ -1,0 +1,543 @@
+- generic [active] [ref=f50e1]:
+  - generic [ref=f50e3]:
+    - link [ref=f50e5] [cursor=pointer]:
+      - /url: https://book.omnibees.com/chain/4463?lang=pt-BR&currencyId=16&version=4
+      - img "Logo Samoa Beach Resort" [ref=f50e6]
+    - generic [ref=f50e9]:
+      - generic [ref=f50e10]:
+        - img "history" [ref=f50e11]
+        - text: Minhas buscas
+      - generic [ref=f50e13] [cursor=pointer]:
+        - img "flag" [ref=f50e14]
+        - generic [ref=f50e15]: Português, BR /
+        - generic [ref=f50e16]: R$
+      - generic [ref=f50e17]: A minha conta
+  - generic [ref=f50e29]:
+    - generic [ref=f50e30] [cursor=pointer]:
+      - generic [ref=f50e31]: Destino
+      - generic [ref=f50e32]: Samoa Beach Resort
+    - generic [ref=f50e33] [cursor=pointer]:
+      - generic [ref=f50e35]:
+        - generic [ref=f50e36]:
+          - generic [ref=f50e37]: Check-in
+          - generic [ref=f50e38]: 08 Dez
+        - generic [ref=f50e44]:
+          - generic [ref=f50e45]: Check-out
+          - generic [ref=f50e46]: 09 Dez
+      - generic [ref=f50e48]:
+        - generic [ref=f50e49]:
+          - generic [ref=f50e50]: Noites
+          - generic [ref=f50e51]: "1"
+        - generic [ref=f50e52]:
+          - generic [ref=f50e53]: Quartos
+          - generic [ref=f50e54]: "1"
+        - generic [ref=f50e55]:
+          - generic [ref=f50e56]: Hóspedes
+          - generic [ref=f50e57]: "2"
+      - button "Modificar" [ref=f50e58]
+  - generic [ref=f50e67]:
+    - generic [ref=f50e68]:
+      - generic [ref=f50e70]:
+        - link "Início" [ref=f50e71] [cursor=pointer]:
+          - /url: https://book.omnibees.com/chain/4463?lang=pt-BR&currencyId=16&version=4
+        - generic [ref=f50e72]: /
+        - link "Samoa Beach Resort" [ref=f50e73] [cursor=pointer]:
+          - /url: https://book.omnibees.com/chain/4463/hotel/8128?q=8128&c=4463&lang=pt-BR&currencyId=16&CheckIn=08122026&CheckOut=09122026&version=4
+        - generic [ref=f50e74]: /
+        - text: Resultados de Pesquisa
+      - generic [ref=f50e76] [cursor=pointer]:
+        - img "share-email" [ref=f50e77]
+        - generic [ref=f50e78]: Compartilhar hotel
+    - generic [ref=f50e79]:
+      - generic [ref=f50e80]:
+        - generic [ref=f50e83] [cursor=pointer]:
+          - generic [ref=f50e84]:
+            - generic [ref=f50e85]:
+              - img "slide2.jpg" [ref=f50e87]
+              - img "slide4.jpg" [ref=f50e89]
+              - img "slide1 (1).jpg" [ref=f50e92]
+              - img "slide5.jpg" [ref=f50e95]
+              - img "slide19.jpg" [ref=f50e98]
+              - img "slide13.jpg" [ref=f50e101]
+              - img "slide20.jpg" [ref=f50e104]
+              - img "slide16.jpg" [ref=f50e107]
+              - img "slide15.jpg" [ref=f50e110]
+              - img "slide4 (1).jpg" [ref=f50e113]
+              - img "slide3.jpg" [ref=f50e116]
+              - img "slide3 (1).jpg" [ref=f50e119]
+              - img "slide2 (1).jpg" [ref=f50e122]
+              - img "slide5 (1).jpg" [ref=f50e125]
+              - img "slide8.jpg" [ref=f50e128]
+              - img "slide6.jpg" [ref=f50e131]
+              - img "slide12.jpg" [ref=f50e134]
+              - img "slide7 (1).jpg" [ref=f50e137]
+              - img "slide14 (1).jpg" [ref=f50e140]
+              - img "slide11 (1).jpg" [ref=f50e143]
+              - img "slide8 (1).jpg" [ref=f50e146]
+              - img "slide1.jpg" [ref=f50e149]
+              - img "slide13 (1).jpg" [ref=f50e152]
+              - img "slide9 (1).jpg" [ref=f50e155]
+              - img "slide6 (1).jpg" [ref=f50e158]
+              - img "slide15 (1).jpg" [ref=f50e161]
+              - img "slide18 (1).jpg" [ref=f50e164]
+              - img "slide24.jpg" [ref=f50e167]
+              - img "slide19 (1).jpg" [ref=f50e170]
+              - img "slide20 (1).jpg" [ref=f50e173]
+              - img "slide12 (1).jpg" [ref=f50e176]
+              - img "slide23.jpg" [ref=f50e179]
+              - img "slide35.jpg" [ref=f50e182]
+              - img "slide14.jpg" [ref=f50e185]
+              - img "slide27.jpg" [ref=f50e188]
+              - img "slide28.jpg" [ref=f50e191]
+              - img "slide26.jpg" [ref=f50e194]
+              - img "slide29.jpg" [ref=f50e197]
+              - img "slide30.jpg" [ref=f50e200]
+              - img "slide32.jpg" [ref=f50e203]
+              - img "slide33.jpg" [ref=f50e206]
+              - img "slide31.jpg" [ref=f50e209]
+              - img "slide40.jpg" [ref=f50e212]
+              - img "slide34.jpg" [ref=f50e215]
+              - img "slide11.jpg" [ref=f50e218]
+              - img "slide10 (1).jpg" [ref=f50e221]
+              - img "slide41.jpg" [ref=f50e224]
+              - img "slide7.jpg" [ref=f50e227]
+              - img "slide37.jpg" [ref=f50e230]
+              - img "slide36.jpg" [ref=f50e233]
+              - img "slide39.jpg" [ref=f50e236]
+              - img "slide10.jpg" [ref=f50e239]
+              - img "slide21.jpg" [ref=f50e242]
+              - img "slide17 (1).jpg" [ref=f50e245]
+              - img "slide16 (1).jpg" [ref=f50e248]
+              - img "slide22.jpg" [ref=f50e251]
+              - img "slide25.jpg" [ref=f50e254]
+              - img "slide18.jpg" [ref=f50e257]
+              - img "slide38.jpg" [ref=f50e260]
+              - img "slide21 (1).jpg" [ref=f50e263]
+            - generic [ref=f50e265]:
+              - button "Ir para o slide 1" [ref=f50e266]
+              - button "Ir para o slide 2" [ref=f50e267]
+              - button "Ir para o slide 3" [ref=f50e268]
+              - button "Ir para o slide 4"
+              - button "Ir para o slide 5"
+              - button "Ir para o slide 6"
+              - button "Ir para o slide 7"
+              - button "Ir para o slide 8"
+              - button "Ir para o slide 9"
+              - button "Ir para o slide 10"
+              - button "Ir para o slide 11"
+              - button "Ir para o slide 12"
+              - button "Ir para o slide 13"
+              - button "Ir para o slide 14"
+              - button "Ir para o slide 15"
+              - button "Ir para o slide 16"
+              - button "Ir para o slide 17"
+              - button "Ir para o slide 18"
+              - button "Ir para o slide 19"
+              - button "Ir para o slide 20"
+              - button "Ir para o slide 21"
+              - button "Ir para o slide 22"
+              - button "Ir para o slide 23"
+              - button "Ir para o slide 24"
+              - button "Ir para o slide 25"
+              - button "Ir para o slide 26"
+              - button "Ir para o slide 27"
+              - button "Ir para o slide 28"
+              - button "Ir para o slide 29"
+              - button "Ir para o slide 30"
+              - button "Ir para o slide 31"
+              - button "Ir para o slide 32"
+              - button "Ir para o slide 33"
+              - button "Ir para o slide 34"
+              - button "Ir para o slide 35"
+              - button "Ir para o slide 36"
+              - button "Ir para o slide 37"
+              - button "Ir para o slide 38"
+              - button "Ir para o slide 39"
+              - button "Ir para o slide 40"
+              - button "Ir para o slide 41"
+              - button "Ir para o slide 42"
+              - button "Ir para o slide 43"
+              - button "Ir para o slide 44"
+              - button "Ir para o slide 45"
+              - button "Ir para o slide 46"
+              - button "Ir para o slide 47"
+              - button "Ir para o slide 48"
+              - button "Ir para o slide 49"
+              - button "Ir para o slide 50"
+              - button "Ir para o slide 51"
+              - button "Ir para o slide 52"
+              - button "Ir para o slide 53"
+              - button "Ir para o slide 54"
+              - button "Ir para o slide 55"
+              - button "Ir para o slide 56"
+              - button "Ir para o slide 57"
+              - button "Ir para o slide 58"
+              - button "Ir para o slide 59"
+              - button "Ir para o slide 60"
+            - generic [ref=f50e269]:
+              - button "Ir para o slide 1" [ref=f50e270]:
+                - img "slide2.jpg" [ref=f50e271]
+              - button "Ir para o slide 2" [ref=f50e272]:
+                - img "slide4.jpg" [ref=f50e273]
+              - button "Ir para o slide 3" [ref=f50e274]:
+                - img "slide1 (1).jpg" [ref=f50e275]
+              - button "Ir para o slide 4" [ref=f50e276]:
+                - img "slide5.jpg" [ref=f50e277]
+              - button "Ir para o slide 5" [ref=f50e278]:
+                - img "slide19.jpg" [ref=f50e279]
+              - button "Ir para o slide 6" [ref=f50e280]:
+                - img "slide13.jpg" [ref=f50e281]
+              - button "Ir para o slide 7" [ref=f50e282]:
+                - img "slide20.jpg" [ref=f50e283]
+              - button "Ir para o slide 8" [ref=f50e285]:
+                - img "slide16.jpg" [ref=f50e286]
+              - button "Ir para o slide 9" [ref=f50e288]:
+                - img "slide15.jpg" [ref=f50e289]
+              - button "Ir para o slide 10" [ref=f50e291]:
+                - img "slide4 (1).jpg" [ref=f50e292]
+              - button "Ir para o slide 11" [ref=f50e294]:
+                - img "slide3.jpg" [ref=f50e295]
+              - button "Ir para o slide 12" [ref=f50e297]:
+                - img "slide3 (1).jpg" [ref=f50e298]
+              - button "Ir para o slide 13" [ref=f50e300]:
+                - img "slide2 (1).jpg" [ref=f50e301]
+              - button "Ir para o slide 14" [ref=f50e303]:
+                - img "slide5 (1).jpg" [ref=f50e304]
+              - button "Ir para o slide 15" [ref=f50e306]:
+                - img "slide8.jpg" [ref=f50e307]
+              - button "Ir para o slide 16" [ref=f50e309]:
+                - img "slide6.jpg" [ref=f50e310]
+              - button "Ir para o slide 17" [ref=f50e312]:
+                - img "slide12.jpg" [ref=f50e313]
+              - button "Ir para o slide 18" [ref=f50e315]:
+                - img "slide7 (1).jpg" [ref=f50e316]
+              - button "Ir para o slide 19" [ref=f50e318]:
+                - img "slide14 (1).jpg" [ref=f50e319]
+              - button "Ir para o slide 20" [ref=f50e321]:
+                - img "slide11 (1).jpg" [ref=f50e322]
+              - button "Ir para o slide 21" [ref=f50e324]:
+                - img "slide8 (1).jpg" [ref=f50e325]
+              - button "Ir para o slide 22" [ref=f50e327]:
+                - img "slide1.jpg" [ref=f50e328]
+              - button "Ir para o slide 23" [ref=f50e330]:
+                - img "slide13 (1).jpg" [ref=f50e331]
+              - button "Ir para o slide 24" [ref=f50e333]:
+                - img "slide9 (1).jpg" [ref=f50e334]
+              - button "Ir para o slide 25" [ref=f50e336]:
+                - img "slide6 (1).jpg" [ref=f50e337]
+              - button "Ir para o slide 26" [ref=f50e339]:
+                - img "slide15 (1).jpg" [ref=f50e340]
+              - button "Ir para o slide 27" [ref=f50e342]:
+                - img "slide18 (1).jpg" [ref=f50e343]
+              - button "Ir para o slide 28" [ref=f50e345]:
+                - img "slide24.jpg" [ref=f50e346]
+              - button "Ir para o slide 29" [ref=f50e348]:
+                - img "slide19 (1).jpg" [ref=f50e349]
+              - button "Ir para o slide 30" [ref=f50e351]:
+                - img "slide20 (1).jpg" [ref=f50e352]
+              - button "Ir para o slide 31" [ref=f50e354]:
+                - img "slide12 (1).jpg" [ref=f50e355]
+              - button "Ir para o slide 32" [ref=f50e357]:
+                - img "slide23.jpg" [ref=f50e358]
+              - button "Ir para o slide 33" [ref=f50e360]:
+                - img "slide35.jpg" [ref=f50e361]
+              - button "Ir para o slide 34" [ref=f50e363]:
+                - img "slide14.jpg" [ref=f50e364]
+              - button "Ir para o slide 35" [ref=f50e366]:
+                - img "slide27.jpg" [ref=f50e367]
+              - button "Ir para o slide 36" [ref=f50e369]:
+                - img "slide28.jpg" [ref=f50e370]
+              - button "Ir para o slide 37" [ref=f50e372]:
+                - img "slide26.jpg" [ref=f50e373]
+              - button "Ir para o slide 38" [ref=f50e375]:
+                - img "slide29.jpg" [ref=f50e376]
+              - button "Ir para o slide 39" [ref=f50e378]:
+                - img "slide30.jpg" [ref=f50e379]
+              - button "Ir para o slide 40" [ref=f50e381]:
+                - img "slide32.jpg" [ref=f50e382]
+              - button "Ir para o slide 41" [ref=f50e384]:
+                - img "slide33.jpg" [ref=f50e385]
+              - button "Ir para o slide 42" [ref=f50e387]:
+                - img "slide31.jpg" [ref=f50e388]
+              - button "Ir para o slide 43" [ref=f50e390]:
+                - img "slide40.jpg" [ref=f50e391]
+              - button "Ir para o slide 44" [ref=f50e393]:
+                - img "slide34.jpg" [ref=f50e394]
+              - button "Ir para o slide 45" [ref=f50e396]:
+                - img "slide11.jpg" [ref=f50e397]
+              - button "Ir para o slide 46" [ref=f50e399]:
+                - img "slide10 (1).jpg" [ref=f50e400]
+              - button "Ir para o slide 47" [ref=f50e402]:
+                - img "slide41.jpg" [ref=f50e403]
+              - button "Ir para o slide 48" [ref=f50e405]:
+                - img "slide7.jpg" [ref=f50e406]
+              - button "Ir para o slide 49" [ref=f50e408]:
+                - img "slide37.jpg" [ref=f50e409]
+              - button "Ir para o slide 50" [ref=f50e411]:
+                - img "slide36.jpg" [ref=f50e412]
+              - button "Ir para o slide 51" [ref=f50e414]:
+                - img "slide39.jpg" [ref=f50e415]
+              - button "Ir para o slide 52" [ref=f50e417]:
+                - img "slide10.jpg" [ref=f50e418]
+              - button "Ir para o slide 53" [ref=f50e420]:
+                - img "slide21.jpg" [ref=f50e421]
+              - button "Ir para o slide 54" [ref=f50e423]:
+                - img "slide17 (1).jpg" [ref=f50e424]
+              - button "Ir para o slide 55" [ref=f50e426]:
+                - img "slide16 (1).jpg" [ref=f50e427]
+              - button "Ir para o slide 56" [ref=f50e429]:
+                - img "slide22.jpg" [ref=f50e430]
+              - button "Ir para o slide 57" [ref=f50e432]:
+                - img "slide25.jpg" [ref=f50e433]
+              - button "Ir para o slide 58" [ref=f50e435]:
+                - img "slide18.jpg" [ref=f50e436]
+              - button "Ir para o slide 59" [ref=f50e438]:
+                - img "slide38.jpg" [ref=f50e439]
+              - button "Ir para o slide 60" [ref=f50e441]:
+                - img "slide21 (1).jpg" [ref=f50e442]
+          - generic: "60"
+          - button "Slide anterior" [ref=f50e444]
+          - button "Próximo slide" [ref=f50e447]
+        - generic [ref=f50e450]:
+          - generic [ref=f50e451]:
+            - generic [ref=f50e461] [cursor=pointer]:
+              - link " ":
+                - /url: https://www.tripadvisor.com.br/Hotel_Review-g303461-d15672802-Reviews-Samoa_Beach_Resort-Porto_de_Galinhas_Ipojuca_State_of_Pernambuco.html
+                - generic "Leia avaliações no Tripadvisor"
+            - generic [ref=f50e462]: Samoa Beach Resort
+            - generic [ref=f50e463]:
+              - generic [ref=f50e464]: Praia de Muro Alto, Ipojuca - PE, 55593-460, Brasil Ip...
+              - generic [ref=f50e466] [cursor=pointer]: Ver no Mapa
+          - generic [ref=f50e468]:
+            - text: O resort pé na areia da maior piscina natural da América Latina, ideal para famílias que buscam mar calmo, lazer completo e férias sem preocupação. Diversão para todas as idades, estrutura consagrada
+            - generic [ref=f50e469]: Ler mais
+          - generic [ref=f50e470]:
+            - generic [ref=f50e471]: A hospedagem oferece
+            - generic [ref=f50e472]:
+              - generic [ref=f50e473]:
+                - img "Acessibilidade para Cadeira de Rodas" [ref=f50e474]
+                - generic [ref=f50e475]: Acessibilidade para Cadeira de Rodas
+              - generic [ref=f50e476]:
+                - img "Internet Banda Larga" [ref=f50e477]
+                - generic [ref=f50e478]: Internet Banda Larga
+              - generic [ref=f50e479]:
+                - img "Estacionamento Gratuito" [ref=f50e480]
+                - generic [ref=f50e481]: Estacionamento Gratuito
+              - generic [ref=f50e482]:
+                - img "SPA" [ref=f50e483]
+                - generic [ref=f50e484]: SPA
+              - generic [ref=f50e485]:
+                - img "Piscina" [ref=f50e486]
+                - generic [ref=f50e487]: Piscina
+              - generic [ref=f50e488]:
+                - img "Piscina Exterior" [ref=f50e489]
+                - generic [ref=f50e490]: Piscina Exterior
+          - button "Saber mais sobre o hotel" [ref=f50e492] [cursor=pointer]
+      - text: ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓
+    - generic [ref=f50e493]: 3 Acomodações para você, com o melhor preço garantido!
+    - generic [ref=f50e495]:
+      - generic [ref=f50e496]:
+        - generic [ref=f50e497]:
+          - generic [ref=f50e498]:
+            - generic [ref=f50e499]:
+              - generic [ref=f50e500] [cursor=pointer]
+              - generic: "6"
+              - img "Apartamento Premium" [ref=f50e502] [cursor=pointer]
+            - generic [ref=f50e503]:
+              - paragraph [ref=f50e505]: Apartamento Premium
+              - generic [ref=f50e506]:
+                - generic [ref=f50e507]:
+                  - generic [ref=f50e509]: "Ocup.max.:"
+                  - generic [ref=f50e510]: 4 Pessoas
+                - generic [ref=f50e511]:
+                  - generic [ref=f50e513]: "Área:"
+                  - generic [ref=f50e514]: 28 m2
+                - generic [ref=f50e515]:
+                  - generic [ref=f50e517]: "Vista:"
+                  - generic [ref=f50e518]: Vista para a Piscina
+              - paragraph [ref=f50e519]: 28m², Vista Piscina e Lateral Mar, com uma cama de casal king size e duas camas de solteiro (acomoda até 4 pessoas ), free Wi-Fi, espelho d...
+              - text: Ver detalhe do quarto
+          - generic [ref=f50e520]:
+            - generic [ref=f50e521]: Condições de Estadia
+            - generic [ref=f50e522]: Hóspedes
+            - generic [ref=f50e523]: Preço para 2 hóspedes
+            - generic [ref=f50e524]: Nº de quartos
+          - generic [ref=f50e526]:
+            - generic [ref=f50e528]:
+              - generic [ref=f50e529]:
+                - paragraph [ref=f50e530]:
+                  - generic [ref=f50e531]: MEIA PENSÃO - PAGAMENTO NO HOTEL
+                - generic [ref=f50e532]: Pagamento no Hotel
+              - generic [ref=f50e533]: Café da Manhã + Jantar
+              - paragraph [ref=f50e537]:
+                - generic [ref=f50e538]: Não Reembolsável
+            - generic [ref=f50e553]:
+              - generic [ref=f50e555]:
+                - generic [ref=f50e556]: R$ 2.308,90 /noite
+                - generic [ref=f50e558]: Total de R$ 2.308,90 para 1 noite
+                - generic [ref=f50e559]: Impostos e taxas não inclusos
+              - button "Escolher" [ref=f50e562] [cursor=pointer]
+          - generic [ref=f50e564]:
+            - generic [ref=f50e566]:
+              - generic [ref=f50e567]:
+                - paragraph [ref=f50e568]:
+                  - generic [ref=f50e569]: PENSÃO COMPLETA - PAGAMENTO NO HOTEL
+                - generic [ref=f50e570]: Pagamento no Hotel
+              - generic [ref=f50e571]: Café da Manhã + Almoço + Jantar
+              - paragraph [ref=f50e575]:
+                - generic [ref=f50e576]: Não Reembolsável
+            - generic [ref=f50e591]:
+              - generic [ref=f50e593]:
+                - generic [ref=f50e594]: R$ 2.668,90 /noite
+                - generic [ref=f50e596]: Total de R$ 2.668,90 para 1 noite
+                - generic [ref=f50e597]: Impostos e taxas não inclusos
+              - button "Escolher" [ref=f50e600] [cursor=pointer]
+        - generic [ref=f50e601]:
+          - generic [ref=f50e602]:
+            - generic [ref=f50e603]:
+              - generic [ref=f50e604] [cursor=pointer]
+              - generic: "5"
+              - img "Apartamento Premium Garden" [ref=f50e606] [cursor=pointer]
+            - generic [ref=f50e607]:
+              - paragraph [ref=f50e609]: Apartamento Premium Garden
+              - generic [ref=f50e610]:
+                - generic [ref=f50e611]:
+                  - generic [ref=f50e613]: "Ocup.max.:"
+                  - generic [ref=f50e614]: 4 Pessoas
+                - generic [ref=f50e615]:
+                  - generic [ref=f50e617]: "Área:"
+                  - generic [ref=f50e618]: 31 m2
+                - generic [ref=f50e619]:
+                  - generic [ref=f50e621]: "Vista:"
+                  - generic [ref=f50e622]: Vista para o Jardim
+              - paragraph [ref=f50e623]: 31m², Vista Piscina e Varanda Garden, com uma cama de casal king size e duas camas de solteiro (acomoda até 4 pessoas ), free Wi-Fi, espelho...
+              - text: Ver detalhe do quarto
+          - generic [ref=f50e624]:
+            - generic [ref=f50e625]: Condições de Estadia
+            - generic [ref=f50e626]: Hóspedes
+            - generic [ref=f50e627]: Preço para 2 hóspedes
+            - generic [ref=f50e628]: Nº de quartos
+          - generic [ref=f50e630]:
+            - generic [ref=f50e632]:
+              - generic [ref=f50e633]:
+                - paragraph [ref=f50e634]:
+                  - generic [ref=f50e635]: MEIA PENSÃO - PAGAMENTO NO HOTEL
+                - generic [ref=f50e636]: Pagamento no Hotel
+              - generic [ref=f50e637]: Café da Manhã + Jantar
+              - paragraph [ref=f50e641]:
+                - generic [ref=f50e642]: Não Reembolsável
+            - generic [ref=f50e657]:
+              - generic [ref=f50e659]:
+                - generic [ref=f50e660]: R$ 2.539,79 /noite
+                - generic [ref=f50e662]: Total de R$ 2.539,79 para 1 noite
+                - generic [ref=f50e663]: Impostos e taxas não inclusos
+              - button "Escolher" [ref=f50e666] [cursor=pointer]
+          - generic [ref=f50e668]:
+            - generic [ref=f50e670]:
+              - generic [ref=f50e671]:
+                - paragraph [ref=f50e672]:
+                  - generic [ref=f50e673]: PENSÃO COMPLETA - PAGAMENTO NO HOTEL
+                - generic [ref=f50e674]: Pagamento no Hotel
+              - generic [ref=f50e675]: Café da Manhã + Almoço + Jantar
+              - paragraph [ref=f50e679]:
+                - generic [ref=f50e680]: Não Reembolsável
+            - generic [ref=f50e695]:
+              - generic [ref=f50e697]:
+                - generic [ref=f50e698]: R$ 2.899,79 /noite
+                - generic [ref=f50e700]: Total de R$ 2.899,79 para 1 noite
+                - generic [ref=f50e701]: Impostos e taxas não inclusos
+              - button "Escolher" [ref=f50e704] [cursor=pointer]
+        - generic [ref=f50e705]:
+          - generic [ref=f50e706]:
+            - generic [ref=f50e707]:
+              - generic [ref=f50e708] [cursor=pointer]
+              - generic: "7"
+              - img "Apto com 3 Quartos Frente Mar" [ref=f50e710] [cursor=pointer]
+            - generic [ref=f50e711]:
+              - paragraph [ref=f50e713]: Apto com 3 Quartos Frente Mar
+              - generic [ref=f50e714]:
+                - generic [ref=f50e715]:
+                  - generic [ref=f50e717]: "Ocup.max.:"
+                  - generic [ref=f50e718]: 7 Pessoas
+                - generic [ref=f50e719]:
+                  - generic [ref=f50e721]: "Área:"
+                  - generic [ref=f50e722]: 100 m2
+                - generic [ref=f50e723]:
+                  - generic [ref=f50e725]: "Vista:"
+                  - generic [ref=f50e726]: Vista para o Oceano
+              - paragraph [ref=f50e727]: Apartamento frente mar, são três quartos, sendo duas suítes e um quarto com três camas de solteiro e um banheiro social. Todos os quartos te...
+              - text: Ver detalhe do quarto
+          - generic [ref=f50e728]:
+            - generic [ref=f50e729]: Condições de Estadia
+            - generic [ref=f50e730]: Hóspedes
+            - generic [ref=f50e731]: Preço para 2 hóspedes
+            - generic [ref=f50e732]: Nº de quartos
+          - generic [ref=f50e734]:
+            - generic [ref=f50e736]:
+              - generic [ref=f50e737]:
+                - paragraph [ref=f50e738]:
+                  - generic [ref=f50e739]: MEIA PENSÃO - PAGAMENTO NO HOTEL
+                - generic [ref=f50e740]: Pagamento no Hotel
+              - generic [ref=f50e741]: Café da Manhã + Jantar
+              - paragraph [ref=f50e745]:
+                - generic [ref=f50e746]: Não Reembolsável
+              - text: Restam 2 quartos
+            - generic [ref=f50e761]:
+              - generic [ref=f50e763]:
+                - generic [ref=f50e764]: R$ 3.988,10 /noite
+                - generic [ref=f50e766]: Total de R$ 3.988,10 para 1 noite
+                - generic [ref=f50e767]: Impostos e taxas não inclusos
+              - button "Escolher" [ref=f50e770] [cursor=pointer]
+          - generic [ref=f50e772]:
+            - generic [ref=f50e774]:
+              - generic [ref=f50e775]:
+                - paragraph [ref=f50e776]:
+                  - generic [ref=f50e777]: PENSÃO COMPLETA - PAGAMENTO NO HOTEL
+                - generic [ref=f50e778]: Pagamento no Hotel
+              - generic [ref=f50e779]: Café da Manhã + Almoço + Jantar
+              - paragraph [ref=f50e783]:
+                - generic [ref=f50e784]: Não Reembolsável
+              - text: Restam 2 quartos
+            - generic [ref=f50e799]:
+              - generic [ref=f50e801]:
+                - generic [ref=f50e802]: R$ 4.348,10 /noite
+                - generic [ref=f50e804]: Total de R$ 4.348,10 para 1 noite
+                - generic [ref=f50e805]: Impostos e taxas não inclusos
+              - button "Escolher" [ref=f50e808] [cursor=pointer]
+      - generic [ref=f50e809]:
+        - generic [ref=f50e810]:
+          - generic [ref=f50e811]: Meu Carrinho
+          - generic [ref=f50e814]:
+            - generic [ref=f50e815]:
+              - generic [ref=f50e816]: Samoa Beach Resort
+              - generic [ref=f50e818]:
+                - generic [ref=f50e819]:
+                  - generic [ref=f50e820]: 08 Dez
+                  - generic [ref=f50e827]: 09 Dez
+                - generic [ref=f50e830]:
+                  - text: (
+                  - generic [ref=f50e831]: "1"
+                  - generic [ref=f50e832]: noites)
+            - generic [ref=f50e833]: Selecione quartos da lista ao lado para reservar.
+        - generic [ref=f50e835]:
+          - button "Reservar Agora" [disabled]
+  - generic [ref=f50e837]:
+    - generic [ref=f50e838]:
+      - generic [ref=f50e839]:
+        - generic [ref=f50e840]:
+          - img "contact" [ref=f50e841]
+          - text: reservas@samoaresort.com.br
+        - generic [ref=f50e842]:
+          - img "contact" [ref=f50e843]
+          - text: "+558121255180"
+      - generic [ref=f50e844]:
+        - text: © 2026 Samoa Beach Resort.
+        - generic [ref=f50e845]: Política de Cookies
+    - generic [ref=f50e846]:
+      - text: Powered by
+      - img "omnibees" [ref=f50e847]
+  - link [ref=f50e848] [cursor=pointer]:
+    - /url: https://api.whatsapp.com/send?phone=5581982649638
+  - generic [ref=f50e851]:
+    - generic [ref=f50e852]: Este site armazena cookies em seu computador. Esses cookies são usados para coletar informações sobre como você interage com nosso site e nos permite lembrar de você. Usamos essas informações para melhorar e personalizar sua experiência e para análises e métricas sobre nossos visitantes, tanto nesse site quanto em outras mídias. Para obter mais informações sobre os cookies que usamos, leia nossa Política de Cookies e privacidade.
+    - button "Aceitar" [ref=f50e853] [cursor=pointer]

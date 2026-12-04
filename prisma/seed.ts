@@ -741,6 +741,30 @@ async function main() {
     console.log("Preços reais La Fleur (promo real, de +35%) aplicados (samoaPricesLaFleurV1).");
   }
 
+  // Tarifas reais do motor oficial (Omnibees, 2 adultos, dez/2026–fev/2027) com MEIA PENSÃO como base ("de"); por = de −35%.
+  // Pensão completa custa +R$358 a R$410/noite (mostrado na descrição/amenidade). Nunca uma categoria melhor fica mais barata que a inferior.
+  const samoaBoardFlag = await db.setting.findUnique({ where: { key: "samoaPricesV4" } }).catch(() => null);
+  if (!samoaBoardFlag) {
+    const deMeia: Record<string, number> = {
+      "Apartamento Superior": 2966.77, "Apartamento Premium": 3324.77, "Apartamento Premium Garden": 3682.77,
+      "Apto com 2 Quartos Frente Mar": 3852.28, "Apto com 2 Quartos Piscina Frente Mar": 4210.28,
+      "Apto com 3 Quartos Frente Mar": 4430.28, "Apto com 3 Quartos Piscina Frente Mar": 4788.28,
+      "La Fleur Collection 2 Quartos": 6274.85, "La Fleur Collection 3 Quartos": 6852.85,
+    };
+    const pensaoNota = " Diária com meia pensão (café da manhã + jantar). Pensão completa (com almoço) por cerca de + R$ 358 a R$ 410/noite.";
+    for (const [nome, de] of Object.entries(deMeia)) {
+      const room = await db.room.findFirst({ where: { hotelId: samoa.id, name: nome } });
+      if (!room) continue;
+      const orig = Math.round(de * 100);
+      const amen = Array.isArray(room.amenities) ? (room.amenities as string[]) : [];
+      const amenities = amen.includes("Meia pensão inclusa") ? amen : ["Meia pensão inclusa", ...amen];
+      const description = (room.description || "").includes("meia pensão") ? room.description : (room.description || "") + pensaoNota;
+      await db.room.update({ where: { id: room.id }, data: { priceOriginalCents: orig, pricePromoCents: Math.round(orig * 0.65), amenities, description } });
+    }
+    await db.setting.upsert({ where: { key: "samoaPricesV4" }, update: {}, create: { key: "samoaPricesV4", value: true } });
+    console.log("Preços reais Samoa (meia pensão −35% + info pensão completa) aplicados (samoaPricesV4).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();

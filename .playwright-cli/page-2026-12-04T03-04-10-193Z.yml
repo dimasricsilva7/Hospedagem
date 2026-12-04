@@ -1,0 +1,292 @@
+- generic [ref=e1]:
+  - dialog "Gerenciar consentimento" [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: Gerenciar consentimento
+      - button "Fechar diálogo" [active] [ref=e5] [cursor=pointer]:
+        - img [aria-hidden] [ref=e6]: 
+    - generic [ref=e8]: Para proporcionar uma melhor experiência, usamos tecnologias como cookies para armazenar e/ou acessar informações do dispositivo. O consentimento com essas tecnologias nos permite processar dados como comportamento da navegação ou IDs exclusivos neste site. O não consentimento ou a revogação do consentimento pode afetar negativamente determinados recursos e funções.
+    - generic [ref=e10]:
+      - button "Aceitar" [ref=e11] [cursor=pointer]
+      - button "Rejeitar" [ref=e12] [cursor=pointer]
+      - button "Ver preferências" [ref=e13] [cursor=pointer]
+    - list [ref=e15]:
+      - listitem [ref=e16]:
+        - link "Política de cookies" [ref=e17] [cursor=pointer]:
+          - /url: https://lafleurcollection.com.br/politica-de-cookies-br/
+      - listitem [ref=e18]:
+        - link "Política de Privacidade" [ref=e19] [cursor=pointer]:
+          - /url: https://lafleurcollection.com.br/politica-de-privacidade/
+      - listitem
+  - link "Ir para o conteúdo" [ref=e20] [cursor=pointer]:
+    - /url: "#content"
+  - generic [ref=e21]:
+    - banner:
+      - banner [ref=e22]:
+        - link [ref=e26] [cursor=pointer]:
+          - /url: https://lafleurcollection.com.br
+        - navigation "Menu" [ref=e30]:
+          - list [ref=e31]:
+            - listitem [ref=e32]:
+              - link "Início" [ref=e33] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/
+            - listitem [ref=e34]:
+              - link "Quem Somos" [ref=e35] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/quem-somos/
+            - listitem [ref=e36]:
+              - link "Hóspedes" [ref=e37] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/hospedes/
+            - listitem [ref=e38]:
+              - link "Proprietários" [ref=e39] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/proprietarios/
+            - listitem [ref=e40]:
+              - link "Nossa Coleção" [ref=e41] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/nossa-colecao/
+            - listitem [ref=e42]:
+              - link "Experiências" [ref=e43] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/experiencias/
+            - listitem [ref=e44]:
+              - link "Promoções" [ref=e45] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/
+            - listitem [ref=e46]:
+              - link "Blog" [ref=e47] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e48]:
+              - link "Contato" [ref=e49] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/contato/
+        - generic [ref=e50]:
+          - list [ref=e53]:
+            - listitem [ref=e54]:
+              - link "Linkedin-in" [ref=e55] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/la-fleur-collection-97803430a/
+            - listitem [ref=e59]:
+              - link "Instagram" [ref=e60] [cursor=pointer]:
+                - /url: https://www.instagram.com/lafleurcollection.oficial
+          - navigation "Language switcher" [ref=e66]:
+            - list [ref=e67]:
+              - listitem [ref=e68]:
+                - link [ref=e69] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/
+                  - img "BR" [ref=e71]
+              - listitem [ref=e72]:
+                - link [ref=e73] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/en/home-en/
+                  - img "EN" [ref=e75]
+              - listitem [ref=e76]:
+                - link [ref=e77] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/es/comenzar/
+                  - img "ES" [ref=e79]
+          - link "Reservar" [ref=e83] [cursor=pointer]:
+            - /url: https://lafleur.stays.net/pt/
+    - generic [ref=e87]:
+      - generic [ref=e90]:
+        - group "1 / 8" [ref=e91]
+        - group "2 / 8" [ref=e93]
+        - group "3 / 8" [ref=e95]
+        - group "4 / 8" [ref=e97]
+        - group "5 / 8" [ref=e99]
+        - group "6 / 8" [ref=e101]
+        - group "7 / 8" [ref=e103]
+        - group "8 / 8" [ref=e105]
+        - group "1 / 8" [ref=e107]
+        - group "2 / 8" [ref=e109]
+        - group "3 / 8" [ref=e111]
+        - group "4 / 8" [ref=e113]
+        - group "5 / 8" [ref=e115]
+        - group "6 / 8" [ref=e117]
+        - group "7 / 8" [ref=e119]
+        - group "8 / 8" [ref=e121]
+        - group "1 / 8" [ref=e123]
+        - group "2 / 8" [ref=e125]
+        - group "3 / 8" [ref=e127]
+        - group "4 / 8" [ref=e129]
+        - group "5 / 8" [ref=e131]
+        - group "6 / 8" [ref=e133]
+        - group "7 / 8" [ref=e135]
+        - group "8 / 8" [ref=e137]
+      - search [ref=e160]:
+        - generic [ref=e161]:
+          - generic [aria-hidden] [ref=e165]: 
+          - generic [aria-hidden] [ref=e169]: 
+          - generic [ref=e171]:
+            - generic [aria-hidden] [ref=e173]: 
+            - combobox [ref=e174]:
+              - option "Hóspedes" [disabled] [selected]
+              - option "1 Pessoa"
+              - option "2 Pessoas"
+              - option "3 Pessoas"
+              - option "4 Pessoas"
+              - option "5 Pessoas"
+              - option "6 Pessoas"
+              - option "7 Pessoas"
+              - option "8 Pessoas"
+          - button " Pesquisar" [ref=e176] [cursor=pointer]:
+            - generic [ref=e177]: 
+            - text: Pesquisar
+      - generic [ref=e178]:
+        - heading "Promoções Exclusivas" [level=2] [ref=e181]
+        - generic [ref=e186]:
+          - button "Promoção anterior" [ref=e187] [cursor=pointer]: ‹
+          - generic [ref=e189]:
+            - generic [ref=e190]:
+              - link [ref=e192] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/natal2026/
+              - heading [level=2] [ref=e194]:
+                - link [ref=e195] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/promocoes/natal2026/
+                  - generic [ref=e196]:
+                    - text: O melhor presente é estar junto neste paraíso.
+                    - strong [ref=e197]: Antecipe e garanta o seu Natal na praia de Muro Alto.
+            - generic [ref=e198]:
+              - link [ref=e200] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/reveillon2027/
+              - heading [level=2] [ref=e202]:
+                - link [ref=e203] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/promocoes/reveillon2027/
+                  - generic [ref=e204]:
+                    - text: Comece o ano novo com os pés na areia. Viva a virada na exclusiva praia de Muro Alto.
+                    - strong [ref=e205]: Vagas Limitadas.
+            - generic [ref=e206]:
+              - link [ref=e208] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+              - heading [level=2] [ref=e210]:
+                - link [ref=e211] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+                  - generic [ref=e212]:
+                    - text: O verão perfeito começa aqui.
+                    - strong [ref=e213]: Antecipe e garanta o seu verão de 2027 na praia de Muro Alto.
+            - generic [ref=e214]:
+              - link [ref=e216] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+              - heading [level=2] [ref=e218]:
+                - link [ref=e219] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+                  - generic [ref=e220]:
+                    - text: Onde cada momento se transforma e memória.
+                    - strong [ref=e221]: Reserve Agora.
+            - generic [ref=e222]:
+              - link [ref=e224] [cursor=pointer]:
+                - /url: https://lafleur.stays.net/pt/search?from=2027-02-05&to=2027-02-10&persons=2
+              - heading [level=2] [ref=e226]:
+                - link [ref=e227] [cursor=pointer]:
+                  - /url: https://lafleur.stays.net/pt/search?from=2027-02-05&to=2027-02-10&persons=2
+                  - generic [ref=e228]:
+                    - text: O melhor carnaval está aqui.
+                    - strong [ref=e229]: Garanta sua reserva com antecedência.
+            - generic [ref=e230]:
+              - link [ref=e232] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+              - heading [level=2] [ref=e234]:
+                - link [ref=e235] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+                  - generic [ref=e236]:
+                    - text: Diversão sob o sol de Muro Alto.
+                    - strong [ref=e237]: Viva o extraordinário em família. Reserva Agora.
+            - generic [ref=e238]:
+              - link [ref=e240] [cursor=pointer]:
+                - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+              - heading [level=2] [ref=e242]:
+                - link [ref=e243] [cursor=pointer]:
+                  - /url: https://lafleurcollection.com.br/promocoes/verao2027/
+                  - generic [ref=e244]:
+                    - text: Descubra o azul turquesa da melhor época do ano.
+                    - strong [ref=e245]: Reserva Agora.
+          - button "Próxima promoção" [ref=e246] [cursor=pointer]: ›
+      - heading "Vantagens de Escolher La Fleur Collection" [level=2] [ref=e259]
+      - generic [ref=e263]:
+        - generic [ref=e265]:
+          - heading "Depoimentos" [level=2] [ref=e268]
+          - heading "Veja o que nossos hóspedes e parceiros falam" [level=2] [ref=e271]
+        - generic [ref=e277]:
+          - generic [ref=e279]:
+            - generic [ref=e285]:
+              - generic [ref=e289]:
+                - generic [ref=e290]: Flamarion
+                - generic [ref=e291]: Mauá, Brasil
+              - paragraph [ref=e293]: Excepcional. Flat com 03 quartos...piscina privativa...lugar maravilhoso...com piscinas e beira mar..é o melhor..pode usar...o hotel Samoa do lado...as piscinas..bares e restaurantes. Recomendo com certeza.
+              - generic [ref=e294]:
+                - generic [ref=e295]: 
+                - generic [ref=e297]: 
+                - generic [ref=e299]: 
+                - generic [ref=e301]: 
+                - generic [ref=e303]: 
+            - generic [ref=e307]:
+              - generic [ref=e311]:
+                - generic [ref=e312]: Antônio
+                - generic [ref=e313]: Recife, Brasil
+              - paragraph [ref=e315]: Ótimo. Tudo perfeito, voltarei.
+              - generic [ref=e316]:
+                - generic [ref=e317]: 
+                - generic [ref=e319]: 
+                - generic [ref=e321]: 
+                - generic [ref=e323]: 
+                - generic [ref=e325]: 
+            - generic [ref=e329]:
+              - generic [ref=e333]:
+                - generic [ref=e334]: Luciano
+                - generic [ref=e335]: Recife, Brasil
+              - paragraph [ref=e337]: Ótima localização e comodidades. apartamento bem montado e com todos os utensílios necessários.
+              - generic [ref=e338]:
+                - generic [ref=e339]: 
+                - generic [ref=e341]: 
+                - generic [ref=e343]: 
+                - generic [ref=e345]: 
+                - generic [ref=e347]: 
+            - generic [ref=e351]:
+              - generic [ref=e355]:
+                - generic [ref=e356]: Michele
+                - generic [ref=e357]: Brasil
+              - paragraph [ref=e359]:
+                - text: Foi uma estadia maravilhosa, a praia na frente excepcional, o condomínio com toda a infraestrutura necessária ideal para quem vai com crianças. Voltaremos com toda a certeza
+                - img "😍" [ref=e360]
+              - generic [ref=e361]:
+                - generic [ref=e362]: 
+                - generic [ref=e364]: 
+                - generic [ref=e366]: 
+                - generic [ref=e368]: 
+                - generic [ref=e370]: 
+            - generic [ref=e374]:
+              - generic [ref=e378]:
+                - generic [ref=e379]: Georgina
+                - generic [ref=e380]: Pernambuco, Brasil
+              - paragraph [ref=e382]: O fato de ter o Samoa como apoio faz toda diferença.
+              - generic [ref=e383]:
+                - generic [ref=e384]: 
+                - generic [ref=e386]: 
+                - generic [ref=e388]: 
+                - generic [ref=e390]: 
+                - generic [ref=e392]: 
+          - generic:
+            - button "" [ref=e397] [cursor=pointer]
+            - button "" [ref=e399] [cursor=pointer]
+          - generic [ref=e401]:
+            - button [ref=e402] [cursor=pointer]
+            - button [ref=e403] [cursor=pointer]
+    - contentinfo [ref=e405]:
+      - generic [ref=e407]:
+        - generic [ref=e416]:
+          - list [ref=e419]:
+            - listitem [ref=e420]:
+              - link "Linkedin-in" [ref=e421] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/la-fleur-collection-97803430a/
+            - listitem [ref=e425]:
+              - link "Instagram" [ref=e426] [cursor=pointer]:
+                - /url: https://www.instagram.com/lafleurcollection.oficial/
+          - heading [level=2] [ref=e432]:
+            - text: "DPO: Ana Luiza Vasconcelos ·"
+            - link "dpo@grupoara.com.br" [ref=e433] [cursor=pointer]:
+              - /url: mailto:dpo@grupoara.com.br
+          - 'heading "CNPJ: 55.056.723/0001-02 | ARA HOSPITALIDADE LTDA" [level=2] [ref=e436]'
+        - generic [ref=e443]: © 2026 Todos os direitos reservados. Uma empresa da ARA Resorts.
+  - generic [ref=e449]: desktop
+  - generic:
+    - iframe
+  - generic [ref=e451] [cursor=pointer]:
+    - generic [ref=e452]:
+      - emphasis [ref=e453]:
+        - img "Avatar" [ref=e454]
+      - generic [ref=e455]:
+        - generic [ref=e456]: ×
+        - generic [ref=e457]: Melhor preço aqui!
+        - generic [ref=e458]: Atendimento 24h
+        - generic [ref=e459]: Reserve já
+    - mark [ref=e461]: "1"

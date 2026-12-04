@@ -1,0 +1,2 @@
+[    2315ms] [LOG] TTD V2 event {advertiserId: iswcy2p, pixelIds: Array(1), order_id: , td1: 20, td2: 0} @ :1
+[    3303ms] [ERROR] Not signed in with the identity provider. @ https://www.booking.com/searchresults.pt-br.html?ss=Samoa%20Beach%20Resort%20Muro%20Alto&checkin=2027-09-14&checkout=2027-09-16&group_adults=2&no_rooms=1&group_children=0&selected_currency=BRL:0

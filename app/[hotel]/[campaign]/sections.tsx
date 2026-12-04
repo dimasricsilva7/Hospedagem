@@ -107,6 +107,7 @@ export function Hero({
   accent,
   trust,
   reservarPath,
+  reserveFirst,
   variant,
 }: {
   data: CampaignContent["hero"];
@@ -116,6 +117,7 @@ export function Hero({
   accent: string;
   trust: string[];
   reservarPath?: string;
+  reserveFirst?: boolean;
   variant?: string;
 }) {
   const endLabel = countdown.endsAt ? shortDate(countdown.endsAt) : "";
@@ -182,10 +184,10 @@ export function Hero({
 
         {/* CTAs */}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#form" className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-black shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: accent }}>
-            {data.ctaLabel}
+          <a href={reserveFirst && reservarPath ? reservarPath : "#form"} className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-black shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: accent }}>
+            {reserveFirst ? "Reservar agora" : data.ctaLabel}
           </a>
-          {reservarPath && (
+          {reservarPath && !reserveFirst && (
             <a href={reservarPath} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/50 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/15">
               <CalendarDays className="size-5" /> Reservar agora
             </a>
@@ -213,7 +215,7 @@ function shortDate(iso: string): string {
 }
 
 // ── Aviso de urgência (abaixo do hero) ────────────────────────────────────────
-export function UrgencyBand({ brand, accent, reservarPath, image }: { brand: string; accent: string; reservarPath?: string; image?: string }) {
+export function UrgencyBand({ brand, accent, reservarPath, reserveFirst, image }: { brand: string; accent: string; reservarPath?: string; reserveFirst?: boolean; image?: string }) {
   return (
     <section className="relative overflow-hidden px-5 py-20 text-center text-white" style={image ? undefined : { background: `linear-gradient(120deg, color-mix(in srgb, ${brand} 80%, #000), ${brand})` }}>
       {image && (
@@ -239,10 +241,10 @@ export function UrgencyBand({ brand, accent, reservarPath, image }: { brand: str
             A Black Friday já começou — garanta as melhores datas de dezembro e janeiro antes que as acomodações se esgotem.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="#form" className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-black shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: accent }}>
-              Quero as ofertas
+            <a href={reserveFirst && reservarPath ? reservarPath : "#form"} className="inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-black shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: accent }}>
+              {reserveFirst ? "Montar minha reserva" : "Quero as ofertas"}
             </a>
-            {reservarPath && (
+            {reservarPath && !reserveFirst && (
               <a href={reservarPath} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/10">
                 <CalendarDays className="size-5" /> Montar minha reserva
               </a>
@@ -654,7 +656,7 @@ export function FaqSection({ data, brand }: { data: CampaignContent["faq"]; bran
 }
 
 // ── CTA final ────────────────────────────────────────────────────────────────
-export function FinalCta({ data, brand, reservarPath }: { data: CampaignContent["finalCta"]; brand: string; reservarPath?: string }) {
+export function FinalCta({ data, brand, reservarPath, reserveFirst }: { data: CampaignContent["finalCta"]; brand: string; reservarPath?: string; reserveFirst?: boolean }) {
   return (
     <section className="relative overflow-hidden px-5 py-28 text-center">
       {data.bg ? <Image src={data.bg} alt="" fill sizes="100vw" className="object-cover" /> : <div className="absolute inset-0" style={{ backgroundColor: brand }} />}
@@ -667,10 +669,10 @@ export function FinalCta({ data, brand, reservarPath }: { data: CampaignContent[
           <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">{data.title}</h2>
           {data.subtitle && <p className="mt-4 text-lg text-white/85">{data.subtitle}</p>}
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="#form" className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-semibold shadow-xl transition hover:-translate-y-0.5" style={{ color: brand }}>
-              {data.ctaLabel}
+            <a href={reserveFirst && reservarPath ? reservarPath : "#form"} className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-semibold shadow-xl transition hover:-translate-y-0.5" style={{ color: brand }}>
+              {reserveFirst ? "Reservar agora" : data.ctaLabel}
             </a>
-            {reservarPath && (
+            {reservarPath && !reserveFirst && (
               <a href={reservarPath} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/50 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/10">
                 <CalendarDays className="size-5" /> Reservar agora
               </a>

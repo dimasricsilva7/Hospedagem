@@ -1,0 +1,304 @@
+[     650ms] [ERROR] TypeError: t.ajaxSetup is not a function
+    at https://lafleur.stays.net/js/app.js?ver=131d4465a0:5:739
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9799
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.emit (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9770)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7668)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[     654ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'fadeIn')
+    at i (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:65)
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285)
+    at X (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5082)
+    at et (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5520)
+    at Object.n [as require] (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11294)
+    at requirejs (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1837)
+    at e.appError [as onError] (https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:1:3614) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   14039ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   14207ms] [ERROR] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158 @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   14214ms] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+[   14213ms] [ERROR] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   14217ms] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+[   14228ms] [LOG] [ask-pixel] dataLayer null {event: pageview} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14228ms] [LOG] [ask-pixel] dataLayer null [js, Fri Dec 04 2026 00:06:42 GMT-0300 (Horário Padrão de Brasília)] @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14229ms] [LOG] [ask-pixel] dataLayer null [config, G-ZM96H9YVMD] @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14229ms] [LOG] [ask-pixel] dataLayer null [set, Object] @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14230ms] [LOG] HsystemBookingRequestScan isHsystem false @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14318ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14339ms] [LOG] [ask-pixel] dataLayer null {event: gtm.dom} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14343ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14352ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14361ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14373ms] [ERROR] TypeError: i.each is not a function
+    at i (https://lafleur.stays.net/common/js/html5storage.js?ver=131d4465a0:29:55)
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9799
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.emit (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9770)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7668)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285)
+    at X (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5082)
+    at Object.completeLoad (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12096)
+    at HTMLScriptElement.onScriptLoad (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12990)
+    at HTMLScriptElement.o (https://errbit.stays.net/web/js/build/tinelic.js:2:5625) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14390ms] [LOG] [ask-pixel] dataLayer null {event: gtm.load} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14905ms] [LOG] params 1 {isTest: undefined, param: undefined} @ https://cdn.asksuite.com/app.js?v=1793372331454:0
+[   14909ms] [LOG] [Asksuite] - Started App @ https://cdn.asksuite.com/app.js?v=1793372331454:0
+[   14912ms] [LOG] [Asksuite] - Loaded @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14912ms] [LOG] Layout from getCtaHtml @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   14919ms] [LOG] [initPageScripts] params undefined @ https://cdn.asksuite.com/app.js?v=1793372331454:0
+[   16071ms] [ERROR] TypeError: t.ajaxSetup is not a function
+    at https://lafleur.stays.net/js/app.js?ver=131d4465a0:5:739
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9799
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.emit (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9770)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7668)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   16073ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'fadeIn')
+    at i (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:65)
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285)
+    at X (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5082)
+    at et (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5520)
+    at Object.n [as require] (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11294)
+    at requirejs (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1837)
+    at e.appError [as onError] (https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:1:3614) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   32124ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   32214ms] [ERROR] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158 @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   32216ms] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+[   32217ms] [ERROR] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558) @ https://lafleur.stays.net/common/js/env.js?ver=131d4465a0:0
+[   32222ms] TypeError: t.getJSON is not a function
+    at Object.load (https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:8928)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:8965)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at G (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:3949)
+    at o.callPlugin (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7836)
+    at o.fetch (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6532)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7756)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+[   32228ms] [LOG] [ask-pixel] dataLayer null {event: pageview, gtm.uniqueEventId: 3} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32228ms] [LOG] [ask-pixel] dataLayer null [js, Fri Dec 04 2026 00:06:58 GMT-0300 (Horário Padrão de Brasília)] @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32229ms] [LOG] [ask-pixel] dataLayer null [config, G-ZM96H9YVMD] @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32229ms] [LOG] [ask-pixel] dataLayer null [set, Object] @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32229ms] [LOG] [ask-pixel] dataLayer null {event: gtm.scrollDepth, gtm.scrollThreshold: 90, gtm.scrollUnits: percent, gtm.scrollDirection: vertical, gtm.triggers: 10} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32230ms] [LOG] HsystemBookingRequestScan isHsystem false @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32267ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32303ms] [LOG] [ask-pixel] dataLayer null {event: gtm.dom} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32306ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32322ms] [ERROR] TypeError: i.each is not a function
+    at i (https://lafleur.stays.net/common/js/html5storage.js?ver=131d4465a0:29:55)
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9799
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.emit (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9770)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7668)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285)
+    at X (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5082)
+    at Object.completeLoad (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12096)
+    at HTMLScriptElement.onScriptLoad (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12990)
+    at HTMLScriptElement.o (https://errbit.stays.net/web/js/build/tinelic.js:2:5625) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32323ms] [ERROR] TypeError: i.each is not a function
+    at i (https://lafleur.stays.net/common/js/html5storage.js?ver=131d4465a0:29:55)
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9388)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9799
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.emit (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9770)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7668)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285)
+    at X (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:5082)
+    at Object.completeLoad (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12096)
+    at HTMLScriptElement.onScriptLoad (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12990)
+    at HTMLScriptElement.o (https://errbit.stays.net/web/js/build/tinelic.js:2:5625) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32331ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'jquery')
+    at https://lafleur.stays.net/common/js/main.js?ver=131d4465a0:22:41182
+    at Object.execCb (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:12870)
+    at o.check (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:7078)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9686)
+    at Object.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:11938)
+    at o.<anonymous> (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9558)
+    at https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:1158
+    at w (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:660)
+    at o.enable (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:9091)
+    at o.init (https://lafleur.stays.net/common/js/require.js?ver=131d4465a0:4:6285) @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32444ms] [LOG] [ask-pixel] dataLayer null {event: gtm.load} @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32561ms] [LOG] params 1 {isTest: undefined, param: undefined} @ https://cdn.asksuite.com/app.js?v=1793372331454:0
+[   32563ms] [LOG] [Asksuite] - Started App @ https://cdn.asksuite.com/app.js?v=1793372331454:0
+[   32564ms] [LOG] [Asksuite] - Loaded @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32565ms] [LOG] Layout from getCtaHtml @ https://errbit.stays.net/web/js/build/tinelic.js:1
+[   32571ms] [LOG] [initPageScripts] params undefined @ https://cdn.asksuite.com/app.js?v=1793372331454:0

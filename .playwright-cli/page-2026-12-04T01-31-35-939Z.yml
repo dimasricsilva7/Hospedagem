@@ -1,0 +1,234 @@
+- generic [ref=f36e3]:
+  - link "Pular para o conteúdo principal" [ref=f36e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f36e7]:
+    - banner [ref=f36e22]:
+      - generic [ref=f36e23]:
+        - navigation [ref=f36e24]:
+          - link "Booking.com" [ref=f36e28] [cursor=pointer]:
+            - /url: https://www.booking.com/index.pt-br.html
+          - generic [ref=f36e31]:
+            - button "Preços em Real BRL" [ref=f36e33] [cursor=pointer]:
+              - generic [ref=f36e34]: BRL
+            - 'button "Idioma: Português (BR)" [ref=f36e36] [cursor=pointer]'
+            - link "Apoio ao cliente" [ref=f36e41] [cursor=pointer]:
+              - /url: https://secure.booking.com/help.pt-br.html?source=header&src=profile_contact_cs
+            - link "Anuncie sua propriedade" [ref=f36e46] [cursor=pointer]:
+              - /url: https://join.booking.com/?utm_source=topbar
+            - link "Cadastrar uma conta" [ref=f36e48] [cursor=pointer]:
+              - /url: https://account.booking.com/auth/oauth2?client_id=vO1Kblk7xX9tUn2cpZLS&redirect_uri=https%3A%2F%2Fsecure.booking.com%2Flogin.html%3Fop%3Doauth_return&response_type=code&lang=pt-br&aid=304142&bkng_action=searchresults_irene&prompt=signin&state=UtsCxg2BO_CBo17EVm4KTsuUU_mo8EQCezjvbmFvKPZrqbm7_hz08SYfd_fab2DLD6LDbaYVtMu7CqqB9XQQA8zGU63zGoYGs2QlofWgfzFxIftLS-C7ijuiB3Ccy2_AFSTm-oOJ3f4JTxLT86ADXInkb_D0ZJ13-JhvLDQJGhBWCk0wsom4eP4UZ7FNDPXWE1AK3CXw5tJ96iRTkiB9pLPU4a1pugBUUSH0woEffhCETeKkySodQeJByt2XpqOAeq2IdjJWHpqksPTP5GELKpz6E1goQO5VRA_plN96gmoQ0UHjdhWe1nqfesrafIAmDodStUr3w5jlirUIflHGBixcYv7Bv7pOrp2bOpNq1qmV1D_WvqdoLPC1h8c-PaStg_0dwm_pKSWbT3hm3mnButJhIyvJ5BVd-h4XbeSump_am2vjfgBImuDJlJ8ysk2x4opGjdpRFJrqgu2SuTc%3D*eyJpZCI6InRyYXZlbGxlcl9oZWFkZXIifQ%3D%3D
+              - generic [ref=f36e49]: Cadastre-se
+            - link "Login" [ref=f36e51] [cursor=pointer]:
+              - /url: https://account.booking.com/auth/oauth2?client_id=vO1Kblk7xX9tUn2cpZLS&redirect_uri=https%3A%2F%2Fsecure.booking.com%2Flogin.html%3Fop%3Doauth_return&response_type=code&lang=pt-br&aid=304142&bkng_action=searchresults_irene&prompt=signin&state=UtsCxg2BO_CBo17EVm4KTsuUU_mo8EQCezjvbmFvKPZrqbm7_hz08SYfd_fab2DLD6LDbaYVtMu7CqqB9XQQA8zGU63zGoYGs2QlofWgfzFxIftLS-C7ijuiB3Ccy2_AFSTm-oOJ3f4JTxLT86ADXInkb_D0ZJ13-JhvLDQJGhBWCk0wsom4eP4UZ7FNDPXWE1AK3CXw5tJ96iRTkiB9pLPU4a1pugBUUSH0woEffhCETeKkySodQeJByt2XpqOAeq2IdjJWHpqksPTP5GELKpz6E1goQO5VRA_plN96gmoQ0UHjdhWe1nqfesrafIAmDodStUr3w5jlirUIflHGBixcYv7Bv7pOrp2bOpNq1qmV1D_WvqdoLPC1h8c-PaStg_0dwm_pKSWbT3hm3mnButJhIyvJ5BVd-h4XbeSump_am2vjfgBImuDJlJ8ysk2x4opGjdpRFJrqgu2SuTc%3D*eyJpZCI6InRyYXZlbGxlcl9oZWFkZXIifQ%3D%3D
+        - navigation "O que você está procurando?" [ref=f36e53]:
+          - menubar [ref=f36e55]:
+            - menuitem "Hospedagens" [ref=f36e56] [cursor=pointer]
+            - menuitem "Voos" [ref=f36e62] [cursor=pointer]
+            - menuitem "Aluguel de carros" [ref=f36e68] [cursor=pointer]
+            - menuitem "Atividades" [ref=f36e74] [cursor=pointer]
+            - menuitem "Transfers" [ref=f36e80] [cursor=pointer]
+    - main [ref=f36e89]:
+      - generic [ref=f36e101]:
+        - region "Buscar propriedades" [ref=f36e104]:
+          - generic [ref=f36e105]:
+            - generic [ref=f36e114]:
+              - generic [ref=f36e115]: Inserir destino
+              - combobox "Inserir destino" [ref=f36e119]
+            - button "Selecionar datas sex., 4 de dez. — sáb., 5 de dez." [ref=f36e122] [cursor=pointer]:
+              - generic [ref=f36e127]:
+                - generic [ref=f36e128]: Selecionar datas
+                - generic [ref=f36e129]: sex., 4 de dez. — sáb., 5 de dez.
+            - generic [ref=f36e135] [cursor=pointer]:
+              - generic [ref=f36e136]: Selecione a ocupação
+              - 'button "Número de viajantes e quartos. Atualmente selecionado: 2 adultos · 0 criança · 1 cômodo" [ref=f36e138]':
+                - generic [ref=f36e139]: 2 adultos · 0 criança · 1 cômodo
+            - button "Pesquisar" [ref=f36e145] [cursor=pointer]
+        - generic [ref=f36e148]:
+          - button "Mostrar no mapa" [ref=f36e157] [cursor=pointer]
+          - generic [ref=f36e164]:
+            - heading "0 propriedade tem disponibilidade neste destino e arredores" [level=1] [ref=f36e165]
+            - radiogroup "Alterar a visualização" [ref=f36e166]:
+              - generic [ref=f36e167]:
+                - radio "Lista" [checked] [ref=f36e168]
+                - generic [ref=f36e169] [cursor=pointer]: Lista
+                - radio "Grade" [ref=f36e170]
+                - generic [ref=f36e171] [cursor=pointer]: Grade
+    - contentinfo [ref=f36e185]:
+      - navigation "Links rápidos" [ref=f36e188]:
+        - list [ref=f36e189]:
+          - listitem [ref=f36e190]:
+            - link "Países" [ref=f36e191] [cursor=pointer]:
+              - /url: https://www.booking.com/country.pt-br.html
+            - text: .
+          - listitem [ref=f36e194]:
+            - link "Regiões" [ref=f36e195] [cursor=pointer]:
+              - /url: https://www.booking.com/region.pt-br.html
+            - text: .
+          - listitem [ref=f36e198]:
+            - link "Cidades" [ref=f36e199] [cursor=pointer]:
+              - /url: https://www.booking.com/city.pt-br.html
+            - text: .
+          - listitem [ref=f36e202]:
+            - link "Bairros" [ref=f36e203] [cursor=pointer]:
+              - /url: https://www.booking.com/district.pt-br.html
+            - text: .
+          - listitem [ref=f36e206]:
+            - link "Aeroportos" [ref=f36e207] [cursor=pointer]:
+              - /url: https://www.booking.com/airport.pt-br.html
+            - text: .
+          - listitem [ref=f36e210]:
+            - link "Hotéis" [ref=f36e211] [cursor=pointer]:
+              - /url: https://www.booking.com/hotel/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e214]:
+            - link "Locais de interesse" [ref=f36e215] [cursor=pointer]:
+              - /url: https://www.booking.com/landmark.pt-br.html
+            - text: .
+          - listitem [ref=f36e218]:
+            - link "Casas de Temporada" [ref=f36e219] [cursor=pointer]:
+              - /url: https://www.booking.com/booking-home/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e222]:
+            - link "Apartamentos" [ref=f36e223] [cursor=pointer]:
+              - /url: https://www.booking.com/apartments/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e226]:
+            - link "Resorts" [ref=f36e227] [cursor=pointer]:
+              - /url: https://www.booking.com/resorts/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e230]:
+            - link "Villas" [ref=f36e231] [cursor=pointer]:
+              - /url: https://www.booking.com/villas/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e234]:
+            - link "Hostels" [ref=f36e235] [cursor=pointer]:
+              - /url: https://www.booking.com/hostels/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e238]:
+            - link "Cama e cafés (B&Bs)" [ref=f36e239] [cursor=pointer]:
+              - /url: https://www.booking.com/bed-and-breakfast/index.pt-br.html
+            - text: .
+          - listitem [ref=f36e242]:
+            - link "Casas de Hóspedes" [ref=f36e243] [cursor=pointer]:
+              - /url: https://www.booking.com/guest-house/index.pt-br.html
+      - generic [ref=f36e247]:
+        - generic [ref=f36e248]:
+          - heading "Apoio" [level=3] [ref=f36e250]
+          - list [ref=f36e251]:
+            - listitem [ref=f36e252]:
+              - link "Administre suas viagens" [ref=f36e253] [cursor=pointer]:
+                - /url: https://secure.booking.com/content/cs.pt-br.html
+            - listitem [ref=f36e255]:
+              - link "Contato - Serviço de Apoio ao Cliente" [ref=f36e256] [cursor=pointer]:
+                - /url: https://secure.booking.com/help.pt-br.html
+            - listitem [ref=f36e258]:
+              - link "Central de recursos de segurança" [ref=f36e259] [cursor=pointer]:
+                - /url: https://www.booking.com/trust_and_safety.pt-br.html
+        - generic [ref=f36e261]:
+          - heading "Descubra" [level=3] [ref=f36e263]
+          - list [ref=f36e264]:
+            - listitem [ref=f36e265]:
+              - link "Programa de fidelidade Genius" [ref=f36e266] [cursor=pointer]:
+                - /url: https://www.booking.com/genius.pt-br.html
+            - listitem [ref=f36e268]:
+              - link "Ofertas sazonais e de viagem" [ref=f36e269] [cursor=pointer]:
+                - /url: https://www.booking.com/deals/index.pt-br.html
+            - listitem [ref=f36e271]:
+              - link "Artigos de viagem" [ref=f36e272] [cursor=pointer]:
+                - /url: https://www.booking.com/articles.pt-br.html
+            - listitem [ref=f36e274]:
+              - link "Booking.com para Empresas" [ref=f36e275] [cursor=pointer]:
+                - /url: https://business.booking.com/
+            - listitem [ref=f36e277]:
+              - link "Traveller Review Awards" [ref=f36e278] [cursor=pointer]:
+                - /url: https://www.booking.com/traveller-awards/index.pt-br.html
+            - listitem [ref=f36e280]:
+              - link "Aluguel de Carros" [ref=f36e281] [cursor=pointer]:
+                - /url: https://www.booking.com/cars/index.pt-br.html
+            - listitem [ref=f36e283]:
+              - link "Pesquisa de voos" [ref=f36e284] [cursor=pointer]:
+                - /url: https://booking.com/flights/index.pt-br.html
+            - listitem [ref=f36e286]:
+              - link "Reservas de restaurantes" [ref=f36e287] [cursor=pointer]:
+                - /url: https://www.opentable.com/
+            - listitem [ref=f36e289]:
+              - link "Booking.com para Consultores de Viagem" [ref=f36e290] [cursor=pointer]:
+                - /url: https://www.booking.com/affiliate-program/v2/index.pt-br.html
+        - generic [ref=f36e292]:
+          - heading "Termos e configurações" [level=3] [ref=f36e294]
+          - list [ref=f36e295]:
+            - listitem [ref=f36e296]:
+              - link "Política de Privacidade" [ref=f36e297] [cursor=pointer]:
+                - /url: https://www.booking.com/content/privacy.pt-br.html
+            - listitem [ref=f36e299]:
+              - link "Termos de Serviço" [ref=f36e300] [cursor=pointer]:
+                - /url: https://www.booking.com/content/terms.pt-br.html
+            - listitem [ref=f36e302]:
+              - link "Declaração de acessibilidade" [ref=f36e303] [cursor=pointer]:
+                - /url: https://www.booking.com/content/accessibility_statement.pt-br.html
+            - listitem [ref=f36e305]:
+              - link "Contestação dos parceiros" [ref=f36e306] [cursor=pointer]:
+                - /url: https://secure.booking.com/content/complaints.pt-br.html
+            - listitem [ref=f36e308]:
+              - link "Declaração contra o trabalho escravo" [ref=f36e309] [cursor=pointer]:
+                - /url: https://www.bookingholdings.com/modern-slavery-statement/
+            - listitem [ref=f36e311]:
+              - link "Declaração de direitos humanos" [ref=f36e312] [cursor=pointer]:
+                - /url: https://www.bookingholdings.com/about/compliance-and-ethics/human-rights/
+        - generic [ref=f36e314]:
+          - heading "Parceiros" [level=3] [ref=f36e316]
+          - list [ref=f36e317]:
+            - listitem [ref=f36e318]:
+              - link "Acesso à Extranet" [ref=f36e319] [cursor=pointer]:
+                - /url: https://admin.booking.com/
+            - listitem [ref=f36e321]:
+              - link "Central de Ajuda ao Parceiro" [ref=f36e322] [cursor=pointer]:
+                - /url: https://partner.booking.com/pt-br
+            - listitem [ref=f36e324]:
+              - link "Anuncie sua propriedade" [ref=f36e325] [cursor=pointer]:
+                - /url: https://join.booking.com/
+            - listitem [ref=f36e327]:
+              - link "Torne-se um afiliado" [ref=f36e328] [cursor=pointer]:
+                - /url: https://www.booking.com/affiliate-program/v2/index.pt-br.html
+        - generic [ref=f36e330]:
+          - heading "Sobre" [level=3] [ref=f36e332]
+          - list [ref=f36e333]:
+            - listitem [ref=f36e334]:
+              - link "Sobre a Booking.com" [ref=f36e335] [cursor=pointer]:
+                - /url: https://www.booking.com/content/about.pt-br.html
+            - listitem [ref=f36e337]:
+              - link "Como trabalhamos" [ref=f36e338] [cursor=pointer]:
+                - /url: https://www.booking.com/content/how_we_work.pt-br.html
+            - listitem [ref=f36e340]:
+              - link "Sustentabilidade" [ref=f36e341] [cursor=pointer]:
+                - /url: https://sustainability.booking.com/
+            - listitem [ref=f36e343]:
+              - link "Assessoria de imprensa" [ref=f36e344] [cursor=pointer]:
+                - /url: https://news.booking.com/?aid=304142
+            - listitem [ref=f36e346]:
+              - link "Trabalhe conosco" [ref=f36e347] [cursor=pointer]:
+                - /url: https://careers.booking.com/
+            - listitem [ref=f36e349]:
+              - link "Relação com investidores" [ref=f36e350] [cursor=pointer]:
+                - /url: https://www.bookingholdings.com/
+            - listitem [ref=f36e352]:
+              - link "Contato corporativo" [ref=f36e353] [cursor=pointer]:
+                - /url: https://www.booking.com/content/contact-us.pt-br.html
+            - listitem [ref=f36e355]:
+              - link "Diretrizes de conteúdo e denúncia de uso inadequado" [ref=f36e356] [cursor=pointer]:
+                - /url: https://www.booking.com/content-moderation-policy/overview-page.pt-br.html
+      - generic [ref=f36e359]:
+        - generic [ref=f36e360]:
+          - 'button "Idioma: Português (BR)" [ref=f36e362] [cursor=pointer]'
+          - button "Preços em Real BRL" [ref=f36e367] [cursor=pointer]:
+            - generic [ref=f36e368]: BRL
+        - separator [aria-hidden] [ref=f36e369]
+        - generic [ref=f36e370]:
+          - generic [ref=f36e371]: A Booking.com é parte da Booking Holdings Inc., líder mundial em viagens on-line e serviços relacionados.
+          - generic [ref=f36e373]: Copyright © 1996–2026 Booking.com™. Todos os direitos reservados.
+        - generic [ref=f36e374]:
+          - img "Booking.com" [ref=f36e375]
+          - img "Priceline.com" [ref=f36e376]
+          - img "Kayak" [ref=f36e377]
+          - img "Agoda" [ref=f36e378]
+          - img "OpenTable" [ref=f36e379]
