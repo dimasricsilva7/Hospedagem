@@ -120,6 +120,16 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       case "hero":
         return [
           <S.Hero key="hero" data={content.hero} countdown={content.countdown} showCountdown={showCountdown} hotel={hotelInfo} accent={accent} trust={trust} reservarPath={reserveHref} variant={content.theme.variant} />,
+          content.theme.variant === "samoa" ? (
+            <S.Seals
+              key="seals"
+              brand={brand}
+              items={[
+                { src: "/assets/resorts/samoa/selo-wta-2026.webp", title: "Melhor Resort do Brasil", subtitle: "World Travel Awards 2026" },
+                { src: "/assets/resorts/samoa/selo-travelers-choice-2026.webp", title: "Travelers' Choice 2026", subtitle: "TripAdvisor" },
+              ]}
+            />
+          ) : null,
           <S.TrustBadges key="badges" brand={brand} />,
           <S.UrgencyBand key="urgency" brand={brand} accent={accent} reservarPath={reserveHref} image={content.offerBg} />,
         ];
@@ -128,13 +138,13 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       case "benefits":
         return <S.Benefits key={k} data={content.benefits} accent={accent} variant={content.theme.variant} />;
       case "about":
-        return <S.About key={k} data={content.about} brand={brand} accent={accent} />;
+        return <S.About key={k} data={content.about} brand={brand} accent={accent} variant={content.theme.variant} />;
       case "gallery":
         return <S.GallerySection key={k} data={content.gallery} brand={brand} />;
       case "accommodations":
         return [<S.Accommodations key={k} data={content.accommodations} brand={brand} rooms={roomDTOs} />, reservaSection];
       case "destination":
-        return <S.Destination key={k} data={content.destination} brand={brand} accent={accent} />;
+        return <S.Destination key={k} data={content.destination} brand={brand} accent={accent} variant={content.theme.variant} />;
       case "testimonials":
         return <S.Testimonials key={k} data={content.testimonials} brand={brand} accent={accent} />;
       case "faq":

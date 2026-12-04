@@ -40,6 +40,46 @@ const SectionTitle = ({ kicker, title, brand, light }: { kicker?: string; title?
   </div>
 );
 
+// Moldura "ondulada" arredondada (variante samoa): borda com recortes ondulados em volta da foto.
+// A onda é um SVG repetido nas bordas via mask; cai para cantos arredondados simples se o mask falhar.
+function WavyFrame({ src, alt, accent, flip }: { src: string; alt: string; accent: string; flip?: boolean }) {
+  return (
+    <div className="relative">
+      {/* moldura externa deslocada com cantos arredondados */}
+      <span className={`pointer-events-none absolute -inset-3 rounded-[2.75rem] border-2 ${flip ? "rotate-[-1.2deg]" : "rotate-[1.2deg]"}`} style={{ borderColor: accent }} aria-hidden />
+      {/* faixa ondulada decorativa no topo */}
+      <svg className="pointer-events-none absolute -top-3 left-6 right-6 z-10 h-3 w-[calc(100%-3rem)]" viewBox="0 0 120 10" preserveAspectRatio="none" fill="none" aria-hidden>
+        <path d="M0 8 Q 10 0 20 8 T 40 8 T 60 8 T 80 8 T 100 8 T 120 8" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] shadow-2xl ring-1 ring-black/10">
+        <Image src={src} alt={alt} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover transition duration-700 hover:scale-105" />
+      </div>
+    </div>
+  );
+}
+
+// Selos de premiação (variante samoa): imagens oficiais auto-hospedadas (WTA, Travelers' Choice).
+export function Seals({ items, brand }: { items: { src: string; title: string; subtitle: string }[]; brand: string }) {
+  if (!items.length) return null;
+  return (
+    <section className="border-b border-[color:var(--color-line)] bg-white px-5 py-10">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-12 gap-y-6">
+        {items.map((it) => (
+          <Reveal key={it.title}>
+            <div className="flex items-center gap-3 text-left">
+              <Image src={it.src} alt={it.title} width={64} height={64} className="h-16 w-auto object-contain" />
+              <div>
+                <p className="text-sm font-bold leading-tight" style={{ color: brand }}>{it.title}</p>
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-[color:var(--color-mute)]">{it.subtitle}</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ── Barra promocional ─────────────────────────────────────────────────────────
 export function PromoBar({ data }: { data: CampaignContent["promo"]; brand: string }) {
   if (!data.text) return null;
@@ -82,7 +122,7 @@ export function Hero({
   return (
     <section className="relative flex min-h-[94vh] flex-col overflow-hidden text-white">
       <div className="absolute inset-0">
-        <HeroBg images={data.images ?? []} bgDesktop={data.bgDesktop} bgMobile={data.bgMobile} videoUrl={data.videoUrl} kenburns={variant === "coastal"} />
+        <HeroBg images={data.images ?? []} bgDesktop={data.bgDesktop} bgMobile={data.bgMobile} videoUrl={data.videoUrl} kenburns={variant === "coastal" || variant === "samoa"} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80" />
       <div className="absolute inset-0 bg-black" style={{ opacity: data.overlay * 0.4 }} />
@@ -90,7 +130,12 @@ export function Hero({
       {/* Barra superior: logo + CADASTRE-SE */}
       <div className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8">
         {hotel.logoUrl ? (
-          <Image src={hotel.logoUrl} alt={hotel.name} width={150} height={48} className="h-10 w-auto rounded-lg bg-white/95 object-contain p-1.5 shadow-md sm:h-12" />
+          variant === "samoa" ? (
+            // Logo branco (negativo) direto sobre a foto do hero — sem badge branco.
+            <Image src={hotel.logoUrl} alt={hotel.name} width={200} height={56} className="h-11 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,.6)] sm:h-14" />
+          ) : (
+            <Image src={hotel.logoUrl} alt={hotel.name} width={150} height={48} className="h-10 w-auto rounded-lg bg-white/95 object-contain p-1.5 shadow-md sm:h-12" />
+          )
         ) : (
           <span className="font-display text-lg font-semibold tracking-tight drop-shadow sm:text-xl">{hotel.name}</span>
         )}
@@ -298,12 +343,18 @@ function featureIcon(text: string): LucideIcon {
 export function Benefits({ data, accent, variant }: { data: CampaignContent["benefits"]; accent?: string; variant?: string }) {
   if (!data.items.length) return null;
   const mid = Math.floor(data.items.length / 2);
-  const coastal = variant === "coastal";
-  const line = coastal ? (accent || "#cfa24e") : "#2ecc71"; // coastal: dourado do tema; padrão: verde do print
-  const glow = coastal ? "drop-shadow(0 0 12px rgba(207,162,78,.5))" : "drop-shadow(0 0 12px rgba(46,204,113,.55))";
-  const bigBg = coastal ? "#06232b" : "#06201d";
+  const samoa = variant === "samoa";
+  const themed = variant === "coastal" || samoa; // usa o accent do tema em vez do verde padrão
+  const line = samoa ? (accent || "#b7d05d") : variant === "coastal" ? (accent || "#cfa24e") : "#2ecc71";
+  const glow = samoa
+    ? "drop-shadow(0 0 12px rgba(183,208,93,.5))"
+    : variant === "coastal"
+      ? "drop-shadow(0 0 12px rgba(207,162,78,.5))"
+      : "drop-shadow(0 0 12px rgba(46,204,113,.55))";
+  const sectionBg = samoa ? "#1a1f12" : "#06232b"; // samoa: olive escuro; coastal: teal escuro
+  const bigBg = themed ? sectionBg : "#06201d";
   return (
-    <section className="bg-black px-5 py-20 text-white" style={coastal ? { backgroundColor: "#06232b" } : undefined}>
+    <section className="bg-black px-5 py-20 text-white" style={themed ? { backgroundColor: sectionBg } : undefined}>
       <div className="mx-auto max-w-5xl">
         <Reveal>
           <SectionTitle kicker="Por que escolher" title={data.title} brand={line} light />
@@ -338,7 +389,7 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
 }
 
 // ── Apresentação do hotel ─────────────────────────────────────────────────────
-export function About({ data, brand, accent }: { data: CampaignContent["about"]; brand: string; accent: string }) {
+export function About({ data, brand, accent, variant }: { data: CampaignContent["about"]; brand: string; accent: string; variant?: string }) {
   if (!data.text && !data.images.length) return null;
   return (
     <section className="relative overflow-hidden bg-[color:var(--color-sand)]/85 px-5 py-24">
@@ -347,12 +398,16 @@ export function About({ data, brand, accent }: { data: CampaignContent["about"];
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           {data.images[0] && (
-            <div className="relative">
-              <span className="pointer-events-none absolute -bottom-5 -right-5 hidden h-full w-full border lg:block" style={{ borderColor: accent }} />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 lg:rounded-none">
-                <Image src={data.images[0]} alt={data.title} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            variant === "samoa" ? (
+              <WavyFrame src={data.images[0]} alt={data.title} accent={accent} />
+            ) : (
+              <div className="relative">
+                <span className="pointer-events-none absolute -bottom-5 -right-5 hidden h-full w-full border lg:block" style={{ borderColor: accent }} />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 lg:rounded-none">
+                  <Image src={data.images[0]} alt={data.title} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+                </div>
               </div>
-            </div>
+            )
           )}
         </Reveal>
         <Reveal delay={0.1}>
@@ -512,7 +567,7 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
 }
 
 // ── Sobre o destino ──────────────────────────────────────────────────────────
-export function Destination({ data, brand, accent }: { data: CampaignContent["destination"]; brand: string; accent: string }) {
+export function Destination({ data, brand, accent, variant }: { data: CampaignContent["destination"]; brand: string; accent: string; variant?: string }) {
   if (!data.text && !data.images.length) return null;
   return (
     <section className="relative overflow-hidden px-5 py-24">
@@ -521,12 +576,16 @@ export function Destination({ data, brand, accent }: { data: CampaignContent["de
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal delay={0.1} className="order-2 lg:order-1">
           {data.images[0] && (
-            <div className="relative">
-              <span className="pointer-events-none absolute -bottom-5 -left-5 hidden h-full w-full border lg:block" style={{ borderColor: accent }} />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 lg:rounded-none">
-                <Image src={data.images[0]} alt={data.title} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            variant === "samoa" ? (
+              <WavyFrame src={data.images[0]} alt={data.title} accent={accent} flip />
+            ) : (
+              <div className="relative">
+                <span className="pointer-events-none absolute -bottom-5 -left-5 hidden h-full w-full border lg:block" style={{ borderColor: accent }} />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 lg:rounded-none">
+                  <Image src={data.images[0]} alt={data.title} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+                </div>
               </div>
-            </div>
+            )
           )}
         </Reveal>
         <Reveal className="order-1 lg:order-2">

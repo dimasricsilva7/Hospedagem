@@ -507,6 +507,209 @@ async function main() {
     console.log("Imagens das acomodações Serrambi atualizadas (serrambiRoomImagesV2).");
   }
 
+  // ─────────────────────────────── SAMOA BEACH RESORT ───────────────────────────────
+  // Resort pé na praia de Muro Alto / Porto de Galinhas (Ipojuca-PE), do Grupo Ara. Conteúdo, fotos, selos e
+  // acomodações reais do site oficial (samoaresort.com.br/samoa-beach). Paleta oficial do site: olive + lima
+  // (extraída do CSS). Layout diferenciado via variant "samoa" (logo sem badge, molduras onduladas, selos WTA +
+  // Travelers' Choice). PREÇOS SÃO PLACEHOLDER — o site vende por motor de reservas (preço por data), sem valor
+  // estático público; ajustar no painel. WhatsApp = nº real de reservas do resort.
+  const M = (p: string) => `https://midia.samoaresort.com.br/wp-content/uploads/${p}`; // CDN oficial do Samoa
+  const SAM = (f: string) => M(`images/acomodacoes/${f}`); // teaser (hero do card) do home
+  const SAD = (f: string) => M(`acomodacoes/${f}`); // galeria de interiores da página de acomodações
+  const SA = {
+    logo: "/assets/resorts/samoa/logo.png", // logo oficial (negativo/branco) auto-hospedado
+    about: M("images/resort/padrao-la-fleur.webp"),
+    destination: M("images/experiencias/praia-muro-alto/02.webp"),
+    offer: M("images/fotos/beach-coast.webp"),
+    finalcta: M("images/experiencias/jantar-gazebo/01.webp"),
+    hero: [
+      M("images/fotos/muro-alto.webp"),                 // aérea da piscina natural / orla
+      M("images/experiencias/parque-aquatico/01.webp"), // parque aquático com vista mar
+      M("images/experiencias/praia-muro-alto/01.webp"), // praia de Muro Alto
+    ],
+    gallery: [
+      { url: M("images/fotos/muro-alto.webp"), caption: "A maior piscina natural da América Latina, em Muro Alto" },
+      { url: M("images/experiencias/parque-aquatico/01.webp"), caption: "Parque aquático com vista para o mar" },
+      { url: M("images/experiencias/cafe-frente-mar/01.webp"), caption: "Café da manhã frente mar" },
+      { url: M("images/experiencias/caiaque-sup/01.webp"), caption: "Stand up paddle e caiaque na piscina natural" },
+      { url: M("images/experiencias/jantar-gazebo/02.webp"), caption: "Jantar romântico no gazebo à beira-mar" },
+      { url: M("images/experiencias/spa/01.webp"), caption: "Spa do Charme: rituais de bem-estar" },
+      { url: M("images/experiencias/samoa-kids/01.webp"), caption: "Samoa Kids: recreação para toda a família" },
+      { url: M("images/resort/puka-puka-bar.webp"), caption: "Puka Puka, o bar da piscina" },
+      { url: M("images/experiencias/piquenique/02.webp"), caption: "Piquenique no gramado frente mar" },
+      { url: M("images/fotos/beach-snorkel.webp"), caption: "Snorkeling nas águas calmas e protegidas de Muro Alto" },
+    ],
+  };
+  // Fotos reais de cada acomodação (site oficial). Main = teaser; galeria = interiores. 3 imagens por quarto.
+  const SIMG: Record<string, string[]> = {
+    "Apartamento Superior": [SAM("apt-superior-02.webp"), SAD("superior.webp"), SAD("superior2.webp")],
+    "Apartamento Premium": [SAM("apt_premium.webp"), SAD("premium3.webp"), SAD("premium2.webp")],
+    "Apartamento Premium Garden": [SAM("PREMIUM-GARDEN.webp"), SAD("premium-garden-2.webp"), SAD("premium-garden-3.webp")],
+    "Apto com 2 Quartos Frente Mar": [SAM("APTO_2_QTOS_FRENTE_MAR.webp"), SAD("2q-mar-05.webp"), SAD("vista-1-flat.webp")],
+    "Apto com 2 Quartos Piscina Frente Mar": [SAD("2q-piscina-05.webp"), SAD("piscina-flta-terreo-2-e-3-sts.webp"), SAD("02-quartos-2.webp")],
+    "Apto com 3 Quartos Frente Mar": [SAD("3q-mar-02.webp"), SAD("03-quartos.webp"), SAD("vista-2-flat.webp")],
+    "Apto com 3 Quartos Piscina Frente Mar": [SAM("APTO_3_QTOS_COM_PISCINA.webp"), SAD("3q-piscina-02.webp"), SAD("03-quartos-2.webp")],
+    "La Fleur Collection 2 Quartos": [SAM("LA_FLEUR_COLLECTION_2_QTOS.webp"), SAD("lf2-02.webp"), SAD("lf2-03.webp")],
+    "La Fleur Collection 3 Quartos": [SAM("LA_FLEUR_COLLECTION_3_QTOS.webp"), SAD("lf3-02.webp"), SAD("lf3-03.webp")],
+  };
+  const samoa = await db.hotel.upsert({
+    where: { slug: "samoabeach-resort" },
+    update: { name: "Samoa Beach Resort", shortCode: "SAMOA", primaryColor: "#333d28", secondaryColor: "#b7d05d", city: "Rua MA 1, Lote 1A, Nossa Senhora do Ó — Ipojuca/PE 55590-000", logoUrl: SA.logo, email: "reservas@samoaresort.com.br", instagram: "https://instagram.com/samoaresort" },
+    create: {
+      name: "Samoa Beach Resort",
+      slug: "samoabeach-resort",
+      shortCode: "SAMOA",
+      description: "Resort pé na praia de Muro Alto, em Porto de Galinhas — a maior piscina natural da América Latina, no padrão La Fleur.",
+      logoUrl: SA.logo,
+      primaryColor: "#333d28", // olive da marca Samoa (oliva-900)
+      secondaryColor: "#b7d05d", // lima da marca Samoa (lima-400)
+      whatsapp: "5581982649638", // nº real de reservas do Samoa — troque no painel se quiser outro
+      email: "reservas@samoaresort.com.br",
+      instagram: "https://instagram.com/samoaresort",
+      facebook: null,
+      city: "Rua MA 1, Lote 1A, Nossa Senhora do Ó — Ipojuca/PE 55590-000",
+      isActive: true,
+    },
+  });
+
+  const samoaContent: CampaignContent = {
+    ...defaultContent(),
+    theme: { brand: "#333d28", accent: "#b7d05d", variant: "samoa" },
+    order: ["promo", "hero", "benefits", "about", "accommodations", "gallery", "destination", "testimonials", "faq", "form", "finalCta"],
+    promo: { text: "✨ OFERTAS EXCLUSIVAS — reserva direta com a melhor condição, 12x sem juros. Crianças até 12 anos grátis.", cta: "Ver acomodações", ctaHref: "#reservar" },
+    hero: {
+      kicker: "SAMOA BEACH RESORT · MURO ALTO · PORTO DE GALINHAS",
+      title: "Sua praia é Muro Alto",
+      subtitle:
+        "Conforto premium, a maior piscina natural da América Latina e a liberdade para viver Porto de Galinhas do seu jeito. Férias inesquecíveis no padrão La Fleur, pé na areia de Muro Alto.",
+      offer: "Ofertas Exclusivas",
+      images: SA.hero,
+      bgDesktop: SA.hero[0],
+      bgMobile: SA.hero[0],
+      overlay: 0.4,
+      align: "center",
+      height: "full",
+      ctaLabel: "Ver ofertas e reservar",
+    },
+    countdown: { endsAt: "", finishedMessage: "As condições especiais desta campanha foram encerradas." },
+    benefits: {
+      title: "Tudo pensado para as suas férias em família",
+      items: [
+        { icon: "mar praia", title: "Pé na areia de Muro Alto" },
+        { icon: "piscina estrutura lazer", title: "Piscina natural o dia todo" },
+        { icon: "gastronomia", title: "Gastronomia Tuvalu & bares" },
+        { icon: "resort melhor premiado", title: "Melhor Resort do Brasil" },
+        { icon: "sol destino", title: "Sunset Samoa & experiências" },
+        { icon: "spa bem-estar", title: "Spa do Charme & bem-estar" },
+      ],
+    },
+    about: {
+      title: "Venha viver suas férias no padrão La Fleur",
+      text:
+        "Com arquitetura inspirada nas ilhas da Polinésia, o Samoa Beach Resort foi desenhado para o conforto absoluto. Um imenso parque aquático com vista para o mar, equipe de recreação dedicada às crianças e gastronomia refinada no Restaurante Tuvalu e nos bares Puka Puka e ManaBay.\n\nSão 9 categorias de acomodação, do Apartamento Superior de 26 m² ao La Fleur Collection de 120 m² — todas para casais e famílias, a poucos passos da maior piscina natural da América Latina.",
+      images: [SA.about],
+      highlights: ["Maior piscina natural da América Latina", "Parque aquático com vista mar", "Samoa Kids · até 12 anos grátis", "9 categorias de 26 a 120 m²"],
+    },
+    gallery: { title: "Momentos reais do Samoa", autoplay: true, images: SA.gallery },
+    accommodations: {
+      title: "Escolha a sua acomodação em Muro Alto",
+      items: [],
+    },
+    destination: {
+      title: "Muro Alto: a maior piscina natural da América Latina",
+      text:
+        "Na Praia de Muro Alto, em Porto de Galinhas (Ipojuca-PE), o arrecife nunca é coberto pela maré alta: a piscina natural está lá o dia inteiro, de águas rasas, mornas e protegidas por recifes — perfeita para toda a família, sem ondas e sem correnteza.\n\nA 5 minutos da Villa de Muro Alto (polo gastronômico), a 15 minutos da vila de Porto de Galinhas e a 50 minutos do Aeroporto do Recife.\n\nEndereço: Rua MA 1, Lote 1A, Nossa Senhora do Ó, Ipojuca, PE 55590-000, Brasil.",
+      images: [SA.destination],
+      airportDistance: "A 50 min do Aeroporto do Recife",
+      centerDistance: "A 15 min de Porto de Galinhas",
+    },
+    testimonials: {
+      title: "Quem viveu, recomenda",
+      items: [
+        { name: "Ana Carolina M", rating: 5, source: "TripAdvisor", demo: false, text: "Hotel excelente, com boa estrutura para bebês e crianças até 7 anos!" },
+        { name: "Giba S · São Paulo, SP", rating: 5, source: "TripAdvisor", demo: false, text: "O melhor lugar onde tive o prazer de comemorar meu aniversário com minha família! Excelente!" },
+        { name: "Happiness311994", rating: 5, source: "TripAdvisor", demo: false, text: "Praia top e comida espetacular, especialmente as experiências no restaurante Puka Puka." },
+        { name: "Hugo F · Rio de Janeiro, RJ", rating: 5, source: "TripAdvisor", demo: false, text: "Experiência incrível, primeira vez da minha filha na praia." },
+        { name: "Clovis Moraes B · Bauru, SP", rating: 5, source: "TripAdvisor", demo: false, text: "Hospedagem que recebe muitas famílias, muitas crianças. Fantástica experiência." },
+        { name: "Vanessa x", rating: 5, source: "TripAdvisor", demo: false, text: "Diferenciado, merece 5 estrelas. A comida do restaurante é excelente, com cardápios diferenciados todos os dias." },
+      ],
+    },
+    faq: {
+      title: "Perguntas frequentes",
+      items: [
+        { q: "Onde fica o Samoa Beach Resort?", a: "Na Praia de Muro Alto, em Porto de Galinhas, Ipojuca — litoral sul de Pernambuco. Endereço: Rua MA 1, Lote 1A, Nossa Senhora do Ó, Ipojuca, PE 55590-000. A 50 minutos do Aeroporto do Recife e a 15 minutos da vila de Porto de Galinhas." },
+        { q: "Como é o mar em frente ao resort?", a: "Um mar calmo, cristalino e protegido por recifes, a poucos passos do seu quarto. Águas rasas e mornas, sem ondas e sem correnteza dentro do paredão de Muro Alto — a maior piscina natural da América Latina." },
+        { q: "Quais tipos de acomodação o resort tem?", a: "São 9 categorias, de 26 m² a 120 m²: Apartamentos Superior, Premium e Premium Garden; Apartamentos de 2 e 3 quartos frente mar ou com piscina privativa; e o La Fleur Collection de 2 e 3 quartos." },
+        { q: "O Samoa Beach Resort é all inclusive?", a: "Não. Você escolhe o regime de pensão que combina com o seu estilo — do café da manhã à pensão completa no Restaurante Tuvalu — e não paga por refeição que não vai consumir." },
+        { q: "Tem recreação infantil?", a: "Sim. O Samoa Kids tem equipe dedicada e programação diária, com Cineminha Samoa e Copa Baby. Até 2 crianças de 0 a 12 anos ficam grátis quando acompanhadas de 2 adultos pagantes na mesma acomodação." },
+        { q: "Como solicito disponibilidade e preço?", a: "Preencha o formulário ou envie sua solicitação pelo WhatsApp. O atendimento verifica a disponibilidade e o valor para as suas datas." },
+      ],
+    },
+    finalCta: {
+      title: "Viva o padrão La Fleur em Muro Alto",
+      subtitle: "Reserva direta com a melhor condição. Garanta suas datas no Samoa Beach Resort.",
+      bg: SA.finalcta,
+      ctaLabel: "Quero reservar",
+    },
+    videos: [],
+    offerBg: SA.offer,
+  };
+
+  await db.campaign.upsert({
+    where: { hotelId_slug: { hotelId: samoa.id, slug: "ofertas-exclusivas" } },
+    update: { content: samoaContent, status: "PUBLISHED", name: "Ofertas Exclusivas" },
+    create: {
+      hotelId: samoa.id,
+      name: "Ofertas Exclusivas",
+      slug: "ofertas-exclusivas",
+      status: "PUBLISHED",
+      endsAt: new Date(Date.now() + 60 * 86400_000),
+      timezone: "America/Sao_Paulo",
+      content: samoaContent,
+      formConfig: defaultFormConfig(),
+      trackingConfig: defaultTracking(),
+      // Samoa: sem desconto global — usa o preço (placeholder) salvo em cada quarto; ajustar no painel.
+      reservationConfig: { ...defaultReservation(), discountPercent: 0 },
+    },
+  });
+
+  // Quartos do Samoa — instala uma vez (flag). PREÇOS PLACEHOLDER (promo = "por"; sem "de" falso). Ajustar no painel.
+  const samoaRoomsFlag = await db.setting.findUnique({ where: { key: "samoaRoomsV1" } }).catch(() => null);
+  if (!samoaRoomsFlag) {
+    await db.reservationRequest.updateMany({ where: { hotelId: samoa.id }, data: { roomId: null } });
+    await db.room.deleteMany({ where: { hotelId: samoa.id } });
+    // promo = diária placeholder (R$); original = promo (sem desconto fabricado). area = rótulo curto exibido no card.
+    const SR2 = (nome: string, promo: number, area: string, maxA: number, maxC: number, sort: number, desc: string, amen: string[], badge: number | null) => ({
+      hotelId: samoa.id, name: nome, description: desc, mainImage: SIMG[nome][0], images: SIMG[nome], beds: area, maxAdults: maxA, maxChildren: maxC,
+      priceOriginalCents: promo * 100, pricePromoCents: promo * 100, badgeCount: badge, sortOrder: sort, amenities: amen,
+    });
+    await db.room.createMany({
+      data: [
+        SR2("Apartamento Superior", 890, "26 m²", 2, 2, 1, "Apartamento com vista para o coqueiral e lateral do mar, para casais e famílias.", ["Vista coqueiral e lateral mar", "Varanda", "Ar-condicionado", "Frigobar"], 5),
+        SR2("Apartamento Premium", 1050, "28 m²", 2, 2, 2, "Apartamento com vista para a piscina e lateral do mar, para casais e famílias.", ["Vista piscina e lateral mar", "Varanda", "Ar-condicionado", "Frigobar"], 5),
+        SR2("Apartamento Premium Garden", 1150, "31 m²", 2, 2, 3, "Apartamento com vista para o jardim e varanda garden, para casais e famílias.", ["Vista jardim", "Varanda garden", "Ar-condicionado", "Frigobar"], 4),
+        SR2("Apto com 2 Quartos Frente Mar", 1700, "70 m²", 4, 1, 4, "Dois quartos frente mar, com sala, cozinha montada e varanda.", ["Vista mar", "2 quartos", "Cozinha montada", "Varanda"], 4),
+        SR2("Apto com 2 Quartos Piscina Frente Mar", 1950, "70 m²", 4, 1, 5, "Dois quartos frente mar no térreo, com piscina e varanda.", ["Vista mar", "Piscina", "2 quartos", "Varanda"], 3),
+        SR2("Apto com 3 Quartos Frente Mar", 2400, "100 m²", 5, 2, 6, "Três quartos frente mar, com sala, cozinha montada e varanda panorâmica.", ["Vista mar panorâmica", "3 quartos", "Cozinha montada", "Varanda"], 3),
+        SR2("Apto com 3 Quartos Piscina Frente Mar", 2800, "100 m²", 5, 2, 7, "Três quartos frente mar com piscina privativa e varanda.", ["Vista mar", "Piscina privativa", "3 quartos", "Varanda"], 2),
+        SR2("La Fleur Collection 2 Quartos", 2600, "73 m²", 4, 2, 8, "Luxo exclusivo da La Fleur Collection, com churrasqueira e área gourmet privativa.", ["Vista piscina", "Área gourmet", "Churrasqueira", "Padrão La Fleur"], 2),
+        SR2("La Fleur Collection 3 Quartos", 3900, "120 m²", 6, 2, 9, "O máximo em exclusividade: frente mar, 3 banheiros e piscina privativa.", ["Frente mar", "Piscina privativa", "3 banheiros", "Padrão La Fleur"], 2),
+      ],
+    });
+    await db.setting.upsert({ where: { key: "samoaRoomsV1" }, update: {}, create: { key: "samoaRoomsV1", value: true } });
+    console.log("Samoa Beach Resort instalado (hotel + campanha + 9 acomodações).");
+  }
+
+  // Imagens reais de cada acomodação do Samoa: atualiza main + galeria (3 por quarto). Reaplica ao trocar a chave.
+  const samoaImgFlag = await db.setting.findUnique({ where: { key: "samoaRoomImagesV1" } }).catch(() => null);
+  if (!samoaImgFlag) {
+    for (const [nome, imgs] of Object.entries(SIMG)) {
+      await db.room.updateMany({ where: { hotelId: samoa.id, name: nome }, data: { mainImage: imgs[0], images: imgs } });
+    }
+    await db.setting.upsert({ where: { key: "samoaRoomImagesV1" }, update: {}, create: { key: "samoaRoomImagesV1", value: true } });
+    console.log("Imagens das acomodações Samoa atualizadas (samoaRoomImagesV1).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
