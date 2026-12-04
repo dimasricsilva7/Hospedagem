@@ -729,6 +729,18 @@ async function main() {
     console.log("Preços reais Samoa (Omnibees −35%) aplicados (samoaPricesV2).");
   }
 
+  // La Fleur: tarifa real "a partir de" do motor oficial (lafleur.stays.net, 2 quartos/3 quartos La Fleur Polinésia,
+  // 14–17/dez/2026) vira o preço promocional; o "de" riscado é +35% sobre ela.
+  const samoaLaFleurFlag = await db.setting.findUnique({ where: { key: "samoaPricesLaFleurV1" } }).catch(() => null);
+  if (!samoaLaFleurFlag) {
+    const lf: Record<string, number> = { "La Fleur Collection 2 Quartos": 865, "La Fleur Collection 3 Quartos": 868 };
+    for (const [nome, promo] of Object.entries(lf)) {
+      await db.room.updateMany({ where: { hotelId: samoa.id, name: nome }, data: { pricePromoCents: promo * 100, priceOriginalCents: Math.round(promo * 1.35) * 100 } });
+    }
+    await db.setting.upsert({ where: { key: "samoaPricesLaFleurV1" }, update: {}, create: { key: "samoaPricesLaFleurV1", value: true } });
+    console.log("Preços reais La Fleur (promo real, de +35%) aplicados (samoaPricesLaFleurV1).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
