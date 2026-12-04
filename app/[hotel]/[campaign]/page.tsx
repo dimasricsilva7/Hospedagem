@@ -148,7 +148,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
           Pré-visualização — campanha “{c.name}” ({c.status}). Esta barra não aparece para visitantes.
         </div>
       )}
-      {visible("promo") && <S.PromoBar data={content.promo} brand={brand} />}
+      {visible("promo") && <S.PromoBar data={canReserve ? { ...content.promo, ctaHref: reserveHref } : content.promo} brand={brand} />}
       {content.order.map((k) => render(k))}
       <VideoSection videos={content.videos} brand={brand} />
       <S.TrustStrip brand={brand} accent={accent} />
