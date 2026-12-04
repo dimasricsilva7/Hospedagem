@@ -679,21 +679,23 @@ async function main() {
     await db.reservationRequest.updateMany({ where: { hotelId: samoa.id }, data: { roomId: null } });
     await db.room.deleteMany({ where: { hotelId: samoa.id } });
     // promo = diária placeholder (R$); original = promo (sem desconto fabricado). area = rótulo curto exibido no card.
-    const SR2 = (nome: string, promo: number, area: string, maxA: number, maxC: number, sort: number, desc: string, amen: string[], badge: number | null) => ({
+    // de = tarifa REAL "a partir de" do motor oficial Omnibees (café da manhã, 2 adultos, 14/04/2027); por = de −35%.
+    // La Fleur 2/3 não entram no Omnibees (reserva via lafleurcollection.com.br) — valores posicionados acima do 3Q Piscina.
+    const SR2 = (nome: string, de: number, area: string, maxA: number, maxC: number, sort: number, desc: string, amen: string[], badge: number | null) => ({
       hotelId: samoa.id, name: nome, description: desc, mainImage: SIMG[nome][0], images: SIMG[nome], beds: area, maxAdults: maxA, maxChildren: maxC,
-      priceOriginalCents: promo * 100, pricePromoCents: promo * 100, badgeCount: badge, sortOrder: sort, amenities: amen,
+      priceOriginalCents: de * 100, pricePromoCents: Math.round(de * 0.65) * 100, badgeCount: badge, sortOrder: sort, amenities: amen,
     });
     await db.room.createMany({
       data: [
-        SR2("Apartamento Superior", 890, "26 m²", 2, 2, 1, "Apartamento com vista para o coqueiral e lateral do mar, para casais e famílias.", ["Vista coqueiral e lateral mar", "Varanda", "Ar-condicionado", "Frigobar"], 5),
-        SR2("Apartamento Premium", 1050, "28 m²", 2, 2, 2, "Apartamento com vista para a piscina e lateral do mar, para casais e famílias.", ["Vista piscina e lateral mar", "Varanda", "Ar-condicionado", "Frigobar"], 5),
-        SR2("Apartamento Premium Garden", 1150, "31 m²", 2, 2, 3, "Apartamento com vista para o jardim e varanda garden, para casais e famílias.", ["Vista jardim", "Varanda garden", "Ar-condicionado", "Frigobar"], 4),
-        SR2("Apto com 2 Quartos Frente Mar", 1700, "70 m²", 4, 1, 4, "Dois quartos frente mar, com sala, cozinha montada e varanda.", ["Vista mar", "2 quartos", "Cozinha montada", "Varanda"], 4),
-        SR2("Apto com 2 Quartos Piscina Frente Mar", 1950, "70 m²", 4, 1, 5, "Dois quartos frente mar no térreo, com piscina e varanda.", ["Vista mar", "Piscina", "2 quartos", "Varanda"], 3),
-        SR2("Apto com 3 Quartos Frente Mar", 2400, "100 m²", 5, 2, 6, "Três quartos frente mar, com sala, cozinha montada e varanda panorâmica.", ["Vista mar panorâmica", "3 quartos", "Cozinha montada", "Varanda"], 3),
-        SR2("Apto com 3 Quartos Piscina Frente Mar", 2800, "100 m²", 5, 2, 7, "Três quartos frente mar com piscina privativa e varanda.", ["Vista mar", "Piscina privativa", "3 quartos", "Varanda"], 2),
-        SR2("La Fleur Collection 2 Quartos", 2600, "73 m²", 4, 2, 8, "Luxo exclusivo da La Fleur Collection, com churrasqueira e área gourmet privativa.", ["Vista piscina", "Área gourmet", "Churrasqueira", "Padrão La Fleur"], 2),
-        SR2("La Fleur Collection 3 Quartos", 3900, "120 m²", 6, 2, 9, "O máximo em exclusividade: frente mar, 3 banheiros e piscina privativa.", ["Frente mar", "Piscina privativa", "3 banheiros", "Padrão La Fleur"], 2),
+        SR2("Apartamento Superior", 1329, "26 m²", 2, 2, 1, "Apartamento com vista para o coqueiral e lateral do mar, para casais e famílias.", ["Vista coqueiral e lateral mar", "Varanda", "Ar-condicionado", "Frigobar"], 5),
+        SR2("Apartamento Premium", 1462, "28 m²", 2, 2, 2, "Apartamento com vista para a piscina e lateral do mar, para casais e famílias.", ["Vista piscina e lateral mar", "Varanda", "Ar-condicionado", "Frigobar"], 5),
+        SR2("Apartamento Premium Garden", 1608, "31 m²", 2, 2, 3, "Apartamento com vista para o jardim e varanda garden, para casais e famílias.", ["Vista jardim", "Varanda garden", "Ar-condicionado", "Frigobar"], 4),
+        SR2("Apto com 2 Quartos Frente Mar", 2100, "70 m²", 4, 1, 4, "Dois quartos frente mar, com sala, cozinha montada e varanda.", ["Vista mar", "2 quartos", "Cozinha montada", "Varanda"], 4),
+        SR2("Apto com 2 Quartos Piscina Frente Mar", 2286, "70 m²", 4, 1, 5, "Dois quartos frente mar no térreo, com piscina e varanda.", ["Vista mar", "Piscina", "2 quartos", "Varanda"], 3),
+        SR2("Apto com 3 Quartos Frente Mar", 2525, "100 m²", 5, 2, 6, "Três quartos frente mar, com sala, cozinha montada e varanda panorâmica.", ["Vista mar panorâmica", "3 quartos", "Cozinha montada", "Varanda"], 3),
+        SR2("Apto com 3 Quartos Piscina Frente Mar", 2831, "100 m²", 5, 2, 7, "Três quartos frente mar com piscina privativa e varanda.", ["Vista mar", "Piscina privativa", "3 quartos", "Varanda"], 2),
+        SR2("La Fleur Collection 2 Quartos", 2990, "73 m²", 4, 2, 8, "Luxo exclusivo da La Fleur Collection, com churrasqueira e área gourmet privativa.", ["Vista piscina", "Área gourmet", "Churrasqueira", "Padrão La Fleur"], 2),
+        SR2("La Fleur Collection 3 Quartos", 4290, "120 m²", 6, 2, 9, "O máximo em exclusividade: frente mar, 3 banheiros e piscina privativa.", ["Frente mar", "Piscina privativa", "3 banheiros", "Padrão La Fleur"], 2),
       ],
     });
     await db.setting.upsert({ where: { key: "samoaRoomsV1" }, update: {}, create: { key: "samoaRoomsV1", value: true } });
@@ -708,6 +710,23 @@ async function main() {
     }
     await db.setting.upsert({ where: { key: "samoaRoomImagesV1" }, update: {}, create: { key: "samoaRoomImagesV1", value: true } });
     console.log("Imagens das acomodações Samoa atualizadas (samoaRoomImagesV1).");
+  }
+
+  // Preços reais do Samoa (motor oficial Omnibees, café da manhã, 2 adultos, 14/04/2027) com 35% off → por = de×0,65.
+  // Atualiza os quartos já existentes. Reaplica ao trocar a chave. La Fleur = estimativa (não está no Omnibees).
+  const samoaPricesFlag = await db.setting.findUnique({ where: { key: "samoaPricesV2" } }).catch(() => null);
+  if (!samoaPricesFlag) {
+    const deReais: Record<string, number> = {
+      "Apartamento Superior": 1329, "Apartamento Premium": 1462, "Apartamento Premium Garden": 1608,
+      "Apto com 2 Quartos Frente Mar": 2100, "Apto com 2 Quartos Piscina Frente Mar": 2286,
+      "Apto com 3 Quartos Frente Mar": 2525, "Apto com 3 Quartos Piscina Frente Mar": 2831,
+      "La Fleur Collection 2 Quartos": 2990, "La Fleur Collection 3 Quartos": 4290,
+    };
+    for (const [nome, de] of Object.entries(deReais)) {
+      await db.room.updateMany({ where: { hotelId: samoa.id, name: nome }, data: { priceOriginalCents: de * 100, pricePromoCents: Math.round(de * 0.65) * 100 } });
+    }
+    await db.setting.upsert({ where: { key: "samoaPricesV2" }, update: {}, create: { key: "samoaPricesV2", value: true } });
+    console.log("Preços reais Samoa (Omnibees −35%) aplicados (samoaPricesV2).");
   }
 
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
