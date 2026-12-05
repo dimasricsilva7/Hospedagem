@@ -256,6 +256,79 @@ export function UrgencyBand({ brand, accent, reservarPath, reserveFirst, image }
   );
 }
 
+// ── Oferta em destaque: pacote 5 dias / 4 noites ──────────────────────────────
+// Preço "a partir de" derivado do quarto mais barato × noites (verídico por resort);
+// o CTA leva à página de reserva, onde o hóspede escolhe as datas reais.
+export function OfferHighlight({
+  brand,
+  accent,
+  reservarPath,
+  image,
+  perNightCents,
+  totalPromoCents,
+  totalOriginalCents,
+  discount,
+  nights,
+}: {
+  brand: string;
+  accent: string;
+  reservarPath: string;
+  image?: string;
+  perNightCents: number;
+  totalPromoCents: number;
+  totalOriginalCents: number;
+  discount: number;
+  nights: number;
+}) {
+  return (
+    <section className="relative overflow-hidden px-5 py-24 text-white">
+      <div className="absolute inset-0">
+        <HeroBg images={[]} bgDesktop={image} />
+      </div>
+      <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${brand} 92%, #000) 0%, rgba(0,0,0,.84) 100%)` }} />
+      <DSun className="spin-slow absolute left-4 top-8 z-10 hidden size-12 opacity-80 sm:block sm:left-14 sm:size-16" />
+      <DPalm className="sway absolute bottom-8 right-4 z-10 hidden size-14 opacity-80 sm:block sm:right-16 sm:size-20" />
+      <Reveal>
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] ring-1 ring-white/25">
+            <Sparkles className="size-4" style={{ color: accent }} /> Oferta relâmpago · 5 dias
+          </p>
+          <h2 className="mx-auto mt-5 max-w-[18ch] text-balance font-display text-3xl font-bold leading-tight sm:text-5xl">
+            Cinco dias que a sua família vai <span style={{ color: accent }}>lembrar pra sempre</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85">
+            O ano inteiro passa correndo — mas alguns dias ficam para a vida toda. Reserve agora a escapada dos seus sonhos com a melhor tarifa que já oferecemos.
+          </p>
+
+          <div className="mx-auto mt-10 grid max-w-3xl gap-6 rounded-3xl bg-white/10 p-7 text-left ring-1 ring-white/20 backdrop-blur sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+                Pacote 5 dias · {nights} noites · a partir de
+              </p>
+              <div className="mt-1 flex flex-wrap items-end gap-3">
+                <span className="font-display text-4xl font-bold sm:text-5xl" style={{ color: accent }}>{centsToBRL(totalPromoCents)}</span>
+                {discount > 0 && <span className="text-lg text-white/60 line-through">{centsToBRL(totalOriginalCents)}</span>}
+              </div>
+              <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-white/80">
+                Equivale a {centsToBRL(perNightCents)} / noite
+                {discount > 0 && (
+                  <span className="rounded-full px-2 py-0.5 text-xs font-bold text-black" style={{ backgroundColor: accent }}>{discount}% OFF</span>
+                )}
+              </p>
+            </div>
+            <a href={reservarPath} className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-center text-base font-semibold text-black shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: accent }}>
+              Garantir meus 5 dias →
+            </a>
+          </div>
+          <p className="mt-5 text-xs text-white/70">
+            Tarifa e disponibilidade limitadas · válido para novas reservas · condições confirmadas no atendimento.
+          </p>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
 // ── Selos de confiança (logo abaixo do hero) ──────────────────────────────────
 export function TrustBadges({ brand }: { brand: string }) {
   const items = [

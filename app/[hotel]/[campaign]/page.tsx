@@ -87,6 +87,11 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
     };
   });
   const canReserve = cfg.enabled && roomDTOs.length > 0;
+
+  // Oferta em destaque: pacote 5 dias / 4 noites, preço "a partir de" = quarto mais barato × noites.
+  const OFFER_NIGHTS = 4;
+  const cheapest = canReserve ? roomDTOs.reduce((m, r) => (r.pricePromoCents < m.pricePromoCents ? r : m)) : null;
+
   const reservarFull = `/${hotel}/${campaign}/reservar`;
   const acomodacoesFull = `/${hotel}/${campaign}/acomodacoes`;
   const reserveHref = reservarFull; // todos os CTAs levam à página própria de reserva
@@ -132,6 +137,20 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
           ) : null,
           <S.TrustBadges key="badges" brand={brand} />,
           <S.UrgencyBand key="urgency" brand={brand} accent={accent} reservarPath={reserveHref} reserveFirst={canReserve} image={content.offerBg} />,
+          cheapest ? (
+            <S.OfferHighlight
+              key="offer"
+              brand={brand}
+              accent={accent}
+              reservarPath={reserveHref}
+              image={content.offerBg || cheapest.mainImage || content.hero.bgDesktop}
+              perNightCents={cheapest.pricePromoCents}
+              totalPromoCents={cheapest.pricePromoCents * OFFER_NIGHTS}
+              totalOriginalCents={cheapest.priceOriginalCents * OFFER_NIGHTS}
+              discount={cheapest.discountPercent}
+              nights={OFFER_NIGHTS}
+            />
+          ) : null,
         ];
       case "form":
         return canReserve ? null : <S.FormSection key={k} form={form} campaignId={c.id} brand={brand} hero={content.hero} reservarPath={reservarFull} />;
