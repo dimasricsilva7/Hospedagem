@@ -62,10 +62,11 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
   const visible = (k: SectionKey) => content.order.includes(k) && !content.hidden.includes(k);
   const showCountdown = visible("countdown") && Boolean(content.countdown.endsAt);
 
-  // Reserva rápida embutida na landing (mesmo fluxo da página /reservar).
+  // Reserva na página própria /reservar. WhatsApp pode ainda não estar cadastrado — o envio final avisa
+  // amigavelmente até o número ser configurado; o layout de reserva não depende disso.
   const cfg = normalizeReservation(c.reservationConfig);
-  const whatsappSet = Boolean((cfg.whatsapp || c.hotel.whatsapp || "").trim());
   const rooms = await listActiveRooms(c.hotelId).catch(() => []);
+  const samoaBoard = content.theme.variant === "samoa"; // Samoa tem meia + pensão completa (+R$360/noite)
   const roomDTOs: RoomDTO[] = rooms.map((r) => {
     const promo = applyDiscount(r.priceOriginalCents, r.pricePromoCents, cfg.discountPercent);
     return {
@@ -82,20 +83,32 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       pricePromoCents: promo,
       discountPercent: discountPercent(r.priceOriginalCents, promo),
       badgeCount: r.badgeCount ?? null,
+      pensaoCompletaCents: samoaBoard ? promo + 36000 : undefined,
     };
   });
-  const canReserve = cfg.enabled && whatsappSet && roomDTOs.length > 0;
+  const canReserve = cfg.enabled && roomDTOs.length > 0;
   const reservarFull = `/${hotel}/${campaign}/reservar`;
   const acomodacoesFull = `/${hotel}/${campaign}/acomodacoes`;
   const reserveHref = reservarFull; // todos os CTAs levam à página própria de reserva
 
-  // Card "Acomodações" → página com todas as acomodações, valores e descontos.
+  // Card "Acomodações" com imagem de fundo de um quarto → página com todas as acomodações, valores e descontos.
+  const acoBg = roomDTOs[0]?.mainImage || content.hero.bgDesktop || content.finalCta.bg || "";
   const acomodacoesCard = (
-    <div key="acoCard" className="bg-[color:var(--color-sand)]/85 px-5 pb-20 text-center">
-      <Link href={acomodacoesFull} className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110" style={{ backgroundColor: brand }}>
-        Ver todas as acomodações e valores →
+    <section key="acoCard" className="bg-[color:var(--color-sand)]/85 px-5 py-20">
+      <Link href={acomodacoesFull} className="group mx-auto block max-w-6xl overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/10">
+        <div className="relative flex min-h-[320px] items-center justify-center bg-cover bg-center px-6 py-20 text-center sm:min-h-[380px]" style={{ backgroundImage: acoBg ? `url("${acoBg}")` : undefined, backgroundColor: brand }}>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/50 transition group-hover:from-black/85" />
+          <div className="relative z-10 text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/80">O resort</p>
+            <h2 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">Acomodações</h2>
+            <p className="mx-auto mt-3 max-w-md text-white/85">Veja todas as acomodações, com valores e descontos, para as datas da sua reserva.</p>
+            <span className="mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-black shadow-lg transition group-hover:brightness-110" style={{ backgroundColor: accent }}>
+              Ver acomodações →
+            </span>
+          </div>
+        </div>
       </Link>
-    </div>
+    </section>
   );
 
   const render = (k: SectionKey) => {
@@ -129,7 +142,8 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       case "gallery":
         return <S.GallerySection key={k} data={content.gallery} brand={brand} />;
       case "accommodations":
-        return [<S.Accommodations key={k} data={content.accommodations} brand={brand} rooms={roomDTOs} />, canReserve ? acomodacoesCard : null];
+        // Reserva ativa: home mostra só o card "Acomodações" (grade completa fica na página /acomodacoes).
+        return canReserve ? acomodacoesCard : <S.Accommodations key={k} data={content.accommodations} brand={brand} rooms={roomDTOs} />;
       case "destination":
         return <S.Destination key={k} data={content.destination} brand={brand} accent={accent} variant={content.theme.variant} />;
       case "testimonials":

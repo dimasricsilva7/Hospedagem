@@ -146,8 +146,8 @@ async function main() {
         { q: "Onde fica o NANNAI Muro Alto?", a: "Na Praia de Muro Alto, em Ipojuca, litoral sul de Pernambuco, próximo a Porto de Galinhas." },
         { q: "Quais são as categorias de acomodação?", a: "Bangalôs (Jardim, Piscina, Beira Mar, Vista Mar e Master), Suíte Villa e Apartamentos (Jardim e Vista Mar)." },
         { q: "Existem bangalôs com piscina privativa?", a: "Sim, diversas categorias de bangalôs contam com piscina privativa. Confirme a configuração da categoria escolhida com o atendimento." },
-        { q: "As refeições estão incluídas?", a: "Sim. A hospedagem é em regime ALL INCLUSIVE: café da manhã, almoço e jantar, além de bebidas e drinks, estão inclusos na sua reserva." },
-        { q: "O NANNAI é all inclusive?", a: "Sim. É all inclusive — comidas, bebidas, drinks e as experiências gastronômicas do resort estão incluídos na diária." },
+        { q: "As refeições estão incluídas?", a: "Sim. A hospedagem é em regime de MEIA PENSÃO: café da manhã e jantar estão inclusos na sua reserva." },
+        { q: "O NANNAI é all inclusive?", a: "Não. O Nannai funciona em regime de meia pensão (café da manhã e jantar inclusos). O almoço não está incluído na diária." },
         { q: "Como solicito disponibilidade?", a: "Preencha o formulário ou envie sua solicitação pelo WhatsApp. O atendimento verifica a disponibilidade para as suas datas." },
         { q: "A solicitação confirma a reserva?", a: "Não. A solicitação não confirma a reserva: a disponibilidade, o preço e as condições são confirmados pelo atendimento antes da contratação." },
       ],
@@ -198,10 +198,10 @@ async function main() {
         { hotelId: hotel.id, name: "Apartamento Vista Mar", description: "Apartamento espaçoso com duas varandas, lateral e frontal, para contemplar o mar de Muro Alto.", mainImage: RQ(32), beds: "55 m²", maxAdults: 2, maxChildren: 2, priceOriginalCents: 145000, pricePromoCents: 108900, badgeCount: 5, sortOrder: 2, amenities: ["55 m²", "Duas varandas", "Vista para o mar"] },
         { hotelId: hotel.id, name: "Bangalô Jardim", description: "Bangalô reservado nas áreas mais tranquilas do hotel. Piscina individual privativa, varanda espaçosa e sala de estar com sofá, mesa e cadeiras integrada ao quarto de casal.", mainImage: RQ(33), beds: "64 m²", maxAdults: 3, maxChildren: 1, priceOriginalCents: 230000, pricePromoCents: 172500, badgeCount: 4, sortOrder: 3, amenities: ["64 m²", "Piscina privativa", "Varanda espaçosa", "Sala de estar"] },
         { hotelId: hotel.id, name: "Bangalô Piscina", description: "Bangalô independente entre os jardins e os espelhos d'água ligados à piscina principal do hotel. Varanda ampla e sala de estar integrada ao quarto de casal.", mainImage: RQ(35), beds: "64 m²", maxAdults: 3, maxChildren: 1, priceOriginalCents: 250000, pricePromoCents: 187500, badgeCount: 4, sortOrder: 4, amenities: ["64 m²", "Piscina privativa", "Jardins e espelhos d'água", "Varanda ampla"] },
-        { hotelId: hotel.id, name: "Bangalô Vista Mar", description: "Bangalô com vista parcial para o mar. Sala de estar integrada ao quarto de casal e, do lado de fora, gazebo ao lado da piscina privativa. Regime all inclusive (refeições, bebidas e drinks).", mainImage: RQ(34), beds: "64 m²", maxAdults: 3, maxChildren: 1, priceOriginalCents: 275000, pricePromoCents: 206200, badgeCount: 3, sortOrder: 5, amenities: ["64 m²", "Vista parcial para o mar", "Piscina privativa", "Gazebo", "All inclusive"] },
-        { hotelId: hotel.id, name: "Bangalô Beira Mar", description: "Bangalô com vista desimpedida para a praia, a poucos passos da areia. Varanda ampla, gazebo e piscina privativa de profundidade variada. Serviço de mordomia e regime all inclusive (refeições, bebidas e drinks).", mainImage: RQ(36), beds: "64 m²", maxAdults: 2, maxChildren: 0, priceOriginalCents: 320000, pricePromoCents: 240000, badgeCount: 3, sortOrder: 6, amenities: ["64 m²", "Vista para a praia", "Piscina privativa", "Gazebo", "Mordomia", "All inclusive"] },
-        { hotelId: hotel.id, name: "Suíte Villa", description: "Casa completa integrada ao jardim, com piscina privativa climatizada. Cama super king, banheira de imersão e acessos independentes. Serviço de mordomia e regime all inclusive (refeições, bebidas e drinks).", mainImage: RQ(38), beds: "90 m²", maxAdults: 3, maxChildren: 2, priceOriginalCents: 360000, pricePromoCents: 270000, badgeCount: 2, sortOrder: 7, amenities: ["90 m²", "Piscina climatizada", "Cama super king", "Banheira de imersão", "Mordomia"] },
-        { hotelId: hotel.id, name: "Bangalô Master", description: "Bangalô duplex de frente para o mar. No térreo, sala de estar, suíte com camas de solteiro e piscina interna com hidromassagem; no piso superior, o quarto de casal e banheiro com banheira e chuveiro externos. Serviço de mordomia e regime all inclusive (refeições, bebidas e drinks). Apenas duas unidades.", mainImage: RQ(37), beds: "130 m² · duplex", maxAdults: 3, maxChildren: 3, priceOriginalCents: 520000, pricePromoCents: 390000, badgeCount: 2, sortOrder: 8, amenities: ["130 m² duplex", "Piscina com hidromassagem", "Frente para o mar", "Mordomia", "Apenas 2 unidades"] },
+        { hotelId: hotel.id, name: "Bangalô Vista Mar", description: "Bangalô com vista parcial para o mar. Sala de estar integrada ao quarto de casal e, do lado de fora, gazebo ao lado da piscina privativa. Café da manhã e jantar inclusos (meia pensão).", mainImage: RQ(34), beds: "64 m²", maxAdults: 3, maxChildren: 1, priceOriginalCents: 275000, pricePromoCents: 206200, badgeCount: 3, sortOrder: 5, amenities: ["64 m²", "Vista parcial para o mar", "Piscina privativa", "Gazebo", "Meia pensão"] },
+        { hotelId: hotel.id, name: "Bangalô Beira Mar", description: "Bangalô com vista desimpedida para a praia, a poucos passos da areia. Varanda ampla, gazebo e piscina privativa de profundidade variada. Serviço de mordomia. Café da manhã e jantar inclusos (meia pensão).", mainImage: RQ(36), beds: "64 m²", maxAdults: 2, maxChildren: 0, priceOriginalCents: 320000, pricePromoCents: 240000, badgeCount: 3, sortOrder: 6, amenities: ["64 m²", "Vista para a praia", "Piscina privativa", "Gazebo", "Mordomia", "Meia pensão"] },
+        { hotelId: hotel.id, name: "Suíte Villa", description: "Casa completa integrada ao jardim, com piscina privativa climatizada. Cama super king, banheira de imersão e acessos independentes. Serviço de mordomia. Café da manhã e jantar inclusos (meia pensão).", mainImage: RQ(38), beds: "90 m²", maxAdults: 3, maxChildren: 2, priceOriginalCents: 360000, pricePromoCents: 270000, badgeCount: 2, sortOrder: 7, amenities: ["90 m²", "Piscina climatizada", "Cama super king", "Banheira de imersão", "Mordomia"] },
+        { hotelId: hotel.id, name: "Bangalô Master", description: "Bangalô duplex de frente para o mar. No térreo, sala de estar, suíte com camas de solteiro e piscina interna com hidromassagem; no piso superior, o quarto de casal e banheiro com banheira e chuveiro externos. Serviço de mordomia. Café da manhã e jantar inclusos (meia pensão). Apenas duas unidades.", mainImage: RQ(37), beds: "130 m² · duplex", maxAdults: 3, maxChildren: 3, priceOriginalCents: 520000, pricePromoCents: 390000, badgeCount: 2, sortOrder: 8, amenities: ["130 m² duplex", "Piscina com hidromassagem", "Frente para o mar", "Mordomia", "Apenas 2 unidades"] },
       ],
     });
     await db.setting.upsert({ where: { key: "roomsSeededV4" }, update: {}, create: { key: "roomsSeededV4", value: true } });
@@ -210,21 +210,22 @@ async function main() {
     console.log("Quartos já instalados — preservando edições do painel.");
   }
 
-  // Correção única ALL INCLUSIVE: ajusta textos antigos ("café da manhã e jantar inclusos") nos quartos já
-  // existentes, SEM tocar em preços/imagens. Roda uma vez (flag). Resort é all inclusive.
-  const aiFlag = await db.setting.findUnique({ where: { key: "allInclusiveV1" } }).catch(() => null);
-  if (!aiFlag) {
+  // Correção de regime: o Nannai é MEIA PENSÃO (café da manhã + jantar), NÃO all inclusive
+  // (fonte: viagemeturismo.abril, TripAdvisor). Reverte qualquer texto "all inclusive" nos quartos já
+  // existentes para meia pensão, SEM tocar em preços/imagens. Roda uma vez (flag nova, corrige a produção).
+  const mpFlag = await db.setting.findUnique({ where: { key: "nannaiMeiaPensaoV1" } }).catch(() => null);
+  if (!mpFlag) {
     const existingRooms = await db.room.findMany({ where: { hotelId: hotel.id }, select: { id: true, description: true, amenities: true } });
     for (const rm of existingRooms) {
-      const desc = (rm.description || "").replace(/,?\s*café da manhã e jantar inclusos\.?/gi, " Regime all inclusive (refeições, bebidas e drinks).");
+      const desc = (rm.description || "").replace(/\s*(e\s+)?(regime\s+)?all inclusive \(refeições, bebidas e drinks\)\.?/gi, " Café da manhã e jantar inclusos (meia pensão).");
       const prevAmen = (Array.isArray(rm.amenities) ? rm.amenities : []) as string[];
-      const amen = prevAmen.map((a) => (/café.*jantar/i.test(a) ? "All inclusive" : a));
+      const amen = prevAmen.map((a) => (/all inclusive/i.test(a) ? "Meia pensão" : a));
       if (desc !== rm.description || amen.join("|") !== prevAmen.join("|")) {
         await db.room.update({ where: { id: rm.id }, data: { description: desc, amenities: amen } });
       }
     }
-    await db.setting.upsert({ where: { key: "allInclusiveV1" }, update: {}, create: { key: "allInclusiveV1", value: true } });
-    console.log("Textos all inclusive normalizados (allInclusiveV1).");
+    await db.setting.upsert({ where: { key: "nannaiMeiaPensaoV1" }, update: {}, create: { key: "nannaiMeiaPensaoV1", value: true } });
+    console.log("Regime Nannai corrigido para meia pensão (nannaiMeiaPensaoV1).");
   }
 
   // Preços reais (uma vez, flag). Âncora: Booking.com NANNAI Muro Alto, 11-18/jan/2027, 2 adultos, meia-pensão:

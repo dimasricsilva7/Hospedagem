@@ -20,6 +20,7 @@ export type RoomDTO = {
   pricePromoCents: number;
   discountPercent: number;
   badgeCount: number | null;
+  pensaoCompletaCents?: number; // quando o resort tem meia + pensão completa (Samoa): diária com pensão completa
 };
 
 type Config = {
@@ -37,7 +38,7 @@ type Config = {
 
 type Lead = { id: string; name: string; phone: string; email: string };
 
-const STEPS = ["Datas", "Hóspedes", "Acomodação", "Revisão"] as const;
+const STEPS = ["Reserva", "Acomodações", "Seus dados"] as const;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const toISO = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -95,6 +96,8 @@ export function ReservaFlow({
   const [children, setChildren] = useState(0);
   const [childrenAges, setChildrenAges] = useState<number[]>([]);
   const [roomsQty, setRoomsQty] = useState(1);
+  const [pet, setPet] = useState(false);
+  const [searching, setSearching] = useState(false);
   const [roomId, setRoomId] = useState("");
   const [name, setName] = useState(lead?.name ?? "");
   const [phone, setPhone] = useState(lead?.phone ? maskPhone(lead.phone) : "");
@@ -112,7 +115,7 @@ export function ReservaFlow({
   }, [step]);
   // Ao selecionar o quarto, traz o botão "Continuar" à vista (sem pular de tela).
   useEffect(() => {
-    if (step === 2 && roomId) navRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (step === 1 && roomId) navRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [roomId, step]);
 
   const nights = nightsBetween(checkIn, checkOut);
@@ -121,7 +124,7 @@ export function ReservaFlow({
   const totals = room && nights > 0 ? computeTotals({ priceOriginalCents: room.priceOriginalCents, pricePromoCents: room.pricePromoCents, nights, rooms: roomsQty }) : null;
 
   const datesValid = nights >= config.minNights && nights <= config.maxNights;
-  const canNext = step === 0 ? datesValid : step === 1 ? guests >= 1 && guests <= config.maxGuests : step === 2 ? Boolean(room) : true;
+  const canNext = step === 0 ? datesValid && guests >= 1 && guests <= config.maxGuests : step === 1 ? Boolean(room) : true;
 
   function setChildrenCount(n: number) {
     const v = Math.max(0, Math.min(10, n));
@@ -130,9 +133,15 @@ export function ReservaFlow({
   }
 
   function next() {
-    if (!canNext) return;
-    if (step === 0) track("reserva_datas");
-    if (step === 2) track("reserva_quarto");
+    if (!canNext || searching) return;
+    if (step === 0) {
+      // "Buscar acomodações": loop de ~5s carregando antes de mostrar os quartos.
+      track("reserva_datas");
+      setSearching(true);
+      window.setTimeout(() => { setSearching(false); setStep(1); }, 4500);
+      return;
+    }
+    if (step === 1) track("reserva_quarto");
     setStep((s) => Math.min(STEPS.length - 1, s + 1));
   }
 
@@ -161,6 +170,7 @@ export function ReservaFlow({
           children,
           childrenAges,
           rooms: roomsQty,
+          pet,
           website: honey,
         }),
       });
@@ -217,60 +227,69 @@ export function ReservaFlow({
 
       <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0">
+          {searching ? (
+            <SearchingPanel brand={brand} />
+          ) : (
           <AnimatePresence mode="wait">
             <motion.div key={step} {...anim} transition={{ duration: 0.22 }}>
               {step === 0 && (
-                <StepDates
-                  brand={brand}
-                  checkIn={checkIn}
-                  checkOut={checkOut}
-                  onPick={(ci, co) => {
-                    setCheckIn(ci);
-                    setCheckOut(co);
-                  }}
-                  checkInTime={checkInTime}
-                  setCheckInTime={setCheckInTime}
-                  checkOutTime={checkOutTime}
-                  setCheckOutTime={setCheckOutTime}
-                  config={config}
-                  nights={nights}
-                />
+                <>
+                  <StepDates
+                    brand={brand}
+                    checkIn={checkIn}
+                    checkOut={checkOut}
+                    onPick={(ci, co) => {
+                      setCheckIn(ci);
+                      setCheckOut(co);
+                    }}
+                    checkInTime={checkInTime}
+                    setCheckInTime={setCheckInTime}
+                    checkOutTime={checkOutTime}
+                    setCheckOutTime={setCheckOutTime}
+                    config={config}
+                    nights={nights}
+                  />
+                  <div className="mt-12">
+                    <StepGuests
+                      brand={brand}
+                      adults={adults}
+                      setAdults={(n) => setAdults(Math.max(1, Math.min(config.maxGuests, n)))}
+                      kids={children}
+                      setKids={setChildrenCount}
+                      childrenAges={childrenAges}
+                      setChildAge={(idx, v) => setChildrenAges((p) => p.map((a, k) => (k === idx ? v : a)))}
+                      roomsQty={roomsQty}
+                      setRoomsQty={(n) => setRoomsQty(Math.max(1, Math.min(10, n)))}
+                      pet={pet}
+                      setPet={setPet}
+                      maxGuests={config.maxGuests}
+                    />
+                  </div>
+                </>
               )}
               {step === 1 && (
-                <StepGuests
-                  brand={brand}
-                  adults={adults}
-                  setAdults={(n) => setAdults(Math.max(1, Math.min(config.maxGuests, n)))}
-                  kids={children}
-                  setKids={setChildrenCount}
-                  childrenAges={childrenAges}
-                  setChildAge={(idx, v) => setChildrenAges((p) => p.map((a, k) => (k === idx ? v : a)))}
-                  roomsQty={roomsQty}
-                  setRoomsQty={(n) => setRoomsQty(Math.max(1, Math.min(10, n)))}
-                  maxGuests={config.maxGuests}
-                />
-              )}
-              {step === 2 && (
                 <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} roomId={roomId} setRoomId={setRoomId} openGallery={(images, index) => setLightbox({ images, index })} />
               )}
-              {step === 3 && (
+              {step === 2 && (
                 <StepReview brand={brand} name={name} setName={setName} phone={phone} setPhone={(v) => setPhone(maskPhone(v))} email={email} setEmail={setEmail} rules={config.rules} />
               )}
             </motion.div>
           </AnimatePresence>
+          )}
 
           {/* honeypot */}
           <input type="text" name="website" value={honey} onChange={(e) => setHoney(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden className="absolute left-[-9999px] h-0 w-0" />
 
           {error && <p className="mt-5 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
 
+          {!searching && (
           <div ref={navRef} className="mt-8 flex scroll-mt-24 items-center justify-between gap-3">
             <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium text-[color:var(--color-mute)] transition hover:bg-slate-50 disabled:invisible">
               Voltar
             </button>
             {step < STEPS.length - 1 ? (
               <button type="button" onClick={next} disabled={!canNext} className="rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-40" style={{ backgroundColor: brand }}>
-                Continuar
+                {step === 0 ? "Buscar acomodações" : "Continuar"}
               </button>
             ) : (
               <button type="button" onClick={submit} disabled={sending} className="flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60" style={{ backgroundColor: brand }}>
@@ -279,6 +298,7 @@ export function ReservaFlow({
               </button>
             )}
           </div>
+          )}
         </div>
 
         <Summary brand={brand} hotelName={hotelName} campaignName={campaignName} room={room} roomsQty={roomsQty} checkIn={checkIn} checkOut={checkOut} checkInTime={checkInTime} checkOutTime={checkOutTime} nights={nights} adults={adults} kids={children} totals={totals} embedded={embedded} />
@@ -463,6 +483,8 @@ function StepGuests({
   setChildAge,
   roomsQty,
   setRoomsQty,
+  pet,
+  setPet,
   maxGuests,
 }: {
   brand: string;
@@ -474,6 +496,8 @@ function StepGuests({
   setChildAge: (i: number, v: number) => void;
   roomsQty: number;
   setRoomsQty: (n: number) => void;
+  pet: boolean;
+  setPet: (v: boolean) => void;
   maxGuests: number;
 }) {
   return (
@@ -499,8 +523,32 @@ function StepGuests({
           </div>
         )}
         <Stepper label="Quartos" value={roomsQty} onChange={setRoomsQty} min={1} brand={brand} />
+        <div className="flex items-center justify-between rounded-2xl border border-[color:var(--color-line)] bg-white px-5 py-4">
+          <span className="font-medium">Vai levar animal de estimação?</span>
+          <div className="flex items-center gap-2">
+            {[["Não", false], ["Sim", true]].map(([label, val]) => {
+              const active = pet === val;
+              return (
+                <button key={String(val)} type="button" onClick={() => setPet(val as boolean)} className="rounded-full border px-4 py-1.5 text-sm font-semibold transition" style={active ? { backgroundColor: brand, borderColor: brand, color: "#fff" } : { borderColor: "var(--color-line)", color: "var(--color-mute)" }}>
+                  {label as string}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+// Loop de carregamento (~5s) ao buscar acomodações — transmite que estamos consultando a disponibilidade.
+function SearchingPanel({ brand }: { brand: string }) {
+  return (
+    <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-2xl border border-[color:var(--color-line)] bg-white py-16 text-center">
+      <Loader2 className="size-10 animate-spin" style={{ color: brand }} />
+      <p className="font-display text-xl font-semibold">Buscando as melhores acomodações…</p>
+      <p className="text-sm text-[color:var(--color-mute)]">Consultando disponibilidade e valores para as suas datas.</p>
+    </div>
   );
 }
 
@@ -568,7 +616,8 @@ function StepRooms({
                   <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                       {r.priceOriginalCents > r.pricePromoCents && <div className="text-sm text-slate-400 line-through">{centsToBRL(r.priceOriginalCents)}</div>}
-                      <div className="text-2xl font-bold" style={{ color: brand }}>{centsToBRL(r.pricePromoCents)}<span className="text-sm font-normal text-[color:var(--color-mute)]"> /noite</span></div>
+                      <div className="text-2xl font-bold" style={{ color: brand }}>{centsToBRL(r.pricePromoCents)}<span className="text-sm font-normal text-[color:var(--color-mute)]"> /noite{r.pensaoCompletaCents ? " · meia pensão" : ""}</span></div>
+                      {r.pensaoCompletaCents ? <div className="text-sm font-medium text-[color:var(--color-ink)]">Pensão completa: {centsToBRL(r.pensaoCompletaCents)}<span className="font-normal text-[color:var(--color-mute)]"> /noite</span></div> : null}
                       {t && <div className="mt-0.5 text-sm text-[color:var(--color-mute)]">Total: <strong className="text-[color:var(--color-ink)]">{centsToBRL(t.totalPromoCents)}</strong> · economia {centsToBRL(t.savingsCents)}</div>}
                     </div>
                     <button type="button" onClick={() => fits && setRoomId(r.id)} disabled={!fits} className="rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: selected ? brand : "#0f172a" }}>

@@ -115,6 +115,7 @@ export async function createReservation(input: ReservationInput): Promise<Create
     rooms: input.rooms,
     adults: input.adults,
     children: input.children,
+    pet: input.pet,
     totals,
   };
   return { ok: true, code, whatsappUrl: whatsappUrl(whatsapp, buildWhatsappMessage(ticket)) };

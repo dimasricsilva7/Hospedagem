@@ -117,6 +117,7 @@ export const reservationSchema = z.object({
   children: z.coerce.number().int().min(0).max(50).default(0),
   childrenAges: z.array(z.coerce.number().int().min(0).max(17)).optional(),
   rooms: z.coerce.number().int().min(1).max(20).default(1),
+  pet: z.coerce.boolean().optional(),
   website: z.string().optional(), // honeypot
 });
 

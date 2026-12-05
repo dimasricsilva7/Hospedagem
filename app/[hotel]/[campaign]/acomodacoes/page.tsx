@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { db } from "@/app/lib/db";
 import { normalizeContent, normalizeReservation } from "@/app/lib/content";
 import { listActiveRooms } from "@/app/server/reservations";
@@ -25,6 +26,7 @@ export default async function AcomodacoesPage({ params }: { params: Promise<Para
   const cfg = normalizeReservation(c.reservationConfig);
   const content = normalizeContent(c.content);
   const brand = content.theme.brand;
+  const samoaBoard = content.theme.variant === "samoa"; // meia + pensão completa (+R$360/noite)
 
   const rooms = await listActiveRooms(c.hotelId);
   const roomDTOs: RoomDTO[] = rooms.map((r) => {
@@ -43,6 +45,7 @@ export default async function AcomodacoesPage({ params }: { params: Promise<Para
       pricePromoCents: promo,
       discountPercent: discountPercent(r.priceOriginalCents, promo),
       badgeCount: r.badgeCount ?? null,
+      pensaoCompletaCents: samoaBoard ? promo + 36000 : undefined,
     };
   });
 
@@ -53,7 +56,17 @@ export default async function AcomodacoesPage({ params }: { params: Promise<Para
           <Link href={`/${hotel}/${campaign}`} className="text-sm text-[color:var(--color-mute)] transition hover:text-[color:var(--color-ink)]">
             ← Voltar
           </Link>
-          <span className="font-display text-base font-semibold tracking-tight">{c.hotel.name}</span>
+          {c.hotel.logoUrl ? (
+            samoaBoard ? (
+              <span className="inline-flex items-center rounded-lg px-2.5 py-1.5" style={{ backgroundColor: brand }}>
+                <Image src={c.hotel.logoUrl} alt={c.hotel.name} width={160} height={40} className="h-7 w-auto object-contain" />
+              </span>
+            ) : (
+              <Image src={c.hotel.logoUrl} alt={c.hotel.name} width={160} height={44} className="h-9 w-auto object-contain" />
+            )
+          ) : (
+            <span className="font-display text-base font-semibold tracking-tight">{c.hotel.name}</span>
+          )}
         </div>
       </header>
 

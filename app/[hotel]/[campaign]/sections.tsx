@@ -261,7 +261,7 @@ export function TrustBadges({ brand }: { brand: string }) {
   const items = [
     { icon: CreditCard, title: "10x sem juros", text: "Parcele no cartão em até 10x sem juros." },
     { icon: BadgePercent, title: "5% de desconto no Pix", text: "Pague à vista no Pix e economize 5%." },
-    { icon: Utensils, title: "All inclusive", text: "Gastronomia e experiências em regime all inclusive." },
+    { icon: Utensils, title: "Meia pensão", text: "Café da manhã e jantar inclusos na sua diária." },
     { icon: CalendarCheck, title: "Cancelamento grátis", text: "Flexibilidade para remarcar ou cancelar conforme as regras." },
   ];
   return (
@@ -474,6 +474,7 @@ type AccCard = {
   discount?: number;
   priceText?: string;
   badge?: number | null;
+  pensaoCompletaCents?: number;
 };
 
 // Prioriza os quartos do painel (rooms) para refletir imagem/preço/infos editados no admin;
@@ -491,6 +492,7 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
         promoCents: r.pricePromoCents,
         discount: r.discountPercent,
         badge: r.badgeCount,
+        pensaoCompletaCents: r.pensaoCompletaCents,
       }))
     : data.items.map((a) => ({
         name: a.name,
@@ -547,7 +549,10 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
                           <span className="text-sm text-slate-400 line-through">{centsToBRL(c.originalCents!)}</span>
                           <span className="rounded-full px-2 py-0.5 text-xs font-bold text-white" style={{ backgroundColor: brand }}>{c.discount}% OFF</span>
                         </div>
-                        <span className="text-xs text-[color:var(--color-mute)]">por noite</span>
+                        <span className="text-xs text-[color:var(--color-mute)]">{c.pensaoCompletaCents ? "meia pensão · por noite" : "por noite"}</span>
+                        {c.pensaoCompletaCents ? (
+                          <p className="mt-1 text-sm font-medium text-[color:var(--color-ink)]">Pensão completa: {centsToBRL(c.pensaoCompletaCents)}<span className="font-normal text-[color:var(--color-mute)]"> / noite</span></p>
+                        ) : null}
                       </div>
                     ) : c.promoCents || c.priceText ? (
                       <p className="mt-4 text-xs uppercase tracking-wide text-[color:var(--color-mute)]">

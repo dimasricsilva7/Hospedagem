@@ -137,6 +137,7 @@ export type Ticket = {
   rooms: number;
   adults: number;
   children: number;
+  pet?: boolean;
   totals: Totals;
 };
 
@@ -163,6 +164,7 @@ export function buildWhatsappMessage(t: Ticket): string {
   L.push("");
   L.push("👨‍👩‍👧 HÓSPEDES");
   L.push(`Adultos: ${t.adults}${t.children ? `  •  Crianças: ${t.children}` : ""}`);
+  L.push(`Animal de estimação: ${t.pet ? "Sim" : "Não"}`);
   L.push(sep);
   L.push("💰 RESUMO DOS VALORES");
   L.push(`Diária original: ${centsToBRL(t.totals.priceOriginalCents)}`);
