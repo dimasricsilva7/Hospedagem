@@ -45,7 +45,7 @@ export default async function AcomodacoesPage({ params }: { params: Promise<Para
       pricePromoCents: promo,
       discountPercent: discountPercent(r.priceOriginalCents, promo),
       badgeCount: r.badgeCount ?? null,
-      pensaoCompletaCents: samoaBoard ? promo + 36000 : undefined,
+      pensaoCompletaCents: cfg.pensaoCompletaDeltaCents > 0 ? promo + cfg.pensaoCompletaDeltaCents : undefined,
     };
   });
 

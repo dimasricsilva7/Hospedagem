@@ -61,9 +61,12 @@ export async function createReservation(input: ReservationInput): Promise<Create
   if (guests > capacity) return { ok: false, error: "A acomodação não comporta a quantidade de hóspedes selecionada." };
   if (guests > cfg.maxGuests) return { ok: false, error: `Máximo de ${cfg.maxGuests} hóspedes.` };
 
+  // Regime: pensão completa soma o acréscimo/noite ao preço (meia × completa). Só se o resort oferece (delta > 0).
+  const boardDelta = input.board === "completa" && cfg.pensaoCompletaDeltaCents > 0 ? cfg.pensaoCompletaDeltaCents : 0;
+  const board = cfg.pensaoCompletaDeltaCents > 0 ? (input.board === "completa" ? "completa" : "meia") : undefined;
   const totals = computeTotals({
-    priceOriginalCents: room.priceOriginalCents,
-    pricePromoCents: applyDiscount(room.priceOriginalCents, room.pricePromoCents, cfg.discountPercent),
+    priceOriginalCents: room.priceOriginalCents + boardDelta,
+    pricePromoCents: applyDiscount(room.priceOriginalCents, room.pricePromoCents, cfg.discountPercent) + boardDelta,
     nights,
     rooms: input.rooms,
   });
@@ -116,6 +119,7 @@ export async function createReservation(input: ReservationInput): Promise<Create
     adults: input.adults,
     children: input.children,
     pet: input.pet,
+    board,
     totals,
   };
   return { ok: true, code, whatsappUrl: whatsappUrl(whatsapp, buildWhatsappMessage(ticket)) };

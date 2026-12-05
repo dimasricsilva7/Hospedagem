@@ -66,7 +66,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
   // amigavelmente até o número ser configurado; o layout de reserva não depende disso.
   const cfg = normalizeReservation(c.reservationConfig);
   const rooms = await listActiveRooms(c.hotelId).catch(() => []);
-  const samoaBoard = content.theme.variant === "samoa"; // Samoa tem meia + pensão completa (+R$360/noite)
+  const pcDelta = cfg.pensaoCompletaDeltaCents; // >0 = resort oferece opção de pensão completa (Samoa)
   const roomDTOs: RoomDTO[] = rooms.map((r) => {
     const promo = applyDiscount(r.priceOriginalCents, r.pricePromoCents, cfg.discountPercent);
     return {
@@ -83,7 +83,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       pricePromoCents: promo,
       discountPercent: discountPercent(r.priceOriginalCents, promo),
       badgeCount: r.badgeCount ?? null,
-      pensaoCompletaCents: samoaBoard ? promo + 36000 : undefined,
+      pensaoCompletaCents: pcDelta > 0 ? promo + pcDelta : undefined,
     };
   });
   const canReserve = cfg.enabled && roomDTOs.length > 0;

@@ -669,10 +669,19 @@ async function main() {
       content: samoaContent,
       formConfig: defaultFormConfig(),
       trackingConfig: defaultTracking(),
-      // Samoa: sem desconto global — usa o preço (placeholder) salvo em cada quarto; ajustar no painel.
-      reservationConfig: { ...defaultReservation(), discountPercent: 0 },
+      // Samoa: sem desconto global — usa o preço salvo em cada quarto. Pensão completa = +R$360/noite (opção na reserva).
+      reservationConfig: { ...defaultReservation(), discountPercent: 0, pensaoCompletaDeltaCents: 36000 },
     },
   });
+
+  // Ativa a opção de pensão completa (+R$360/noite) na campanha Samoa existente. Uma vez (flag).
+  const samoaPensaoFlag = await db.setting.findUnique({ where: { key: "samoaPensaoCompletaV1" } }).catch(() => null);
+  if (!samoaPensaoFlag) {
+    const camp = await db.campaign.findFirst({ where: { hotelId: samoa.id, slug: "ofertas-exclusivas" }, select: { id: true, reservationConfig: true } });
+    if (camp) await db.campaign.update({ where: { id: camp.id }, data: { reservationConfig: { ...normalizeReservation(camp.reservationConfig), pensaoCompletaDeltaCents: 36000 } } });
+    await db.setting.upsert({ where: { key: "samoaPensaoCompletaV1" }, update: {}, create: { key: "samoaPensaoCompletaV1", value: true } });
+    console.log("Opção de pensão completa ativada no Samoa (samoaPensaoCompletaV1).");
+  }
 
   // Quartos do Samoa — instala uma vez (flag). PREÇOS PLACEHOLDER (promo = "por"; sem "de" falso). Ajustar no painel.
   const samoaRoomsFlag = await db.setting.findUnique({ where: { key: "samoaRoomsV1" } }).catch(() => null);

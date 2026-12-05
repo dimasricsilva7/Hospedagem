@@ -97,6 +97,7 @@ export function ReservaFlow({
   const [childrenAges, setChildrenAges] = useState<number[]>([]);
   const [roomsQty, setRoomsQty] = useState(1);
   const [pet, setPet] = useState(false);
+  const [board, setBoard] = useState<"meia" | "completa">("meia");
   const [searching, setSearching] = useState(false);
   const [roomId, setRoomId] = useState("");
   const [name, setName] = useState(lead?.name ?? "");
@@ -121,7 +122,11 @@ export function ReservaFlow({
   const nights = nightsBetween(checkIn, checkOut);
   const guests = adults + children;
   const room = rooms.find((r) => r.id === roomId) || null;
-  const totals = room && nights > 0 ? computeTotals({ priceOriginalCents: room.priceOriginalCents, pricePromoCents: room.pricePromoCents, nights, rooms: roomsQty }) : null;
+  const hasBoard = rooms.some((r) => r.pensaoCompletaCents); // resort oferece opção meia × pensão completa
+  // Preços pela escolha de regime (pensão completa = meia + acréscimo embutido em pensaoCompletaCents).
+  const effPromo = (r: RoomDTO) => (board === "completa" && r.pensaoCompletaCents ? r.pensaoCompletaCents : r.pricePromoCents);
+  const effOriginal = (r: RoomDTO) => (board === "completa" && r.pensaoCompletaCents ? r.priceOriginalCents + (r.pensaoCompletaCents - r.pricePromoCents) : r.priceOriginalCents);
+  const totals = room && nights > 0 ? computeTotals({ priceOriginalCents: effOriginal(room), pricePromoCents: effPromo(room), nights, rooms: roomsQty }) : null;
 
   const datesValid = nights >= config.minNights && nights <= config.maxNights;
   const canNext = step === 0 ? datesValid && guests >= 1 && guests <= config.maxGuests : step === 1 ? Boolean(room) : true;
@@ -171,6 +176,7 @@ export function ReservaFlow({
           childrenAges,
           rooms: roomsQty,
           pet,
+          board,
           website: honey,
         }),
       });
@@ -268,7 +274,7 @@ export function ReservaFlow({
                 </>
               )}
               {step === 1 && (
-                <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} roomId={roomId} setRoomId={setRoomId} openGallery={(images, index) => setLightbox({ images, index })} />
+                <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} roomId={roomId} setRoomId={setRoomId} board={board} setBoard={setBoard} hasBoard={hasBoard} openGallery={(images, index) => setLightbox({ images, index })} />
               )}
               {step === 2 && (
                 <StepReview brand={brand} name={name} setName={setName} phone={phone} setPhone={(v) => setPhone(maskPhone(v))} email={email} setEmail={setEmail} rules={config.rules} />
@@ -301,7 +307,7 @@ export function ReservaFlow({
           )}
         </div>
 
-        <Summary brand={brand} hotelName={hotelName} campaignName={campaignName} room={room} roomsQty={roomsQty} checkIn={checkIn} checkOut={checkOut} checkInTime={checkInTime} checkOutTime={checkOutTime} nights={nights} adults={adults} kids={children} totals={totals} embedded={embedded} />
+        <Summary brand={brand} hotelName={hotelName} campaignName={campaignName} room={room} roomsQty={roomsQty} checkIn={checkIn} checkOut={checkOut} checkInTime={checkInTime} checkOutTime={checkOutTime} nights={nights} adults={adults} kids={children} board={hasBoard ? board : undefined} totals={totals} embedded={embedded} />
       </div>
 
       {lightbox && <Lightbox state={lightbox} onClose={() => setLightbox(null)} onNav={(d) => setLightbox((l) => (l ? { ...l, index: (l.index + d + l.images.length) % l.images.length } : l))} />}
@@ -561,6 +567,9 @@ function StepRooms({
   guests,
   roomId,
   setRoomId,
+  board,
+  setBoard,
+  hasBoard,
   openGallery,
 }: {
   brand: string;
@@ -570,17 +579,40 @@ function StepRooms({
   guests: number;
   roomId: string;
   setRoomId: (id: string) => void;
+  board: "meia" | "completa";
+  setBoard: (v: "meia" | "completa") => void;
+  hasBoard: boolean;
   openGallery: (images: string[], index: number) => void;
 }) {
   return (
     <section>
       <h2 className="font-display text-2xl font-semibold">Escolha a acomodação</h2>
       <p className="mt-1 text-sm text-[color:var(--color-mute)]">Valores calculados para {nights || 0} diária(s). Clique na foto para ver mais imagens.</p>
+      {hasBoard && (
+        <div className="mt-5 rounded-2xl border border-[color:var(--color-line)] bg-white p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
+          <div>
+            <p className="font-medium">Regime de alimentação</p>
+            <p className="text-sm text-[color:var(--color-mute)]">Meia pensão (café + jantar) ou pensão completa (+ almoço). Os valores abaixo se ajustam à sua escolha.</p>
+          </div>
+          <div className="mt-3 flex gap-2 sm:mt-0">
+            {([["meia", "Meia pensão"], ["completa", "Pensão completa"]] as const).map(([val, label]) => {
+              const active = board === val;
+              return (
+                <button key={val} type="button" onClick={() => setBoard(val)} className="rounded-full border px-4 py-2 text-sm font-semibold transition" style={active ? { backgroundColor: brand, borderColor: brand, color: "#fff" } : { borderColor: "var(--color-line)", color: "var(--color-mute)" }}>
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div className="mt-6 grid gap-5">
         {rooms.map((r) => {
           const capacity = (r.maxAdults + r.maxChildren) * roomsQty;
           const fits = guests <= capacity;
-          const t = nights > 0 ? computeTotals({ priceOriginalCents: r.priceOriginalCents, pricePromoCents: r.pricePromoCents, nights, rooms: roomsQty }) : null;
+          const promoC = board === "completa" && r.pensaoCompletaCents ? r.pensaoCompletaCents : r.pricePromoCents;
+          const origC = board === "completa" && r.pensaoCompletaCents ? r.priceOriginalCents + (r.pensaoCompletaCents - r.pricePromoCents) : r.priceOriginalCents;
+          const t = nights > 0 ? computeTotals({ priceOriginalCents: origC, pricePromoCents: promoC, nights, rooms: roomsQty }) : null;
           const selected = roomId === r.id;
           const gallery = [r.mainImage, ...r.images].filter(Boolean) as string[];
           return (
@@ -615,9 +647,8 @@ function StepRooms({
                   )}
                   <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
-                      {r.priceOriginalCents > r.pricePromoCents && <div className="text-sm text-slate-400 line-through">{centsToBRL(r.priceOriginalCents)}</div>}
-                      <div className="text-2xl font-bold" style={{ color: brand }}>{centsToBRL(r.pricePromoCents)}<span className="text-sm font-normal text-[color:var(--color-mute)]"> /noite{r.pensaoCompletaCents ? " · meia pensão" : ""}</span></div>
-                      {r.pensaoCompletaCents ? <div className="text-sm font-medium text-[color:var(--color-ink)]">Pensão completa: {centsToBRL(r.pensaoCompletaCents)}<span className="font-normal text-[color:var(--color-mute)]"> /noite</span></div> : null}
+                      {origC > promoC && <div className="text-sm text-slate-400 line-through">{centsToBRL(origC)}</div>}
+                      <div className="text-2xl font-bold" style={{ color: brand }}>{centsToBRL(promoC)}<span className="text-sm font-normal text-[color:var(--color-mute)]"> /noite{hasBoard ? (board === "completa" ? " · pensão completa" : " · meia pensão") : ""}</span></div>
                       {t && <div className="mt-0.5 text-sm text-[color:var(--color-mute)]">Total: <strong className="text-[color:var(--color-ink)]">{centsToBRL(t.totalPromoCents)}</strong> · economia {centsToBRL(t.savingsCents)}</div>}
                     </div>
                     <button type="button" onClick={() => fits && setRoomId(r.id)} disabled={!fits} className="rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: selected ? brand : "#0f172a" }}>
@@ -698,6 +729,7 @@ function Summary({
   nights,
   adults,
   kids,
+  board,
   totals,
   embedded,
 }: {
@@ -713,6 +745,7 @@ function Summary({
   nights: number;
   adults: number;
   kids: number;
+  board?: "meia" | "completa";
   totals: ReturnType<typeof computeTotals> | null;
   embedded?: boolean;
 }) {
@@ -722,6 +755,7 @@ function Summary({
       <Row label="Hotel" value={hotelName} />
       <Row label="Campanha" value={campaignName} />
       {room && <Row label="Acomodação" value={`${room.name} (${roomsQty})`} />}
+      {board && <Row label="Regime" value={board === "completa" ? "Pensão completa" : "Meia pensão"} />}
       {checkIn && <Row label="Check-in" value={`${fmtBR(checkIn)} · ${checkInTime}`} />}
       {checkOut && <Row label="Check-out" value={`${fmtBR(checkOut)} · ${checkOutTime}`} />}
       {nights > 0 && <Row label="Diárias" value={String(nights)} />}

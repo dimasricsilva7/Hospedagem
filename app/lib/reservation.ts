@@ -138,6 +138,7 @@ export type Ticket = {
   adults: number;
   children: number;
   pet?: boolean;
+  board?: "meia" | "completa";
   totals: Totals;
 };
 
@@ -161,6 +162,7 @@ export function buildWhatsappMessage(t: Ticket): string {
   L.push("");
   L.push("🛏️ ACOMODAÇÃO");
   L.push(`${t.roomName}  (${t.rooms} ${t.rooms > 1 ? "quartos" : "quarto"})`);
+  if (t.board) L.push(`Regime: ${t.board === "completa" ? "Pensão completa (café, almoço e jantar)" : "Meia pensão (café e jantar)"}`);
   L.push("");
   L.push("👨‍👩‍👧 HÓSPEDES");
   L.push(`Adultos: ${t.adults}${t.children ? `  •  Crianças: ${t.children}` : ""}`);
