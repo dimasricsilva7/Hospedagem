@@ -6,7 +6,7 @@ import { normalizeContent, normalizeForm, normalizeTracking, normalizeReservatio
 import { Tracking } from "@/app/components/Tracking";
 import { VideoSection } from "@/app/components/VideoSection";
 import { listActiveRooms } from "@/app/server/reservations";
-import { applyDiscount, discountPercent } from "@/app/lib/reservation";
+import { applyDiscount, discountPercent, OFFER_NIGHTS, OFFER_DISCOUNT } from "@/app/lib/reservation";
 import Link from "next/link";
 import { type RoomDTO } from "./reservar/ReservaFlow";
 import * as S from "./sections";
@@ -89,8 +89,6 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
   const canReserve = cfg.enabled && roomDTOs.length > 0;
 
   // Oferta em destaque: pacote 5 dias / 4 noites, 50% OFF sobre o valor "de" do quarto mais barato.
-  const OFFER_NIGHTS = 4;
-  const OFFER_DISCOUNT = 50;
   const cheapest = canReserve ? roomDTOs.reduce((m, r) => (r.priceOriginalCents < m.priceOriginalCents ? r : m)) : null;
   const offerPerNight = cheapest ? Math.round((cheapest.priceOriginalCents * (100 - OFFER_DISCOUNT)) / 100) : 0;
   // Imagem própria por resort (galeria/quarto), diferente da foto do hero.

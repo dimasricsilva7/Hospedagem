@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   Check, Plane, Building2, ChevronRight, CalendarDays, ShieldCheck, MessageCircle, Lock,
   Martini, ChevronsDown, Palmtree, Waves, Award, Sun, CreditCard, DoorOpen, Utensils, Sparkles,
-  Bath, BedDouble, Trees, Eye, Maximize2, Bell, BadgePercent, CalendarCheck, type LucideIcon,
+  Bath, BedDouble, Trees, Eye, Maximize2, Bell, BadgePercent, CalendarCheck, Baby, type LucideIcon,
 } from "lucide-react";
 import type { CampaignContent, FormConfig } from "@/app/lib/content";
 import { centsToBRL } from "@/app/lib/reservation";
@@ -351,6 +351,14 @@ export function TrustBadges({ brand }: { brand: string }) {
             </div>
           </Reveal>
         ))}
+      </div>
+      <div className="mx-auto mt-6 max-w-6xl">
+        <div className="flex items-center justify-center gap-3 rounded-2xl border px-5 py-4 text-center" style={{ backgroundColor: `${brand}0d`, borderColor: `${brand}33` }}>
+          <Baby className="size-6 shrink-0" style={{ color: brand }} />
+          <p className="text-sm font-semibold text-[color:var(--color-ink)] sm:text-base">
+            <span style={{ color: brand }}>Até 2 crianças de até 12 anos ficam de graça</span> — em todos os nossos resorts.
+          </p>
+        </div>
       </div>
       <p className="mx-auto mt-5 max-w-6xl text-center text-xs text-[color:var(--color-mute)]">
         Condições sujeitas à categoria de acomodação e à tarifa. Confirme as regras com o atendimento ao solicitar sua reserva.

@@ -9,6 +9,7 @@ import {
   buildWhatsappMessage,
   computeTotals,
   nightsBetween,
+  offerNightlyCents,
   reaisToCents,
   sanitizePrefix,
   whatsappUrl,
@@ -64,9 +65,11 @@ export async function createReservation(input: ReservationInput): Promise<Create
   // Regime: pensão completa soma o acréscimo/noite ao preço (meia × completa). Só se o resort oferece (delta > 0).
   const boardDelta = input.board === "completa" && cfg.pensaoCompletaDeltaCents > 0 ? cfg.pensaoCompletaDeltaCents : 0;
   const board = cfg.pensaoCompletaDeltaCents > 0 ? (input.board === "completa" ? "completa" : "meia") : undefined;
+  // Oferta 5 dias / 4 noites: 50% sobre o "de"; fora disso, o promo normal da campanha.
+  const normalPromo = applyDiscount(room.priceOriginalCents, room.pricePromoCents, cfg.discountPercent);
   const totals = computeTotals({
     priceOriginalCents: room.priceOriginalCents + boardDelta,
-    pricePromoCents: applyDiscount(room.priceOriginalCents, room.pricePromoCents, cfg.discountPercent) + boardDelta,
+    pricePromoCents: offerNightlyCents(room.priceOriginalCents, normalPromo, nights) + boardDelta,
     nights,
     rooms: input.rooms,
   });
