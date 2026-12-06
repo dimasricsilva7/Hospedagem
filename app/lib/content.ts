@@ -40,7 +40,8 @@ export type Testimonial = { name: string; text: string; rating?: number; source?
 export type Faq = { q: string; a: string };
 
 export type CampaignContent = {
-  theme: { brand: string; accent: string; variant?: "coastal" | "samoa" };
+  theme: { brand: string; accent: string; variant?: "coastal" | "samoa" | "oca" };
+  allInclusive?: boolean; // true = resort all inclusive (troca o selo "meia pensão" por "all inclusive" abaixo do hero)
   order: SectionKey[];
   hidden: SectionKey[];
   promo: { text: string; cta?: string; ctaHref?: string };
@@ -194,6 +195,7 @@ export function normalizeContent(raw: unknown): CampaignContent {
     finalCta: { ...d.finalCta, ...c.finalCta },
     videos: Array.isArray(c.videos) ? c.videos.filter(Boolean) : [],
     offerBg: typeof c.offerBg === "string" ? c.offerBg : "",
+    allInclusive: c.allInclusive === true,
   };
 }
 

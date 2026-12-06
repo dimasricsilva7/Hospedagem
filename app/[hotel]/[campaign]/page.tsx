@@ -137,7 +137,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
               ]}
             />
           ) : null,
-          <S.TrustBadges key="badges" brand={brand} />,
+          <S.TrustBadges key="badges" brand={brand} allInclusive={content.allInclusive} />,
           <S.UrgencyBand key="urgency" brand={brand} accent={accent} reservarPath={reserveHref} reserveFirst={canReserve} image={content.offerBg} />,
         ];
       case "form":

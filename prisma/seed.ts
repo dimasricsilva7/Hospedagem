@@ -776,56 +776,52 @@ async function main() {
   }
 
   // ─────────────────────────── GRAND OCA MARAGOGI ───────────────────────────
-  // Resort ALL INCLUSIVE pé na praia de Ponta de Mangue, Maragogi/AL (Grupo Oca Hotels). Conteúdo e categorias
-  // reais do site oficial (ocahotels.com/.../hotel-grand-oca-maragogi-beach-leisure-resort). Fotos reais do resort
-  // via CDN do Trivago (imgcy.trivago.com — hotlink 200 verificado). Visual DIFERENTE dos demais: variant "coastal"
-  // (hero ken-burns), paleta turquesa + âmbar (Caribe brasileiro) e ordem de seções própria. WhatsApp/telefone/e-mail
-  // são os REAIS de reservas do resort (editáveis no painel). Benefício "até 2 crianças até 12 anos grátis" destacado.
-  const T = (p: string) => `https://imgcy.trivago.com/c_limit,f_auto,h_1067,q_auto,w_1600/${p}`;
+  // Resort ALL INCLUSIVE pé na praia de Ponta de Mangue, Maragogi/AL (Grupo Oca Hotels). Conteúdo, categorias,
+  // ocupação, m² e PREÇOS REAIS do site oficial + motor Omnibees (ocahotels.com / book.omnibees.com, q=2619).
+  // FOTOS OFICIAIS do próprio resort (CDN neobookings da Oca Hotels) — não de terceiros. Logo oficial do resort.
+  // Layout PRÓPRIO: variant "oca" (hero editorial alinhado à esquerda + hexágonos dourados), paleta oficial do logo
+  // (grafite + dourado). WhatsApp/telefone/e-mail REAIS do resort (editáveis no painel). "Até 2 crianças grátis" em destaque.
+  const GOI = (slug: string) => `https://images.neobookings.com/cms/ocahotels.com/section/photo-gallery-of-grand-oca-maragogi-beach-leisure-resort/pics/photo-gallery-of-grand-oca-maragogi-beach-leisure-resort-${slug}.jpeg`;
   const GO = {
-    hero: [
-      T("hotelier-images/34/4f/754d78bc942a7d6bd375e864ce4a8a488e1818601db2f0e0a639dc2f4133.jpeg"),
-      T("partner-images/2b/39/9144930b95990d8638f0a494cbc4a945e589a630bb03b63930ad3c627f59.jpeg"),
-      T("hotelier-images/e1/c4/3b0fe0b03e7f7ee14daa4c36d7a2c9279aa0739762ad62c7e0d42d2de747.jpeg"),
-    ],
-    about: T("hotelier-images/4a/f2/8712c1447ea9e66508d72ccf13536635c313f64dd7770f05e498b5f43ebc.jpeg"),
-    destination: T("partner-images/6e/38/650f43bba55e636b1fa9331410dcbfe410f6b53710e2321fe76f02c75867.jpeg"),
-    offer: T("partner-images/b5/b9/854b7e0af1e6c74b1e24b9411253dc9228414faab2f50e0ae0b9635ccae0.jpeg"),
-    finalcta: T("hotelier-images/96/e5/e0d002888dbf65c35216dc461f5ed5d1086da57f1c5d3b65637409072837.jpeg"),
+    hero: [GOI("kzl1m7vl3x"), GOI("6nl8qj1lxp"), GOI("6ze3o27exp")], // aérea do resort · praia de Ponta de Mangue · piscinão
+    about: GOI("kzl1m7vl3x"),                 // vista aérea do resort (seção "O resort")
+    destination: "/assets/resorts/grand-oca/destino-collage.jpg", // colagem: aérea do resort + praia de Ponta de Mangue
+    offer: GOI("61eny2qwk3"),                 // piscinas ao fim de tarde (banner da oferta)
+    finalcta: GOI("m1lk1m7erz"),              // deck/piscina com vista mar
     gallery: [
-      { url: T("hotelier-images/34/4f/754d78bc942a7d6bd375e864ce4a8a488e1818601db2f0e0a639dc2f4133.jpeg"), caption: "Grand Oca Maragogi, pé na praia de Ponta de Mangue" },
-      { url: T("partner-images/2b/39/9144930b95990d8638f0a494cbc4a945e589a630bb03b63930ad3c627f59.jpeg"), caption: "Piscinas e parque aquático do resort" },
-      { url: T("hotelier-images/5b/72/51ab4aefb9824ffa807b0a7b9b5309a1877dcb55a875a7b1ce34f5328233.jpeg"), caption: "Estrutura de lazer à beira-mar" },
-      { url: T("partner-images/47/bf/db1757b336911742420271651dfa0f9799ecfdd3082f0287ac2e5fcd0a72.jpeg"), caption: "All inclusive em família" },
-      { url: T("partner-images/6e/38/650f43bba55e636b1fa9331410dcbfe410f6b53710e2321fe76f02c75867.jpeg"), caption: "Praia de Ponta de Mangue, a melhor de Maragogi" },
-      { url: T("partner-images/9f/97/369376183d742489d662aed692715f40992fb1cd8d5e5be92a83d09ecf57.jpeg"), caption: "Dias de sol e mar calmo" },
-      { url: T("partner-images/a2/5c/23c12d8f678c4fc122a2e6568eda136fafcad150bf5bdf4982b553af99b6.jpeg"), caption: "Gastronomia e bares inclusos" },
-      { url: T("partner-images/b8/e0/19cd358de76102a0399c3ffee5c26f73a0372e88097d87acbc72db33fab7.jpeg"), caption: "Momentos para toda a família no Grand Oca" },
+      { url: GOI("kzl1m7vl3x"), caption: "Vista aérea do Grand Oca, pé na praia de Ponta de Mangue" },
+      { url: GOI("6ze3o27exp"), caption: "Piscinas e parque aquático do resort" },
+      { url: GOI("g4lrngpe98"), caption: "Parque aquático com tobogã para a criançada" },
+      { url: GOI("5glqg68e0q"), caption: "Gastronomia all inclusive nos restaurantes" },
+      { url: GOI("6nl8qj1lxp"), caption: "A praia de Ponta de Mangue, a melhor de Maragogi" },
+      { url: GOI("61eny2qwk3"), caption: "Fim de tarde nas piscinas" },
+      { url: GOI("r0lgd94l4m"), caption: "Spa pé na areia" },
+      { url: GOI("03ly928eqv"), caption: "Recreação e diversão para toda a família" },
     ],
   };
-  // Imagens reais do resort por acomodação (fotos genéricas do acervo — ajustar por foto específica no painel).
+  // Fotos reais do resort por acomodação (acervo oficial — quartos/varandas/estrutura; ajustar foto específica no painel).
   const GRIMG: Record<string, string> = {
-    "Apartamento Standard": T("partner-images/58/57/6dc40eb9a18a583804571beb5d86757de759129b061550ba7bec0ec18f35.jpeg"),
-    "Bangalô vista Jardim": T("partner-images/5f/d9/f3ff96ff662ea35f001f56dc408253f10ce6c42c6a7cf6cc77edebc452a8.jpeg"),
-    "Bangalô vista Piscina": T("partner-images/80/ea/3b1d88b5551a77f49c0613141c114942198e109526e170da8e699216dfc4.jpeg"),
-    "Bangalô Triplo": T("partner-images/90/cd/62386964c7a00d9a57f29ec1d636319ca9c5ed97492d1311d1bb6aeb79b4.jpeg"),
-    "Suíte": T("partner-images/a3/42/bb833ef864cb5622979ea181eed40388f2e0ab9be603c5b01e30682825b3.jpeg"),
-    "Deluxe com 2 Camas Grandes": T("partner-images/e5/da/36ddde43ccef74cff5846229b8b9b91775e1ae767176568b4516b781207a.jpeg"),
-    "Duplo Deluxe com Sofá-cama": T("partner-images/ea/83/8e2ac6cf7f0ff2f19191f82eac1960b4ccccdd104adb478de9733a749919.jpeg"),
-    "Standard Comunicante": T("partner-images/f8/49/d4b4da83417b5788136a2d144f3a1e4e235b6f12a81aa20dd041d5323ca8.jpeg"),
-    "Suite Deluxe": T("hotelier-images/d7/b5/e0a8584c76bbf2bbff93acbefdc8d91b9d80401bf2d5c2817b117158fd55.jpeg"),
+    "Apartamento Standard": GOI("38lxd60wg7"),       // quarto (interior)
+    "Bangalô vista Jardim": GOI("60e9ooken9"),       // vista jardim/coqueiral
+    "Bangalô vista Piscina": GOI("6ze3o05exp"),      // vista piscina
+    "Bangalô Triplo": GOI("61eny6qwk3"),             // bloco de bangalôs/jardim
+    "Suíte": GOI("voe7kdrl5r"),                      // varanda/lounge da suíte
+    "Deluxe com 2 Camas Grandes": GOI("r0lgdr1l4m"), // varanda com rede
+    "Duplo Deluxe com Sofá-cama": GOI("zme4d37egp"), // estar/lounge
+    "Standard Comunicante": GOI("r2e52rveq8"),       // bloco de apartamentos (Corais)
+    "Suite Deluxe": GOI("dmeo5pow94"),               // deck premium frente mar
   };
   const grandoca = await db.hotel.upsert({
     where: { slug: "resort-grand-oca-maragogi" },
-    update: { name: "Grand Oca Maragogi", shortCode: "GRANDOCA", primaryColor: "#0e8a8f", secondaryColor: "#ffb703", city: "Rod. AL-101 Norte, s/n — Ponta de Mangue, Maragogi/AL", logoUrl: null, email: "reservas.maragogi@grandoca.com", instagram: "https://www.instagram.com/grandocamaragogiresort", facebook: "https://www.facebook.com/grandocamaragogi" },
+    update: { name: "Grand Oca Maragogi", shortCode: "GRANDOCA", primaryColor: "#3d4247", secondaryColor: "#f2c06a", city: "Rod. AL-101 Norte, s/n — Ponta de Mangue, Maragogi/AL", logoUrl: "https://media.omnibees.com/BEImages/26145.jpg", email: "reservas.maragogi@grandoca.com", instagram: "https://www.instagram.com/grandocamaragogiresort", facebook: "https://www.facebook.com/grandocamaragogi" },
     create: {
       name: "Grand Oca Maragogi",
       slug: "resort-grand-oca-maragogi",
       shortCode: "GRANDOCA",
       description: "Resort all inclusive pé na praia de Ponta de Mangue, em Maragogi (AL) — o Caribe brasileiro.",
-      logoUrl: null,
-      primaryColor: "#0e8a8f", // turquesa do mar de Maragogi
-      secondaryColor: "#ffb703", // âmbar/sol
+      logoUrl: "https://media.omnibees.com/BEImages/26145.jpg", // logo oficial do resort
+      primaryColor: "#3d4247", // grafite do logo (GRAND OCA)
+      secondaryColor: "#f2c06a", // dourado do logo (MARAGOGI)
       whatsapp: "558221268224", // WhatsApp real de reservas do Grand Oca — troque no painel se quiser outro
       email: "reservas.maragogi@grandoca.com",
       instagram: "https://www.instagram.com/grandocamaragogiresort",
@@ -837,7 +833,8 @@ async function main() {
 
   const grandocaContent: CampaignContent = {
     ...defaultContent(),
-    theme: { brand: "#0e8a8f", accent: "#ffb703", variant: "coastal" },
+    theme: { brand: "#3d4247", accent: "#f2c06a", variant: "oca" },
+    allInclusive: true,
     // Ordem própria (benefícios logo após o hero, sem contagem regressiva, sem depoimentos — não inventamos reviews).
     order: ["promo", "hero", "benefits", "about", "gallery", "accommodations", "destination", "finalCta", "faq", "form"],
     promo: { text: "🌴 ALL INCLUSIVE EM MARAGOGI — tudo incluso e até 2 crianças de até 12 anos GRÁTIS. Oferta por tempo limitado.", cta: "Ver acomodações", ctaHref: "#reservar" },
@@ -868,7 +865,7 @@ async function main() {
       ],
     },
     about: {
-      title: "Um paraíso all inclusive à beira-mar, nota 8,5 no Trivago",
+      title: "Um paraíso all inclusive à beira-mar",
       text:
         "Direto na praia de Ponta de Mangue, o Grand Oca Maragogi foi feito para você relaxar sem pensar em nada: no regime all inclusive, refeições, bebidas e drinks estão inclusos, com restaurantes e 4 bares — incluindo bar na piscina e na praia.\n\nSão 7 piscinas ao ar livre, parque aquático com tobogã, recreação para todas as idades e as famosas piscinas naturais de Maragogi a poucos metros. Avaliação 8,5 \"Excelente\" com mais de 17 mil avaliações.",
       images: [GO.about],
@@ -923,33 +920,34 @@ async function main() {
     },
   });
 
-  // Quartos do Grand Oca (9 categorias reais do site oficial) — instala uma vez (flag). Os "de" (priceOriginalCents)
-  // são tarifas de diária all inclusive (2 adultos) ancoradas em Trivago/Expedia (US$205–471/noite · câmbio ~5,4) e na
-  // hierarquia oficial do catálogo; a campanha aplica 45% off. ESTIMATIVAS — ajustar no painel com a tarifa do motor Omnibees.
-  const goRoomsFlag = await db.setting.findUnique({ where: { key: "grandOcaRoomsV1" } }).catch(() => null);
+  // Quartos do Grand Oca (9 categorias reais do site oficial) — instala/recria sob flag. Os "de" (priceOriginalCents)
+  // são as diárias REAIS all inclusive (2 adultos) do motor oficial Omnibees (book.omnibees.com, q=2619, abr/2027,
+  // total de 3 noites ÷ 3); ocupação e m² conforme o motor. A campanha aplica 45% off (promo = "de" × 0,55).
+  // V2: recria com fotos oficiais do resort e preços reais (substitui a 1ª versão).
+  const goRoomsFlag = await db.setting.findUnique({ where: { key: "grandOcaRoomsV2" } }).catch(() => null);
   if (!goRoomsFlag) {
     await db.reservationRequest.updateMany({ where: { hotelId: grandoca.id }, data: { roomId: null } });
     await db.room.deleteMany({ where: { hotelId: grandoca.id } });
-    // de = diária cheia all inclusive (R$); promo = de × 0,55 (coerência no banco — a campanha recalcula 45% off na exibição).
+    // de = diária all inclusive real (R$/noite); promo = de × 0,55 (coerência no banco — a campanha recalcula 45% off na exibição).
     const G = (nome: string, de: number, beds: string, maxA: number, maxC: number, sort: number, desc: string, amen: string[], badge: number | null) => ({
       hotelId: grandoca.id, name: nome, description: desc, mainImage: GRIMG[nome], images: [GRIMG[nome]], beds, maxAdults: maxA, maxChildren: maxC,
       priceOriginalCents: de * 100, pricePromoCents: Math.round(de * 0.55) * 100, badgeCount: badge, sortOrder: sort, amenities: amen,
     });
     await db.room.createMany({
       data: [
-        G("Apartamento Standard", 1290, "", 3, 1, 1, "Quarto de estilo rústico com cama de casal e solteiro (ou 3 solteiros), ar-condicionado split, TV 32\", frigobar e banheiro com chuveiro. Diária all inclusive.", ["All inclusive", "Ar-condicionado split", "TV 32\"", "Frigobar"], 5),
-        G("Bangalô vista Jardim", 1490, "Bangalô", 2, 0, 2, "Bangalô ao lado das piscinas, com vista para o jardim, cama de casal ou duas de solteiro, ar-condicionado split, TV LED 32\" e frigobar. Diária all inclusive.", ["All inclusive", "Vista jardim", "Bangalô", "Ar-condicionado"], 5),
-        G("Bangalô vista Piscina", 1590, "Bangalô", 2, 0, 3, "Bangalô ao lado das piscinas, com vista para as piscinas, cama de casal ou duas de solteiro, ar-condicionado split, TV LED 32\" e frigobar. Diária all inclusive.", ["All inclusive", "Vista piscina", "Bangalô", "Ar-condicionado"], 4),
-        G("Bangalô Triplo", 1690, "Bangalô", 3, 0, 4, "Bangalô próximo às piscinas principais, com cama de casal (ou duas de solteiro) mais uma cama extra, ar-condicionado split, TV 32\" e frigobar. Diária all inclusive.", ["All inclusive", "Até 3 pessoas", "Bangalô", "Ar-condicionado"], 4),
-        G("Suíte", 1890, "Suíte · King", 2, 0, 5, "Suíte no andar superior com vista para a piscina e parcial para a praia, cama King Size, Smart TV 50\", frigobar premium e banheiro em mármore com amenities exclusivos.", ["All inclusive", "Cama King", "Smart TV 50\"", "Banheiro em mármore"], 3),
-        G("Deluxe com 2 Camas Grandes", 1990, "Área Água", 4, 0, 6, "Acomodação ampla e iluminada na nova área Água, para até 4 pessoas, com 2 camas extragrandes, Smart TV e varanda com vista para a piscina. Diária all inclusive.", ["All inclusive", "Até 4 pessoas", "2 camas extragrandes", "Varanda vista piscina"], 3),
-        G("Duplo Deluxe com Sofá-cama", 2190, "50 m²", 4, 1, 7, "Apartamento de 50 m² na área Água para até 5 pessoas (4 adultos + 1 criança), com duas camas de casal e sofá-cama, Smart TV e varanda com vista para a piscina. Diária all inclusive.", ["All inclusive", "50 m²", "Até 5 pessoas", "Varanda vista piscina"], 3),
-        G("Standard Comunicante", 2290, "2 quartos", 4, 3, 8, "Dois quartos comunicantes rodeados de jardins, com 2 varandas e 2 banheiros, cama de casal mais três de solteiro — ideal para famílias grandes. Diária all inclusive.", ["All inclusive", "2 quartos comunicantes", "2 banheiros", "Famílias grandes"], 2),
-        G("Suite Deluxe", 2540, "72 m²", 4, 2, 9, "A maior acomodação do resort: 72 m² para até 6 pessoas (4 adultos + 2 crianças), com 2 camas extragrandes, sala com sofá-cama, cafeteira Nespresso, Smart TV e varanda com vista para a área Água. Diária all inclusive.", ["All inclusive", "72 m²", "Até 6 pessoas", "Nespresso", "A maior do resort"], 2),
+        G("Apartamento Standard", 2281, "22 m²", 3, 1, 1, "Apartamento de 22 m² em extensa área de jardins, com grandes janelas e varanda, cama de casal e solteiro (ou 3 solteiros), ar-condicionado split, TV 32\", frigobar e banheiro com chuveiro. Diária all inclusive.", ["All inclusive", "22 m²", "Varanda", "Ar-condicionado split"], 5),
+        G("Bangalô vista Jardim", 2509, "22 m² · bangalô", 2, 0, 2, "Bangalô de 22 m² ao lado das piscinas, com vista para o jardim, cama de casal ou duas de solteiro, ar-condicionado split, TV LED 32\" e frigobar. Diária all inclusive.", ["All inclusive", "22 m²", "Vista jardim", "Bangalô"], 5),
+        G("Bangalô vista Piscina", 2737, "22 m² · bangalô", 2, 0, 3, "Bangalô de 22 m² ao lado das piscinas, com vista para as piscinas, cama de casal ou duas de solteiro, ar-condicionado split, TV LED 32\" e frigobar. Diária all inclusive.", ["All inclusive", "22 m²", "Vista piscina", "Bangalô"], 4),
+        G("Bangalô Triplo", 2965, "28 m² · bangalô", 3, 0, 4, "Bangalô de 28 m² próximo às piscinas principais, com cama de casal (ou duas de solteiro) mais uma cama extra, ar-condicionado split, TV LCD 32\" e frigobar. Diária all inclusive.", ["All inclusive", "28 m²", "Até 3 pessoas", "Bangalô"], 4),
+        G("Suíte", 2965, "44 m² · King", 2, 0, 5, "Suíte de 44 m² no andar superior, com vista para a piscina e parcial para a praia, cama King Size, Smart TV 50\", frigobar premium e amplo banheiro em mármore com amenities exclusivos. Diária all inclusive.", ["All inclusive", "44 m²", "Cama King", "Smart TV 50\""], 3),
+        G("Deluxe com 2 Camas Grandes", 3079, "50 m² · área Água", 4, 0, 6, "Acomodação de 50 m² na nova área Água, ampla e iluminada para até 4 pessoas, com 2 camas extragrandes, Smart TV e varanda com vista para a piscina. Diária all inclusive.", ["All inclusive", "50 m²", "Até 4 pessoas", "Varanda vista piscina"], 3),
+        G("Duplo Deluxe com Sofá-cama", 3193, "50 m² · área Água", 4, 1, 7, "Apartamento de 50 m² na área Água para até 5 pessoas (4 adultos + 1 criança), com duas camas de casal e sofá-cama, Smart TV e varanda com vista para a piscina. Diária all inclusive.", ["All inclusive", "50 m²", "Até 5 pessoas", "Varanda vista piscina"], 3),
+        G("Suite Deluxe", 3421, "72 m² · área Água", 4, 2, 8, "A maior acomodação do resort: 72 m² para até 6 pessoas (4 adultos + 2 crianças), com 2 camas extragrandes, sala de estar com sofá-cama, cafeteira Nespresso, Smart TV e varanda com vista para a área Água. Diária all inclusive.", ["All inclusive", "72 m²", "Até 6 pessoas", "Nespresso", "A maior do resort"], 2),
+        G("Standard Comunicante", 4106, "44 m² · 2 quartos", 4, 2, 9, "Dois apartamentos comunicantes (44 m²) rodeados de jardins, com 2 varandas e 2 banheiros, cama de casal mais três de solteiro — para até 6 pessoas, ideal para famílias grandes. Diária all inclusive.", ["All inclusive", "44 m²", "2 quartos comunicantes", "Até 6 pessoas"], 2),
       ],
     });
-    await db.setting.upsert({ where: { key: "grandOcaRoomsV1" }, update: {}, create: { key: "grandOcaRoomsV1", value: true } });
-    console.log("Grand Oca Maragogi instalado (hotel + campanha all-inclusive + 9 acomodações).");
+    await db.setting.upsert({ where: { key: "grandOcaRoomsV2" }, update: {}, create: { key: "grandOcaRoomsV2", value: true } });
+    console.log("Grand Oca Maragogi instalado/atualizado (hotel + campanha all-inclusive + 9 acomodações, preços reais).");
   }
 
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
