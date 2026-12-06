@@ -88,9 +88,13 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
   });
   const canReserve = cfg.enabled && roomDTOs.length > 0;
 
-  // Oferta em destaque: pacote 5 dias / 4 noites, preço "a partir de" = quarto mais barato × noites.
+  // Oferta em destaque: pacote 5 dias / 4 noites, 50% OFF sobre o valor "de" do quarto mais barato.
   const OFFER_NIGHTS = 4;
-  const cheapest = canReserve ? roomDTOs.reduce((m, r) => (r.pricePromoCents < m.pricePromoCents ? r : m)) : null;
+  const OFFER_DISCOUNT = 50;
+  const cheapest = canReserve ? roomDTOs.reduce((m, r) => (r.priceOriginalCents < m.priceOriginalCents ? r : m)) : null;
+  const offerPerNight = cheapest ? Math.round((cheapest.priceOriginalCents * (100 - OFFER_DISCOUNT)) / 100) : 0;
+  // Imagem própria por resort (galeria/quarto), diferente da foto do hero.
+  const offerImg = content.gallery.images[0]?.url || content.about.images[0] || cheapest?.mainImage || content.destination.images[0] || content.offerBg || content.hero.bgDesktop;
 
   const reservarFull = `/${hotel}/${campaign}/reservar`;
   const acomodacoesFull = `/${hotel}/${campaign}/acomodacoes`;
@@ -137,25 +141,27 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
           ) : null,
           <S.TrustBadges key="badges" brand={brand} />,
           <S.UrgencyBand key="urgency" brand={brand} accent={accent} reservarPath={reserveHref} reserveFirst={canReserve} image={content.offerBg} />,
+        ];
+      case "form":
+        return canReserve ? null : <S.FormSection key={k} form={form} campaignId={c.id} brand={brand} hero={content.hero} reservarPath={reservarFull} />;
+      case "benefits":
+        return [
+          <S.Benefits key={k} data={content.benefits} accent={accent} variant={content.theme.variant} />,
           cheapest ? (
             <S.OfferHighlight
               key="offer"
               brand={brand}
               accent={accent}
               reservarPath={reserveHref}
-              image={content.offerBg || cheapest.mainImage || content.hero.bgDesktop}
-              perNightCents={cheapest.pricePromoCents}
-              totalPromoCents={cheapest.pricePromoCents * OFFER_NIGHTS}
+              image={offerImg}
+              perNightCents={offerPerNight}
+              totalPromoCents={offerPerNight * OFFER_NIGHTS}
               totalOriginalCents={cheapest.priceOriginalCents * OFFER_NIGHTS}
-              discount={cheapest.discountPercent}
+              discount={OFFER_DISCOUNT}
               nights={OFFER_NIGHTS}
             />
           ) : null,
         ];
-      case "form":
-        return canReserve ? null : <S.FormSection key={k} form={form} campaignId={c.id} brand={brand} hero={content.hero} reservarPath={reservarFull} />;
-      case "benefits":
-        return <S.Benefits key={k} data={content.benefits} accent={accent} variant={content.theme.variant} />;
       case "about":
         return <S.About key={k} data={content.about} brand={brand} accent={accent} variant={content.theme.variant} />;
       case "gallery":

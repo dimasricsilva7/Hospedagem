@@ -306,8 +306,8 @@ export function OfferHighlight({
                 Pacote 5 dias · {nights} noites · a partir de
               </p>
               <div className="mt-1 flex flex-wrap items-end gap-3">
-                <span className="font-display text-4xl font-bold sm:text-5xl" style={{ color: accent }}>{centsToBRL(totalPromoCents)}</span>
-                {discount > 0 && <span className="text-lg text-white/60 line-through">{centsToBRL(totalOriginalCents)}</span>}
+                <span className="text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl" style={{ color: accent }}>{centsToBRL(totalPromoCents)}</span>
+                {discount > 0 && <span className="text-lg tabular-nums text-white/60 line-through">{centsToBRL(totalOriginalCents)}</span>}
               </div>
               <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-white/80">
                 Equivale a {centsToBRL(perNightCents)} / noite
