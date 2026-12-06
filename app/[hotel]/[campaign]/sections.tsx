@@ -356,7 +356,7 @@ export function TrustBadges({ brand }: { brand: string }) {
         <div className="flex items-center justify-center gap-3 rounded-2xl border px-5 py-4 text-center" style={{ backgroundColor: `${brand}0d`, borderColor: `${brand}33` }}>
           <Baby className="size-6 shrink-0" style={{ color: brand }} />
           <p className="text-sm font-semibold text-[color:var(--color-ink)] sm:text-base">
-            <span style={{ color: brand }}>Até 2 crianças de até 12 anos ficam de graça</span> — em todos os nossos resorts.
+            <span style={{ color: brand }}>Crianças de até 12 anos não pagam hospedagem</span> (max: 2 crianças).
           </p>
         </div>
       </div>

@@ -515,7 +515,7 @@ function StepGuests({
         <Stepper label="Adultos" value={adults} onChange={setAdults} min={1} brand={brand} />
         <Stepper label="Crianças" value={kids} onChange={setKids} min={0} brand={brand} />
         <p className="-mt-1 flex items-center gap-2 px-1 text-sm font-medium" style={{ color: brand }}>
-          <Baby className="size-4 shrink-0" /> Até 2 crianças de até 12 anos ficam de graça.
+          <Baby className="size-4 shrink-0" /> Crianças de até 12 anos não pagam hospedagem (max: 2 crianças).
         </p>
         {kids > 0 && (
           <div className="rounded-2xl border border-[color:var(--color-line)] bg-white px-5 py-4">

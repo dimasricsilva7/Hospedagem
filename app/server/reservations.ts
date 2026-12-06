@@ -265,9 +265,11 @@ export async function createAdminReservation(input: AdminReservationInput): Prom
   const campaign = await db.campaign.findFirst({ where: { hotelId: hotel.id }, orderBy: { createdAt: "asc" }, select: { id: true, reservationConfig: true } });
   const discountPercent = campaign ? normalizeReservation(campaign.reservationConfig).discountPercent : 0;
 
+  // Oferta 5 dias / 4 noites: 50% sobre o "de"; fora disso, o promo normal da campanha.
+  const normalPromo = applyDiscount(room.priceOriginalCents, room.pricePromoCents, discountPercent);
   const totals = computeTotals({
     priceOriginalCents: room.priceOriginalCents,
-    pricePromoCents: applyDiscount(room.priceOriginalCents, room.pricePromoCents, discountPercent),
+    pricePromoCents: offerNightlyCents(room.priceOriginalCents, normalPromo, nights),
     nights,
     rooms: input.rooms,
   });
