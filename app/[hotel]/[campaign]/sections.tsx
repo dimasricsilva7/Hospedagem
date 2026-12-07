@@ -132,9 +132,9 @@ export function Hero({
       {/* Barra superior: logo + CADASTRE-SE */}
       <div className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8">
         {hotel.logoUrl ? (
-          variant === "samoa" ? (
-            // Logo branco (negativo) direto sobre a foto do hero — sem badge branco.
-            <Image src={hotel.logoUrl} alt={hotel.name} width={200} height={56} className="h-11 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,.6)] sm:h-14" />
+          variant === "samoa" || variant === "brisa" ? (
+            // Logo com fundo próprio (navy/negativo) direto sobre a foto do hero — sem badge branco.
+            <Image src={hotel.logoUrl} alt={hotel.name} width={220} height={64} className="h-12 w-auto rounded-md object-contain shadow-lg drop-shadow-[0_2px_8px_rgba(0,0,0,.6)] sm:h-16" />
           ) : (
             <Image src={hotel.logoUrl} alt={hotel.name} width={150} height={48} className="h-10 w-auto rounded-lg bg-white/95 object-contain p-1.5 shadow-md sm:h-12" />
           )
@@ -146,18 +146,18 @@ export function Hero({
         </a>
       </div>
 
-      {/* Centro (padrão) · canto inferior esquerdo (oca) · dock de vidro inferior (brisa) */}
-      <div className={`relative z-10 flex flex-1 flex-col px-5 pb-8 ${variant === "oca" || variant === "brisa" ? "mx-auto w-full max-w-6xl items-start justify-end pb-16 text-left sm:px-8" : "items-center justify-center text-center"}`}>
+      {/* Centro (padrão e brisa) · canto inferior esquerdo (oca) */}
+      <div className={`relative z-10 flex flex-1 flex-col px-5 pb-8 ${variant === "oca" ? "mx-auto w-full max-w-6xl items-start justify-end pb-16 text-left sm:px-8" : "items-center justify-center text-center"}`}>
         <Reveal>
-          <div className={`flex flex-col gap-4 ${variant === "brisa" ? "max-w-3xl items-start rounded-3xl bg-black/35 p-7 shadow-2xl ring-1 ring-white/15 backdrop-blur-md sm:p-9" : variant === "oca" ? "max-w-3xl items-start" : "items-center"}`}>
+          <div className={`flex flex-col gap-4 ${variant === "oca" ? "max-w-3xl items-start" : "items-center"}`}>
             {variant === "brisa" ? <Waves className="size-9 drop-shadow" style={{ color: accent }} /> : variant === "oca" ? <span className="h-1 w-16 rounded-full" style={{ backgroundColor: accent }} /> : <Sun className="size-8 drop-shadow" style={{ color: accent }} />}
-            <h1 className={`text-balance font-display font-semibold leading-[1.08] drop-shadow-lg sm:leading-[1.05] ${variant === "oca" ? "max-w-[18ch] text-5xl sm:text-6xl lg:text-[5rem]" : variant === "brisa" ? "max-w-[16ch] text-4xl sm:text-5xl lg:text-6xl" : "mx-auto max-w-[15ch] text-4xl sm:text-6xl lg:text-7xl"}`}>
+            <h1 className={`text-balance font-display font-semibold leading-[1.08] drop-shadow-lg sm:leading-[1.05] ${variant === "oca" ? "max-w-[18ch] text-5xl sm:text-6xl lg:text-[5rem]" : "mx-auto max-w-[15ch] text-4xl sm:text-6xl lg:text-7xl"}`}>
               {data.title}
             </h1>
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/85 sm:text-sm sm:tracking-[0.4em]">{hotel.name}</p>
 
             {/* selos laterais: data + oferta */}
-            <div className={`mt-2 flex flex-wrap items-center gap-3 ${variant === "oca" || variant === "brisa" ? "justify-start" : "justify-center"}`}>
+            <div className={`mt-2 flex flex-wrap items-center gap-3 ${variant === "oca" ? "justify-start" : "justify-center"}`}>
               {endLabel && (
                 <span className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-bold uppercase tracking-wide backdrop-blur" style={{ borderColor: `${accent}80`, backgroundColor: "rgba(0,0,0,.35)" }}>
                   <CalendarDays className="size-4" style={{ color: accent }} /> Até {endLabel}
@@ -442,7 +442,7 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
       : variant === "coastal"
         ? "drop-shadow(0 0 12px rgba(207,162,78,.5))"
         : "drop-shadow(0 0 12px rgba(46,204,113,.55))";
-  const sectionBg = brisa ? "#06323a" : oca ? "#2b2f33" : samoa ? "#1a1f12" : "#06232b"; // brisa: petróleo escuro; oca: grafite; samoa: olive; coastal: teal
+  const sectionBg = brisa ? "#0a2036" : oca ? "#2b2f33" : samoa ? "#1a1f12" : "#06232b"; // brisa: navy do logo; oca: grafite; samoa: olive; coastal: teal
   const shapeStyle = brisa ? {} : { clipPath: HEX }; // brisa usa círculos; demais, hexágono
   const shapeCls = brisa ? "rounded-full" : "";
   const bigBg = themed ? sectionBg : "#06201d";

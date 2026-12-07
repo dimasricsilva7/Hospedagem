@@ -957,10 +957,10 @@ async function main() {
   // do Omnibees; a campanha aplica 45% off. Depoimentos reais do TripAdvisor (4,8/5, +3 mil avaliações).
   const BR = (f: string) => `https://irp.cdn-website.com/b86d4f78/dms3rep/multi/opt/${f}`;
   const GB = {
-    hero: [BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-86-1920w.png"), BR("IMG_9911-1920w.JPG"), BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-2-9fac2ce5-1920w.jpg")], // piscina+coqueiros · aérea praia · aérea piscinas
-    about: BR("Maragogi-Resort-Fevereiro-2024-KAIO-FRAGOSO-2-1920w.jpg"), // fachada aérea pé na praia (seção "O resort")
-    destination: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-96-1920w.jpg"), // praia de Antunes com coqueiros
-    offer: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-81-1954bc59-1920w.jpg"), // jantar romântico ao pôr do sol
+    hero: ["/assets/resorts/brisa/hero-resort-praia.jpg", BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-86-1920w.png"), BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-2-9fac2ce5-1920w.jpg")], // resort+praia · piscina+coqueiros · aérea piscinas
+    about: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-89-2ce7925d-1920w.jpg"), // aérea das piscinas/parque aquático (seção "O resort")
+    destination: "/assets/resorts/brisa/destino-praia.jpg", // aérea da praia turquesa de Antunes (seção "O destino")
+    offer: BR("BRISAS_00184-305f378b-1920w.jpg"), // fachada/deck ao entardecer (banda "Natal & Ano Novo")
     finalcta: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-31-1920w.jpg"), // rede/deck com coqueiros
     gallery: [
       { url: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-2-9fac2ce5-1920w.jpg"), caption: "Vista aérea das piscinas e do parque aquático" },
@@ -978,22 +978,26 @@ async function main() {
   const BRIMG: Record<string, string> = {
     "Premium Casal": BRI("2238884"),
     "Premium Casal + 1": BRI("2238843"),
+    "Premium Casal Acessível (PNE)": BRI("2238883"),
     "Vista Piscina": BRI("1262042"),
-    "Standard Família": BRI("2238882"),
-    "Premium Família": BRI("2238881"),
-    "Suíte Excellence Casal": BRI("880436"),
+    "Suíte Lateral Mar": BRI("1483263"),
+    "Suíte Excellence Casal (piscina na varanda)": BRI("2238662"),
+    "Frente Mar Casal": BRI("2238986"),
+    "Frente Mar (casal + solteiro)": BRI("2238987"),
+    "Suíte Excellence Casal (banheira na varanda)": BRI("880436"),
+    "Suíte Excellence Casal + 1": BRI("2239088"),
   };
   const brisa = await db.hotel.upsert({
     where: { slug: "brisa-exclusive-resort-maragogi" },
-    update: { name: "Maragogi Brisa Exclusive Resort", shortCode: "BRISA", primaryColor: "#0e6b78", secondaryColor: "#f2b44a", city: "Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi/AL · CEP 57955-000", logoUrl: BR("Logo+o3-1920w.png"), email: "reservas@brisamaragogi.com.br" },
+    update: { name: "Maragogi Brisa Exclusive Resort", shortCode: "BRISA", primaryColor: "#0c2a4a", secondaryColor: "#eaa83a", city: "Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi/AL · CEP 57955-000", logoUrl: "/assets/resorts/brisa/logo-brisa.png", email: "reservas@brisamaragogi.com.br" },
     create: {
       name: "Maragogi Brisa Exclusive Resort",
       slug: "brisa-exclusive-resort-maragogi",
       shortCode: "BRISA",
       description: "Resort pé na areia na Praia de Antunes, em Maragogi (AL), com meia pensão inclusa — o Caribe brasileiro.",
-      logoUrl: BR("Logo+o3-1920w.png"), // logo oficial (CDN do site)
-      primaryColor: "#0e6b78", // azul-petróleo do logo
-      secondaryColor: "#f2b44a", // amarelo do logo
+      logoUrl: "/assets/resorts/brisa/logo-brisa.png", // logo oficial (fundo navy) enviado
+      primaryColor: "#0c2a4a", // navy oficial do logo
+      secondaryColor: "#eaa83a", // dourado oficial do logo
       whatsapp: "558221234822", // linha de reservas do resort (082 2123-4822) — ajuste no painel se houver outro número de WhatsApp
       email: "reservas@brisamaragogi.com.br",
       city: "Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi/AL · CEP 57955-000",
@@ -1003,8 +1007,8 @@ async function main() {
 
   const brisaContent: CampaignContent = {
     ...defaultContent(),
-    theme: { brand: "#0e6b78", accent: "#f2b44a", variant: "brisa" },
-    allInclusive: false, // regime real = meia pensão (café + jantar); o selo abaixo do hero mostra "Meia pensão"
+    theme: { brand: "#0c2a4a", accent: "#eaa83a", variant: "brisa" }, // paleta oficial: navy + dourado do logo
+    allInclusive: false, // regime base = meia pensão (café + jantar); opção de pensão completa na reserva
     // Estrutura própria: acomodações antes da galeria e depoimentos reais do TripAdvisor após a galeria.
     order: ["promo", "hero", "benefits", "about", "accommodations", "gallery", "testimonials", "destination", "finalCta", "faq", "form"],
     promo: { text: "🌊 MARAGOGI BRISA EXCLUSIVE — meia pensão inclusa, pé na Praia de Antunes. 45% OFF por tempo limitado.", cta: "Ver acomodações", ctaHref: "#reservar" },
@@ -1012,7 +1016,7 @@ async function main() {
       kicker: "MARAGOGI BRISA EXCLUSIVE · PRAIA DE ANTUNES · ALAGOAS",
       title: "Pé na areia no Caribe brasileiro",
       subtitle:
-        "Na Praia de Antunes, em Maragogi, o Maragogi Brisa Exclusive é um resort moderno pé na areia, ideal para famílias. Meia pensão inclusa (buffet no café da manhã e jantar), piscinas, parque aquático e muita recreação — com 45% OFF por tempo limitado.",
+        "Na Praia de Antunes, em Maragogi, o Maragogi Brisa Exclusive é um resort moderno pé na areia, ideal para famílias. Meia pensão inclusa (buffet no café da manhã e jantar), com opção de pensão completa, além de piscinas, parque aquático e muita recreação — com 45% OFF por tempo limitado.",
       offer: "Meia Pensão · 45% OFF",
       images: GB.hero,
       bgDesktop: GB.hero[0],
@@ -1026,7 +1030,7 @@ async function main() {
     benefits: {
       title: "Por que escolher o Maragogi Brisa Exclusive",
       items: [
-        { icon: "gastronomia bar restaurante", title: "Meia pensão inclusa (café + jantar)" },
+        { icon: "gastronomia bar restaurante", title: "Meia pensão ou pensão completa" },
         { icon: "mar praia", title: "Pé na areia · Praia de Antunes" },
         { icon: "piscina estrutura lazer", title: "Piscinas + parque aquático" },
         { icon: "criança família recreação", title: "Recreação para todas as idades" },
@@ -1064,8 +1068,8 @@ async function main() {
       title: "Perguntas frequentes",
       items: [
         { q: "Onde fica o Maragogi Brisa Exclusive?", a: "Na Rodovia AL-101 Norte, Praia de Antunes, 1840, Maragogi — litoral norte de Alagoas, pé na areia. Fica a cerca de 2 horas tanto do Aeroporto de Recife quanto do de Maceió." },
-        { q: "O resort é all inclusive?", a: "O regime é de meia pensão: estão inclusos o buffet no café da manhã e no jantar. Ao longo do dia há opções à la carte, drinks e petiscos (consumo à parte). Confirme as inclusões da sua tarifa no atendimento." },
-        { q: "Quais são as categorias de acomodação?", a: "Premium Casal, Premium Casal+1, Vista Piscina, Standard Família, Premium Família e a Suíte Excellence Casal (com banheira na varanda) — de casais a famílias." },
+        { q: "Qual é o regime de refeições?", a: "A diária inclui meia pensão (buffet no café da manhã e no jantar). Você também pode escolher pensão completa (com almoço) na hora da reserva. Ao longo do dia há opções à la carte, drinks e petiscos (consumo à parte). Confirme as inclusões da sua tarifa no atendimento." },
+        { q: "Quais são as categorias de acomodação?", a: "Premium Casal, Premium Casal+1, Premium Acessível (PNE), Vista Piscina, Suíte Lateral Mar, Suíte Excellence com piscina na varanda, Frente Mar (casal e casal+solteiro), Suíte Excellence com banheira na varanda e Suíte Excellence Casal+1 — de casais a famílias." },
         { q: "O que tem de lazer no resort?", a: "Piscinas, parque aquático com toboáguas, recreação para todas as idades, spa e bem-estar, além do acesso à Praia de Antunes e às piscinas naturais de Maragogi na região." },
         { q: "Como solicito disponibilidade e preço?", a: "Preencha o formulário ou envie sua solicitação pelo WhatsApp. O atendimento verifica a disponibilidade e o valor para as suas datas." },
       ],
@@ -1093,14 +1097,15 @@ async function main() {
       content: brisaContent,
       formConfig: defaultFormConfig(),
       trackingConfig: defaultTracking(),
-      // Desconto global 45% → promo = "de" × 0,55 (selo 45% OFF). Meia pensão já inclusa: sem upsell de pensão.
-      reservationConfig: { ...defaultReservation(), discountPercent: 45, pensaoCompletaDeltaCents: 0 },
+      // Desconto global 45% → promo = "de" × 0,55 (selo 45% OFF). Base meia pensão; pensão completa = +R$360/noite.
+      reservationConfig: { ...defaultReservation(), discountPercent: 45, pensaoCompletaDeltaCents: 36000 },
     },
   });
 
-  // Quartos do Brisa (6 categorias reais do motor Omnibees c=1377/q=14919) — instala/recria sob flag.
-  // Os "de" (priceOriginalCents) são as diárias REAIS (R$/noite) do Omnibees; a campanha aplica 45% off.
-  const brisaRoomsFlag = await db.setting.findUnique({ where: { key: "brisaRoomsV1" } }).catch(() => null);
+  // Quartos do Brisa (10 categorias reais do motor Omnibees q=14919) — instala/recria sob flag.
+  // Os "de" (priceOriginalCents) são as diárias REAIS (R$/noite) do Omnibees (busca de jan/2027, 2 adultos);
+  // a campanha aplica 45% off. Base meia pensão; na reserva há opção de pensão completa (+R$360/noite).
+  const brisaRoomsFlag = await db.setting.findUnique({ where: { key: "brisaRoomsV2" } }).catch(() => null);
   if (!brisaRoomsFlag) {
     await db.reservationRequest.updateMany({ where: { hotelId: brisa.id }, data: { roomId: null } });
     await db.room.deleteMany({ where: { hotelId: brisa.id } });
@@ -1111,16 +1116,20 @@ async function main() {
     });
     await db.room.createMany({
       data: [
-        B("Premium Casal", 2363.90, "1 cama de casal", 2, 0, 1, "Apartamento Premium para casal, moderno e arejado, com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão (café da manhã e jantar inclusos).", ["Meia pensão", "Casal", "Varanda", "Ar-condicionado split"], 4),
-        B("Premium Casal + 1", 2363.90, "1 casal + 1 solteiro", 2, 1, 2, "Apartamento Premium para casal com uma cama extra de solteiro (até 3 pessoas), com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Até 3 pessoas", "Varanda", "Ar-condicionado split"], 4),
-        B("Vista Piscina", 2686.25, "1 casal + 1 solteiro", 3, 0, 3, "Apartamento com vista para a piscina, cama de casal e uma de solteiro, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Vista piscina", "Até 3 pessoas", "Varanda"], 3),
-        B("Standard Família", 2686.25, "2 camas de casal", 4, 0, 4, "Apartamento família com duas camas de casal, para até 4 pessoas, com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Família", "Até 4 pessoas", "2 camas de casal"], 3),
-        B("Premium Família", 2836.68, "2 camas de casal", 4, 0, 5, "Apartamento Premium família com duas camas de casal, para até 4 pessoas, acabamento superior, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Família", "Até 4 pessoas", "Premium"], 3),
-        B("Suíte Excellence Casal", 3610.31, "cama de casal · banheira na varanda", 2, 0, 6, "A categoria mais exclusiva: suíte Excellence para casal, com banheira na varanda, cama de casal, smart TV, frigobar e acabamento premium. Diária com meia pensão.", ["Meia pensão", "Banheira na varanda", "Suíte Excellence", "Casal"], 2),
+        B("Premium Casal", 4210.33, "1 cama de casal", 2, 0, 1, "Apartamento Premium para casal, moderno e arejado, com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão (café da manhã e jantar); opção de pensão completa na reserva.", ["Meia pensão", "Casal", "Varanda", "Ar-condicionado split"], 4),
+        B("Premium Casal + 1", 4210.33, "1 casal + 1 solteiro", 2, 1, 2, "Apartamento Premium para casal com uma cama extra de solteiro (até 3 pessoas), com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Até 3 pessoas", "Varanda", "Ar-condicionado split"], 4),
+        B("Premium Casal Acessível (PNE)", 4210.33, "1 cama de casal", 2, 0, 3, "Apartamento Premium adaptado para pessoas com deficiência (PNE), com banheiro acessível, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Acessível (PNE)", "Casal", "Varanda"], 2),
+        B("Vista Piscina", 4784.46, "1 casal + 1 solteiro", 3, 0, 4, "Apartamento com vista para a piscina, cama de casal e uma de solteiro, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Vista piscina", "Até 3 pessoas", "Varanda"], 3),
+        B("Suíte Lateral Mar", 5358.60, "1 casal + 1 solteiro", 3, 0, 5, "Suíte com vista lateral para o mar, cama de casal e uma de solteiro, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Vista lateral mar", "Até 3 pessoas", "Varanda"], 3),
+        B("Suíte Excellence Casal (piscina na varanda)", 5549.98, "cama de casal · piscina na varanda", 2, 0, 6, "Suíte Excellence no térreo com piscina privativa na varanda, cama de casal, smart TV, frigobar e acabamento premium. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Piscina na varanda", "Suíte Excellence", "Casal"], 2),
+        B("Frente Mar Casal", 5741.36, "1 cama de casal", 2, 0, 7, "Apartamento frente mar para casal, com vista para o mar de Antunes, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Frente mar", "Casal", "Varanda"], 2),
+        B("Frente Mar (casal + solteiro)", 5741.36, "1 casal + 1 solteiro", 3, 0, 8, "Apartamento frente mar com cama de casal e uma de solteiro (até 3 pessoas), vista para o mar, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Frente mar", "Até 3 pessoas", "Varanda"], 2),
+        B("Suíte Excellence Casal (banheira na varanda)", 6430.32, "cama de casal · banheira na varanda", 2, 0, 9, "Suíte Excellence no 1º andar com banheira na varanda, cama de casal, smart TV, frigobar e acabamento premium. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Banheira na varanda", "Suíte Excellence", "Casal"], 2),
+        B("Suíte Excellence Casal + 1", 6430.32, "1 casal + 1 solteiro · banheira na varanda", 2, 1, 10, "Suíte Excellence com banheira na varanda e cama extra de solteiro (até 3 pessoas), smart TV, frigobar e acabamento premium. Diária com meia pensão; opção de pensão completa.", ["Meia pensão", "Banheira na varanda", "Até 3 pessoas", "Suíte Excellence"], 2),
       ],
     });
-    await db.setting.upsert({ where: { key: "brisaRoomsV1" }, update: {}, create: { key: "brisaRoomsV1", value: true } });
-    console.log("Maragogi Brisa Exclusive instalado (hotel + campanha meia-pensao + 6 acomodações, preços reais, layout brisa).");
+    await db.setting.upsert({ where: { key: "brisaRoomsV2" }, update: {}, create: { key: "brisaRoomsV2", value: true } });
+    console.log("Maragogi Brisa Exclusive instalado (hotel + campanha meia-pensao + 10 acomodações, preços reais, layout brisa).");
   }
 
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
