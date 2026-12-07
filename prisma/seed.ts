@@ -784,8 +784,8 @@ async function main() {
   const GOI = (slug: string) => `https://images.neobookings.com/cms/ocahotels.com/section/photo-gallery-of-grand-oca-maragogi-beach-leisure-resort/pics/photo-gallery-of-grand-oca-maragogi-beach-leisure-resort-${slug}.jpeg`;
   const GO = {
     hero: [GOI("kzl1m7vl3x"), GOI("6nl8qj1lxp"), GOI("6ze3o27exp")], // aérea do resort · praia de Ponta de Mangue · piscinão
-    about: GOI("kzl1m7vl3x"),                 // vista aérea do resort (seção "O resort")
-    destination: "/assets/resorts/grand-oca/destino-collage.jpg", // colagem: aérea do resort + praia de Ponta de Mangue
+    about: "/assets/resorts/grand-oca/resort-familia.png",      // colagem do resort com a família (seção "O resort")
+    destination: "/assets/resorts/grand-oca/destino-casal.png", // colagem casal na praia + resort (seção "O destino")
     offer: GOI("61eny2qwk3"),                 // piscinas ao fim de tarde (banner da oferta)
     finalcta: GOI("m1lk1m7erz"),              // deck/piscina com vista mar
     gallery: [
@@ -813,13 +813,13 @@ async function main() {
   };
   const grandoca = await db.hotel.upsert({
     where: { slug: "resort-grand-oca-maragogi" },
-    update: { name: "Grand Oca Maragogi", shortCode: "GRANDOCA", primaryColor: "#3d4247", secondaryColor: "#f2c06a", city: "Rod. AL-101 Norte, s/n — Ponta de Mangue, Maragogi/AL", logoUrl: "https://media.omnibees.com/BEImages/26145.jpg", email: "reservas.maragogi@grandoca.com", instagram: "https://www.instagram.com/grandocamaragogiresort", facebook: "https://www.facebook.com/grandocamaragogi" },
+    update: { name: "Grand Oca Maragogi", shortCode: "GRANDOCA", primaryColor: "#3d4247", secondaryColor: "#f2c06a", city: "Rod. AL-101 Norte, s/n — Ponta de Mangue, Maragogi/AL", logoUrl: "/assets/resorts/grand-oca/logo-grand-oca.png", email: "reservas.maragogi@grandoca.com", instagram: "https://www.instagram.com/grandocamaragogiresort", facebook: "https://www.facebook.com/grandocamaragogi" },
     create: {
       name: "Grand Oca Maragogi",
       slug: "resort-grand-oca-maragogi",
       shortCode: "GRANDOCA",
       description: "Resort all inclusive pé na praia de Ponta de Mangue, em Maragogi (AL) — o Caribe brasileiro.",
-      logoUrl: "https://media.omnibees.com/BEImages/26145.jpg", // logo oficial do resort
+      logoUrl: "/assets/resorts/grand-oca/logo-grand-oca.png", // logo oficial do resort (PNG enviado)
       primaryColor: "#3d4247", // grafite do logo (GRAND OCA)
       secondaryColor: "#f2c06a", // dourado do logo (MARAGOGI)
       whatsapp: "558221268224", // WhatsApp real de reservas do Grand Oca — troque no painel se quiser outro
