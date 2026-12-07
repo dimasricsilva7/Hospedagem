@@ -124,7 +124,7 @@ export function Hero({
   return (
     <section className="relative flex min-h-[94vh] flex-col overflow-hidden text-white">
       <div className="absolute inset-0">
-        <HeroBg images={data.images ?? []} bgDesktop={data.bgDesktop} bgMobile={data.bgMobile} videoUrl={data.videoUrl} kenburns={variant === "coastal" || variant === "samoa" || variant === "oca"} />
+        <HeroBg images={data.images ?? []} bgDesktop={data.bgDesktop} bgMobile={data.bgMobile} videoUrl={data.videoUrl} kenburns={variant === "coastal" || variant === "samoa" || variant === "oca" || variant === "brisa"} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80" />
       <div className="absolute inset-0 bg-black" style={{ opacity: data.overlay * 0.4 }} />
@@ -146,18 +146,18 @@ export function Hero({
         </a>
       </div>
 
-      {/* Centro (ou canto inferior esquerdo, variante oca): lockup + selos */}
-      <div className={`relative z-10 flex flex-1 flex-col px-5 pb-8 ${variant === "oca" ? "mx-auto w-full max-w-6xl items-start justify-end pb-16 text-left sm:px-8" : "items-center justify-center text-center"}`}>
+      {/* Centro (padrão) · canto inferior esquerdo (oca) · dock de vidro inferior (brisa) */}
+      <div className={`relative z-10 flex flex-1 flex-col px-5 pb-8 ${variant === "oca" || variant === "brisa" ? "mx-auto w-full max-w-6xl items-start justify-end pb-16 text-left sm:px-8" : "items-center justify-center text-center"}`}>
         <Reveal>
-          <div className={`flex flex-col gap-4 ${variant === "oca" ? "max-w-3xl items-start" : "items-center"}`}>
-            {variant === "oca" ? <span className="h-1 w-16 rounded-full" style={{ backgroundColor: accent }} /> : <Sun className="size-8 drop-shadow" style={{ color: accent }} />}
-            <h1 className={`text-balance font-display font-semibold leading-[1.08] drop-shadow-lg sm:leading-[1.05] ${variant === "oca" ? "max-w-[18ch] text-5xl sm:text-6xl lg:text-[5rem]" : "mx-auto max-w-[15ch] text-4xl sm:text-6xl lg:text-7xl"}`}>
+          <div className={`flex flex-col gap-4 ${variant === "brisa" ? "max-w-3xl items-start rounded-3xl bg-black/35 p-7 shadow-2xl ring-1 ring-white/15 backdrop-blur-md sm:p-9" : variant === "oca" ? "max-w-3xl items-start" : "items-center"}`}>
+            {variant === "brisa" ? <Waves className="size-9 drop-shadow" style={{ color: accent }} /> : variant === "oca" ? <span className="h-1 w-16 rounded-full" style={{ backgroundColor: accent }} /> : <Sun className="size-8 drop-shadow" style={{ color: accent }} />}
+            <h1 className={`text-balance font-display font-semibold leading-[1.08] drop-shadow-lg sm:leading-[1.05] ${variant === "oca" ? "max-w-[18ch] text-5xl sm:text-6xl lg:text-[5rem]" : variant === "brisa" ? "max-w-[16ch] text-4xl sm:text-5xl lg:text-6xl" : "mx-auto max-w-[15ch] text-4xl sm:text-6xl lg:text-7xl"}`}>
               {data.title}
             </h1>
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/85 sm:text-sm sm:tracking-[0.4em]">{hotel.name}</p>
 
             {/* selos laterais: data + oferta */}
-            <div className={`mt-2 flex flex-wrap items-center gap-3 ${variant === "oca" ? "justify-start" : "justify-center"}`}>
+            <div className={`mt-2 flex flex-wrap items-center gap-3 ${variant === "oca" || variant === "brisa" ? "justify-start" : "justify-center"}`}>
               {endLabel && (
                 <span className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-bold uppercase tracking-wide backdrop-blur" style={{ borderColor: `${accent}80`, backgroundColor: "rgba(0,0,0,.35)" }}>
                   <CalendarDays className="size-4" style={{ color: accent }} /> Até {endLabel}
@@ -430,16 +430,21 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
   const mid = Math.floor(data.items.length / 2);
   const samoa = variant === "samoa";
   const oca = variant === "oca";
-  const themed = variant === "coastal" || samoa || oca; // usa o accent do tema em vez do verde padrão
-  const line = oca ? (accent || "#f2c06a") : samoa ? (accent || "#b7d05d") : variant === "coastal" ? (accent || "#cfa24e") : "#2ecc71";
-  const glow = oca
+  const brisa = variant === "brisa";
+  const themed = variant === "coastal" || samoa || oca || brisa; // usa o accent do tema em vez do verde padrão
+  const line = brisa ? (accent || "#f2b44a") : oca ? (accent || "#f2c06a") : samoa ? (accent || "#b7d05d") : variant === "coastal" ? (accent || "#cfa24e") : "#2ecc71";
+  const glow = brisa
+    ? "drop-shadow(0 0 12px rgba(242,180,74,.5))"
+    : oca
     ? "drop-shadow(0 0 12px rgba(242,192,106,.5))"
     : samoa
       ? "drop-shadow(0 0 12px rgba(183,208,93,.5))"
       : variant === "coastal"
         ? "drop-shadow(0 0 12px rgba(207,162,78,.5))"
         : "drop-shadow(0 0 12px rgba(46,204,113,.55))";
-  const sectionBg = oca ? "#2b2f33" : samoa ? "#1a1f12" : "#06232b"; // oca: grafite; samoa: olive escuro; coastal: teal escuro
+  const sectionBg = brisa ? "#06323a" : oca ? "#2b2f33" : samoa ? "#1a1f12" : "#06232b"; // brisa: petróleo escuro; oca: grafite; samoa: olive; coastal: teal
+  const shapeStyle = brisa ? {} : { clipPath: HEX }; // brisa usa círculos; demais, hexágono
+  const shapeCls = brisa ? "rounded-full" : "";
   const bigBg = themed ? sectionBg : "#06201d";
   return (
     <section className="bg-black px-5 py-20 text-white" style={themed ? { backgroundColor: sectionBg } : undefined}>
@@ -456,10 +461,10 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
               <Reveal key={i} delay={i * 0.04}>
                 <figure className="flex w-36 flex-col items-center text-center sm:w-40">
                   {/* contorno duplo teal com brilho, sobre preto (estilo do print) */}
-                  <div className={`relative ${size}`} style={{ clipPath: HEX, background: line, filter: glow }}>
-                    <div className="absolute inset-[3px]" style={{ clipPath: HEX, background: "#000" }}>
-                      <div className="absolute inset-[6px]" style={{ clipPath: HEX, background: line }}>
-                        <div className="absolute inset-[2px] flex flex-col items-center justify-center gap-2" style={{ clipPath: HEX, background: big ? bigBg : "#000" }}>
+                  <div className={`relative ${size} ${shapeCls}`} style={{ ...shapeStyle, background: line, filter: glow }}>
+                    <div className={`absolute inset-[3px] ${shapeCls}`} style={{ ...shapeStyle, background: "#000" }}>
+                      <div className={`absolute inset-[6px] ${shapeCls}`} style={{ ...shapeStyle, background: line }}>
+                        <div className={`absolute inset-[2px] flex flex-col items-center justify-center gap-2 ${shapeCls}`} style={{ ...shapeStyle, background: big ? bigBg : "#000" }}>
                           <Icon className={big ? "size-9" : "size-7"} style={{ color: big ? line : "#ffffff" }} strokeWidth={1.6} />
                           <figcaption className="mx-auto max-w-[62%] text-[9.5px] font-bold uppercase leading-[1.12] tracking-wide text-white">{b.title}</figcaption>
                         </div>

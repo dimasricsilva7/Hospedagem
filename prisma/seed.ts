@@ -950,6 +950,179 @@ async function main() {
     console.log("Grand Oca Maragogi instalado/atualizado (hotel + campanha all-inclusive + 9 acomodações, preços reais).");
   }
 
+  // ───────────────────────────── Maragogi Brisa Exclusive Resort ─────────────────────────────
+  // Layout NOVO "brisa" (hero em dock de vidro + benefícios em círculos; paleta petróleo/amarelo do logo).
+  // Imagens REAIS do site oficial (CDN Duda irp.cdn-website.com) e fotos de quarto do motor oficial
+  // Omnibees (c=1377, q=14919). Regime REAL: MEIA PENSÃO (buffet café+jantar). Preços "de" = diárias reais
+  // do Omnibees; a campanha aplica 45% off. Depoimentos reais do TripAdvisor (4,8/5, +3 mil avaliações).
+  const BR = (f: string) => `https://irp.cdn-website.com/b86d4f78/dms3rep/multi/opt/${f}`;
+  const GB = {
+    hero: [BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-86-1920w.png"), BR("IMG_9911-1920w.JPG"), BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-2-9fac2ce5-1920w.jpg")], // piscina+coqueiros · aérea praia · aérea piscinas
+    about: BR("Maragogi-Resort-Fevereiro-2024-KAIO-FRAGOSO-2-1920w.jpg"), // fachada aérea pé na praia (seção "O resort")
+    destination: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-96-1920w.jpg"), // praia de Antunes com coqueiros
+    offer: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-81-1954bc59-1920w.jpg"), // jantar romântico ao pôr do sol
+    finalcta: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-31-1920w.jpg"), // rede/deck com coqueiros
+    gallery: [
+      { url: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-2-9fac2ce5-1920w.jpg"), caption: "Vista aérea das piscinas e do parque aquático" },
+      { url: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-86-1920w.png"), caption: "Piscinas pé na areia rodeadas de coqueiros" },
+      { url: BR("IMG_8967-1920w.jpg"), caption: "Parque aquático com toboáguas para a criançada" },
+      { url: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-81-1954bc59-1920w.jpg"), caption: "Jantar romântico pé na areia ao pôr do sol" },
+      { url: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-96-1920w.jpg"), caption: "A praia de Antunes, em Maragogi" },
+      { url: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-148-1920w.jpg"), caption: "Gastronomia: buffet, à la carte, drinks e petiscos" },
+      { url: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-31-1920w.jpg"), caption: "Redes e deck para relaxar à beira-mar" },
+      { url: BR("Bannser-principal-0656230a-1920w.jpg"), caption: "Restaurante e bares ao entardecer" },
+    ],
+  };
+  // Fotos reais por acomodação (motor Omnibees, RoomTypes 1024x768) — mapeadas pelo nome/categoria.
+  const BRI = (id: string) => `https://media.omnibees.com/Images/14919/RoomTypes/1024x768/${id}.jpg`;
+  const BRIMG: Record<string, string> = {
+    "Premium Casal": BRI("2238884"),
+    "Premium Casal + 1": BRI("2238843"),
+    "Vista Piscina": BRI("1262042"),
+    "Standard Família": BRI("2238882"),
+    "Premium Família": BRI("2238881"),
+    "Suíte Excellence Casal": BRI("880436"),
+  };
+  const brisa = await db.hotel.upsert({
+    where: { slug: "brisa-exclusive-resort-maragogi" },
+    update: { name: "Maragogi Brisa Exclusive Resort", shortCode: "BRISA", primaryColor: "#0e6b78", secondaryColor: "#f2b44a", city: "Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi/AL · CEP 57955-000", logoUrl: BR("Logo+o3-1920w.png"), email: "reservas@brisamaragogi.com.br" },
+    create: {
+      name: "Maragogi Brisa Exclusive Resort",
+      slug: "brisa-exclusive-resort-maragogi",
+      shortCode: "BRISA",
+      description: "Resort pé na areia na Praia de Antunes, em Maragogi (AL), com meia pensão inclusa — o Caribe brasileiro.",
+      logoUrl: BR("Logo+o3-1920w.png"), // logo oficial (CDN do site)
+      primaryColor: "#0e6b78", // azul-petróleo do logo
+      secondaryColor: "#f2b44a", // amarelo do logo
+      whatsapp: "558221234822", // linha de reservas do resort (082 2123-4822) — ajuste no painel se houver outro número de WhatsApp
+      email: "reservas@brisamaragogi.com.br",
+      city: "Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi/AL · CEP 57955-000",
+      isActive: true,
+    },
+  });
+
+  const brisaContent: CampaignContent = {
+    ...defaultContent(),
+    theme: { brand: "#0e6b78", accent: "#f2b44a", variant: "brisa" },
+    allInclusive: false, // regime real = meia pensão (café + jantar); o selo abaixo do hero mostra "Meia pensão"
+    // Estrutura própria: acomodações antes da galeria e depoimentos reais do TripAdvisor após a galeria.
+    order: ["promo", "hero", "benefits", "about", "accommodations", "gallery", "testimonials", "destination", "finalCta", "faq", "form"],
+    promo: { text: "🌊 MARAGOGI BRISA EXCLUSIVE — meia pensão inclusa, pé na Praia de Antunes. 45% OFF por tempo limitado.", cta: "Ver acomodações", ctaHref: "#reservar" },
+    hero: {
+      kicker: "MARAGOGI BRISA EXCLUSIVE · PRAIA DE ANTUNES · ALAGOAS",
+      title: "Pé na areia no Caribe brasileiro",
+      subtitle:
+        "Na Praia de Antunes, em Maragogi, o Maragogi Brisa Exclusive é um resort moderno pé na areia, ideal para famílias. Meia pensão inclusa (buffet no café da manhã e jantar), piscinas, parque aquático e muita recreação — com 45% OFF por tempo limitado.",
+      offer: "Meia Pensão · 45% OFF",
+      images: GB.hero,
+      bgDesktop: GB.hero[0],
+      bgMobile: GB.hero[0],
+      overlay: 0.4,
+      align: "center",
+      height: "full",
+      ctaLabel: "Ver ofertas e reservar",
+    },
+    countdown: { endsAt: "", finishedMessage: "As condições especiais desta campanha foram encerradas." },
+    benefits: {
+      title: "Por que escolher o Maragogi Brisa Exclusive",
+      items: [
+        { icon: "gastronomia bar restaurante", title: "Meia pensão inclusa (café + jantar)" },
+        { icon: "mar praia", title: "Pé na areia · Praia de Antunes" },
+        { icon: "piscina estrutura lazer", title: "Piscinas + parque aquático" },
+        { icon: "criança família recreação", title: "Recreação para todas as idades" },
+        { icon: "spa bem-estar", title: "Spa e bem-estar" },
+        { icon: "premiação avaliação", title: "4,8 no TripAdvisor (+3 mil avaliações)" },
+      ],
+    },
+    about: {
+      title: "Um resort pé na areia, feito para a família",
+      text:
+        "Localizado na Praia de Antunes, o Maragogi Brisa Exclusive é um moderno hotel pé na areia no coração do Caribe brasileiro. Inaugurado em 2022 como o primeiro da linha Exclusive da Rede Brisa (mais de 65 anos de tradição em Alagoas), é ideal para famílias, combinando estrutura completa com o melhor de Maragogi.\n\nCom meia pensão inclusa, você aproveita um completo buffet no café da manhã e no jantar e, ao longo do dia, ainda conta com opções à la carte, drinks e petiscos. Para o lazer, são piscinas, parque aquático com toboáguas, spa e recreação para todas as idades.",
+      images: [GB.about],
+      highlights: ["Meia pensão: buffet no café e no jantar", "Pé na areia, na Praia de Antunes", "Piscinas e parque aquático", "Spa e recreação para todas as idades"],
+    },
+    gallery: { title: "Momentos no Maragogi Brisa Exclusive", autoplay: true, images: GB.gallery },
+    accommodations: { title: "Escolha a sua acomodação", items: [] },
+    testimonials: {
+      title: "O que dizem os hóspedes no TripAdvisor (4,8/5)",
+      items: [
+        { name: "Hóspede no TripAdvisor", text: "Excelente estadia. Hotel super limpo e atendimento de primeiríssima qualidade.", rating: 5, source: "TripAdvisor" },
+        { name: "Hóspede no TripAdvisor", text: "Adoramos tudo em geral: atendimento, comida e limpeza. Todos os funcionários muito educados. Parabéns, vamos voltar!", rating: 5, source: "TripAdvisor" },
+        { name: "Hóspede no TripAdvisor", text: "Resort completo, com várias atividades durante o dia. Equipe muito atenciosa e todos os ambientes muito limpos.", rating: 5, source: "TripAdvisor" },
+        { name: "Hóspede no TripAdvisor", text: "Hotel muito bom e receptividade muito boa. Voltaremos com certeza.", rating: 5, source: "TripAdvisor" },
+      ],
+    },
+    destination: {
+      title: "Maragogi: o Caribe brasileiro, na Praia de Antunes",
+      text:
+        "A Praia de Antunes, em Maragogi (litoral norte de Alagoas), tem águas mornas, cristalinas e calmas e fica a poucos quilômetros das famosas piscinas naturais (galés) de Maragogi.\n\nUm destino tranquilo e paradisíaco entre Recife e Maceió, perfeito para casais e famílias.\n\nEndereço: Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi — Alagoas (CEP 57955-000).",
+      images: [GB.destination],
+      airportDistance: "A cerca de 2h do Aeroporto de Recife e de Maceió",
+      centerDistance: "Pé na areia, na Praia de Antunes",
+    },
+    faq: {
+      title: "Perguntas frequentes",
+      items: [
+        { q: "Onde fica o Maragogi Brisa Exclusive?", a: "Na Rodovia AL-101 Norte, Praia de Antunes, 1840, Maragogi — litoral norte de Alagoas, pé na areia. Fica a cerca de 2 horas tanto do Aeroporto de Recife quanto do de Maceió." },
+        { q: "O resort é all inclusive?", a: "O regime é de meia pensão: estão inclusos o buffet no café da manhã e no jantar. Ao longo do dia há opções à la carte, drinks e petiscos (consumo à parte). Confirme as inclusões da sua tarifa no atendimento." },
+        { q: "Quais são as categorias de acomodação?", a: "Premium Casal, Premium Casal+1, Vista Piscina, Standard Família, Premium Família e a Suíte Excellence Casal (com banheira na varanda) — de casais a famílias." },
+        { q: "O que tem de lazer no resort?", a: "Piscinas, parque aquático com toboáguas, recreação para todas as idades, spa e bem-estar, além do acesso à Praia de Antunes e às piscinas naturais de Maragogi na região." },
+        { q: "Como solicito disponibilidade e preço?", a: "Preencha o formulário ou envie sua solicitação pelo WhatsApp. O atendimento verifica a disponibilidade e o valor para as suas datas." },
+      ],
+    },
+    finalCta: {
+      title: "Viva Maragogi no Brisa Exclusive, pé na areia",
+      subtitle: "Meia pensão inclusa, parque aquático e Praia de Antunes. Garanta suas datas com 45% OFF.",
+      bg: GB.finalcta,
+      ctaLabel: "Quero reservar",
+    },
+    videos: [],
+    offerBg: GB.offer,
+  };
+
+  await db.campaign.upsert({
+    where: { hotelId_slug: { hotelId: brisa.id, slug: "meia-pensao" } },
+    update: { content: brisaContent, status: "PUBLISHED", name: "Meia Pensão 45% OFF" },
+    create: {
+      hotelId: brisa.id,
+      name: "Meia Pensão 45% OFF",
+      slug: "meia-pensao",
+      status: "PUBLISHED",
+      endsAt: new Date(Date.now() + 60 * 86400_000),
+      timezone: "America/Sao_Paulo",
+      content: brisaContent,
+      formConfig: defaultFormConfig(),
+      trackingConfig: defaultTracking(),
+      // Desconto global 45% → promo = "de" × 0,55 (selo 45% OFF). Meia pensão já inclusa: sem upsell de pensão.
+      reservationConfig: { ...defaultReservation(), discountPercent: 45, pensaoCompletaDeltaCents: 0 },
+    },
+  });
+
+  // Quartos do Brisa (6 categorias reais do motor Omnibees c=1377/q=14919) — instala/recria sob flag.
+  // Os "de" (priceOriginalCents) são as diárias REAIS (R$/noite) do Omnibees; a campanha aplica 45% off.
+  const brisaRoomsFlag = await db.setting.findUnique({ where: { key: "brisaRoomsV1" } }).catch(() => null);
+  if (!brisaRoomsFlag) {
+    await db.reservationRequest.updateMany({ where: { hotelId: brisa.id }, data: { roomId: null } });
+    await db.room.deleteMany({ where: { hotelId: brisa.id } });
+    // de = diária real (R$/noite, com centavos); promo = de × 0,55 (a campanha recalcula 45% off na exibição).
+    const B = (nome: string, de: number, beds: string, maxA: number, maxC: number, sort: number, desc: string, amen: string[], badge: number | null) => ({
+      hotelId: brisa.id, name: nome, description: desc, mainImage: BRIMG[nome], images: [BRIMG[nome]], beds, maxAdults: maxA, maxChildren: maxC,
+      priceOriginalCents: Math.round(de * 100), pricePromoCents: Math.round(de * 0.55 * 100), badgeCount: badge, sortOrder: sort, amenities: amen,
+    });
+    await db.room.createMany({
+      data: [
+        B("Premium Casal", 2363.90, "1 cama de casal", 2, 0, 1, "Apartamento Premium para casal, moderno e arejado, com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão (café da manhã e jantar inclusos).", ["Meia pensão", "Casal", "Varanda", "Ar-condicionado split"], 4),
+        B("Premium Casal + 1", 2363.90, "1 casal + 1 solteiro", 2, 1, 2, "Apartamento Premium para casal com uma cama extra de solteiro (até 3 pessoas), com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Até 3 pessoas", "Varanda", "Ar-condicionado split"], 4),
+        B("Vista Piscina", 2686.25, "1 casal + 1 solteiro", 3, 0, 3, "Apartamento com vista para a piscina, cama de casal e uma de solteiro, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Vista piscina", "Até 3 pessoas", "Varanda"], 3),
+        B("Standard Família", 2686.25, "2 camas de casal", 4, 0, 4, "Apartamento família com duas camas de casal, para até 4 pessoas, com ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Família", "Até 4 pessoas", "2 camas de casal"], 3),
+        B("Premium Família", 2836.68, "2 camas de casal", 4, 0, 5, "Apartamento Premium família com duas camas de casal, para até 4 pessoas, acabamento superior, ar-condicionado split, smart TV, frigobar e varanda. Diária com meia pensão.", ["Meia pensão", "Família", "Até 4 pessoas", "Premium"], 3),
+        B("Suíte Excellence Casal", 3610.31, "cama de casal · banheira na varanda", 2, 0, 6, "A categoria mais exclusiva: suíte Excellence para casal, com banheira na varanda, cama de casal, smart TV, frigobar e acabamento premium. Diária com meia pensão.", ["Meia pensão", "Banheira na varanda", "Suíte Excellence", "Casal"], 2),
+      ],
+    });
+    await db.setting.upsert({ where: { key: "brisaRoomsV1" }, update: {}, create: { key: "brisaRoomsV1", value: true } });
+    console.log("Maragogi Brisa Exclusive instalado (hotel + campanha meia-pensao + 6 acomodações, preços reais, layout brisa).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();

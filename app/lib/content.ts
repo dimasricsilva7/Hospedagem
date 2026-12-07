@@ -40,7 +40,7 @@ export type Testimonial = { name: string; text: string; rating?: number; source?
 export type Faq = { q: string; a: string };
 
 export type CampaignContent = {
-  theme: { brand: string; accent: string; variant?: "coastal" | "samoa" | "oca" };
+  theme: { brand: string; accent: string; variant?: "coastal" | "samoa" | "oca" | "brisa" };
   allInclusive?: boolean; // true = resort all inclusive (troca o selo "meia pensão" por "all inclusive" abaixo do hero)
   order: SectionKey[];
   hidden: SectionKey[];
