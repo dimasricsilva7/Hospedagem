@@ -136,8 +136,11 @@ export function Hero({
             // Logo com fundo próprio (navy/negativo) direto sobre a foto do hero — sem badge branco.
             <Image src={hotel.logoUrl} alt={hotel.name} width={220} height={64} className="h-12 w-auto rounded-md object-contain shadow-lg drop-shadow-[0_2px_8px_rgba(0,0,0,.6)] sm:h-16" />
           ) : variant === "oca" ? (
-            // Logo transparente (grafite + fogo) direto na barra, com halo claro para destacar sobre a foto.
-            <Image src={hotel.logoUrl} alt={hotel.name} width={340} height={114} className="h-14 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,255,255,.55)] sm:h-[72px]" />
+            // Logo transparente (grafite + fogo): brilho escuro radial atrás + halo claro — legível sobre qualquer foto.
+            <span className="relative inline-flex items-center">
+              <span aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[170%] w-[135%] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,.62), rgba(0,0,0,.3) 50%, transparent 74%)", filter: "blur(7px)" }} />
+              <Image src={hotel.logoUrl} alt={hotel.name} width={340} height={114} className="relative h-14 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,255,255,.5)] sm:h-[72px]" />
+            </span>
           ) : (
             <Image src={hotel.logoUrl} alt={hotel.name} width={150} height={48} className="h-10 w-auto rounded-lg bg-white/95 object-contain p-1.5 shadow-md sm:h-12" />
           )
