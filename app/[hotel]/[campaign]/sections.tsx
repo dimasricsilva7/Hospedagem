@@ -129,12 +129,15 @@ export function Hero({
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80" />
       <div className="absolute inset-0 bg-black" style={{ opacity: data.overlay * 0.4 }} />
 
-      {/* Barra superior: logo + CADASTRE-SE */}
-      <div className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8">
+      {/* Barra de menu transparente levemente escurecida (deixa ver o hero, mas o logo fica nítido) */}
+      <div className="relative z-10 flex items-center justify-between bg-gradient-to-b from-black/55 via-black/20 to-transparent px-5 py-5 sm:px-8">
         {hotel.logoUrl ? (
           variant === "samoa" || variant === "brisa" ? (
             // Logo com fundo próprio (navy/negativo) direto sobre a foto do hero — sem badge branco.
             <Image src={hotel.logoUrl} alt={hotel.name} width={220} height={64} className="h-12 w-auto rounded-md object-contain shadow-lg drop-shadow-[0_2px_8px_rgba(0,0,0,.6)] sm:h-16" />
+          ) : variant === "oca" ? (
+            // Logo transparente (grafite + fogo) direto na barra, com halo claro para destacar sobre a foto.
+            <Image src={hotel.logoUrl} alt={hotel.name} width={340} height={114} className="h-14 w-auto object-contain drop-shadow-[0_0_10px_rgba(255,255,255,.55)] sm:h-[72px]" />
           ) : (
             <Image src={hotel.logoUrl} alt={hotel.name} width={150} height={48} className="h-10 w-auto rounded-lg bg-white/95 object-contain p-1.5 shadow-md sm:h-12" />
           )
@@ -291,7 +294,7 @@ export function OfferHighlight({
       <Reveal>
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] ring-1 ring-white/25">
-            <Sparkles className="size-4" style={{ color: accent }} /> Oferta relâmpago · 5 dias
+            <Sparkles className="pulse-soft size-4" style={{ color: accent }} /> Oferta relâmpago · 5 dias
           </p>
           <h2 className="mx-auto mt-5 max-w-[18ch] text-balance font-display text-3xl font-bold leading-tight sm:text-5xl">
             Cinco dias que a sua família vai <span style={{ color: accent }}>lembrar pra sempre</span>
@@ -300,7 +303,7 @@ export function OfferHighlight({
             O ano inteiro passa correndo — mas alguns dias ficam para a vida toda. Reserve agora a escapada dos seus sonhos com a melhor tarifa que já oferecemos.
           </p>
 
-          <div className="mx-auto mt-10 grid max-w-3xl gap-6 rounded-3xl bg-white/10 p-7 text-left ring-1 ring-white/20 backdrop-blur sm:grid-cols-[1fr_auto] sm:items-center">
+          <div className="floaty-slow mx-auto mt-10 grid max-w-3xl gap-6 rounded-3xl bg-white/10 p-7 text-left ring-1 ring-white/20 backdrop-blur sm:grid-cols-[1fr_auto] sm:items-center">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
                 Pacote 5 dias · {nights} noites · a partir de
@@ -316,7 +319,7 @@ export function OfferHighlight({
                 )}
               </p>
             </div>
-            <a href={reservarPath} className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-center text-base font-semibold text-black shadow-xl transition hover:-translate-y-0.5 hover:brightness-110" style={{ backgroundColor: accent }}>
+            <a href={reservarPath} className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-center text-base font-semibold text-black shadow-xl ring-2 ring-white/0 transition duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-2xl hover:ring-white/50 hover:brightness-110" style={{ backgroundColor: accent }}>
               Garantir meus 5 dias →
             </a>
           </div>
@@ -459,7 +462,7 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
             const size = big ? "size-40 sm:size-48" : "size-36 sm:size-40";
             return (
               <Reveal key={i} delay={i * 0.04}>
-                <figure className="flex w-36 flex-col items-center text-center sm:w-40">
+                <figure className="floaty flex w-36 flex-col items-center text-center sm:w-40" style={{ animationDelay: `${i * 0.45}s` }}>
                   {/* contorno duplo teal com brilho, sobre preto (estilo do print) */}
                   <div className={`relative ${size} ${shapeCls}`} style={{ ...shapeStyle, background: line, filter: glow }}>
                     <div className={`absolute inset-[3px] ${shapeCls}`} style={{ ...shapeStyle, background: "#000" }}>
