@@ -539,6 +539,19 @@ async function main() {
       { url: M("images/resort/puka-puka-bar.webp"), caption: "Puka Puka, o bar da piscina" },
       { url: M("images/experiencias/piquenique/02.webp"), caption: "Piquenique no gramado frente mar" },
       { url: M("images/fotos/beach-snorkel.webp"), caption: "Snorkeling nas águas calmas e protegidas de Muro Alto" },
+      // Estrutura e resort por fora (fotos reais do site oficial)
+      { url: M("images/fotos/beach-coast.webp"), caption: "Vista aérea da orla e da estrutura do resort em Muro Alto" },
+      { url: M("images/experiencias/apartamentos-piscina/01.webp"), caption: "Apartamentos com piscina privativa a poucos passos do mar" },
+      { url: M("images/experiencias/parque-aquatico/03.webp"), caption: "Parque aquático completo para toda a família" },
+      { url: M("images/resort/tuvalu-salao.webp"), caption: "Restaurante Tuvalu: gastronomia no padrão La Fleur" },
+      { url: M("images/resort/manabay-beach-bar.webp"), caption: "ManaBay Beach Bar, pé na areia" },
+      { url: M("images/resort/kai-lounge.webp"), caption: "Kai Lounge, ambiente de convivência do resort" },
+      { url: M("images/resort/spa-do-charme.webp"), caption: "Spa do Charme: estrutura completa de bem-estar" },
+      { url: M("images/experiencias/quadras/01.webp"), caption: "Quadras esportivas e áreas de lazer" },
+      { url: M("images/resort/puka-puka-dia.webp"), caption: "Puka Puka: o bar da piscina durante o dia" },
+      { url: M("images/experiencias/gazebos/01.webp"), caption: "Gazebos à beira-mar para relaxar" },
+      { url: M("images/experiencias/praia-muro-alto/03.webp"), caption: "A piscina natural de Muro Alto em frente ao resort" },
+      { url: M("images/resort/quadra-parquinho.webp"), caption: "Quadra e parquinho na estrutura de lazer do resort" },
     ],
   };
   // Fotos reais de cada acomodação (site oficial). Main = teaser; galeria = interiores. 3 imagens por quarto.
@@ -673,6 +686,19 @@ async function main() {
       reservationConfig: { ...defaultReservation(), discountPercent: 0, pensaoCompletaDeltaCents: 36000 },
     },
   });
+
+  // Atualiza a galeria "Momentos" do Samoa (mais fotos de estrutura/fachada) na campanha existente. Uma vez (flag).
+  const samoaGalleryFlag = await db.setting.findUnique({ where: { key: "samoaGalleryV2" } }).catch(() => null);
+  if (!samoaGalleryFlag) {
+    const camp = await db.campaign.findFirst({ where: { hotelId: samoa.id, slug: "ofertas-exclusivas" }, select: { id: true, content: true } });
+    if (camp) {
+      const c = (camp.content ?? {}) as Record<string, unknown>;
+      c.gallery = { ...(c.gallery as object ?? {}), images: SA.gallery };
+      await db.campaign.update({ where: { id: camp.id }, data: { content: c as object } });
+    }
+    await db.setting.upsert({ where: { key: "samoaGalleryV2" }, update: {}, create: { key: "samoaGalleryV2", value: true } });
+    console.log("Galeria Momentos do Samoa atualizada (samoaGalleryV2).");
+  }
 
   // Ativa a opção de pensão completa (+R$360/noite) na campanha Samoa existente. Uma vez (flag).
   const samoaPensaoFlag = await db.setting.findUnique({ where: { key: "samoaPensaoCompletaV1" } }).catch(() => null);
