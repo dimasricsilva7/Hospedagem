@@ -529,6 +529,11 @@ async function main() {
       M("images/experiencias/praia-muro-alto/01.webp"), // praia de Muro Alto
     ],
     gallery: [
+      // Vista aérea / de cima e área de piscinas (fotos reais do site oficial)
+      { url: M("images/muro-alto/aereo-01.webp"), caption: "Vista aérea do resort e da área de piscinas em Muro Alto" },
+      { url: M("images/muro-alto/aereo-03.webp"), caption: "O resort visto do mar: estrutura, piscinas e praia" },
+      { url: M("images/experiencias/parque-aquatico/02.webp"), caption: "Área de piscinas com toboáguas para as crianças" },
+      { url: M("images/muro-alto/aereo-02.webp"), caption: "Muro Alto de cima: a piscina natural em frente ao resort" },
       { url: M("images/fotos/muro-alto.webp"), caption: "A maior piscina natural da América Latina, em Muro Alto" },
       { url: M("images/experiencias/parque-aquatico/01.webp"), caption: "Parque aquático com vista para o mar" },
       { url: M("images/experiencias/cafe-frente-mar/01.webp"), caption: "Café da manhã frente mar" },
@@ -688,7 +693,7 @@ async function main() {
   });
 
   // Atualiza a galeria "Momentos" do Samoa (mais fotos de estrutura/fachada) na campanha existente. Uma vez (flag).
-  const samoaGalleryFlag = await db.setting.findUnique({ where: { key: "samoaGalleryV2" } }).catch(() => null);
+  const samoaGalleryFlag = await db.setting.findUnique({ where: { key: "samoaGalleryV3" } }).catch(() => null);
   if (!samoaGalleryFlag) {
     const camp = await db.campaign.findFirst({ where: { hotelId: samoa.id, slug: "ofertas-exclusivas" }, select: { id: true, content: true } });
     if (camp) {
@@ -696,8 +701,8 @@ async function main() {
       c.gallery = { ...(c.gallery as object ?? {}), images: SA.gallery };
       await db.campaign.update({ where: { id: camp.id }, data: { content: c as object } });
     }
-    await db.setting.upsert({ where: { key: "samoaGalleryV2" }, update: {}, create: { key: "samoaGalleryV2", value: true } });
-    console.log("Galeria Momentos do Samoa atualizada (samoaGalleryV2).");
+    await db.setting.upsert({ where: { key: "samoaGalleryV3" }, update: {}, create: { key: "samoaGalleryV3", value: true } });
+    console.log("Galeria Momentos do Samoa atualizada (samoaGalleryV3).");
   }
 
   // Ativa a opção de pensão completa (+R$360/noite) na campanha Samoa existente. Uma vez (flag).
