@@ -53,7 +53,7 @@ async function main() {
   // WhatsApp/e-mail ficam vazios de propósito: configure no painel (não inventar contato do NANNAI).
   const hotel = await db.hotel.upsert({
     where: { slug: "nannai-muroalto" },
-    update: { name: "NANNAI Muro Alto", shortCode: "NANNAI", primaryColor: "#173e38", secondaryColor: "#a58a64", city: "Muro Alto · Ipojuca — Pernambuco", logoUrl: LOGO, whatsapp: "558125100019" },
+    update: {}, // seed só CRIA o hotel; edições no painel (cores, WhatsApp, logo…) PERSISTEM entre deploys
     create: {
       name: "NANNAI Muro Alto",
       slug: "nannai-muroalto",
@@ -164,9 +164,9 @@ async function main() {
 
   await db.campaign.upsert({
     where: { hotelId_slug: { hotelId: hotel.id, slug: "black-friday" } },
-    // Campanha DEMO: mantida pelo seed (conteúdo atualizado a cada deploy). Campanhas reais que
-    // você criar no painel nunca são tocadas pelo seed. Config de reserva fica preservada.
-    update: { content, status: "PUBLISHED", name: "Black Friday" },
+    // seed só CRIA a campanha; conteúdo, contador (endsAt), seções e datas editados no painel PERSISTEM
+    // entre deploys (o seed não reescreve mais). Correções pontuais devem usar bloco com flag (Setting).
+    update: {},
 
     create: {
       hotelId: hotel.id,
@@ -331,7 +331,7 @@ async function main() {
   const SRR = (nome: string) => RIMG[nome]?.[0] ?? W("2333b8d94be049d9b8c4da694001a762");
   const serrambi = await db.hotel.upsert({
     where: { slug: "serrambi-resort" },
-    update: { name: "Serrambi Resort", shortCode: "SERRAMBI", primaryColor: "#0e5fa0", secondaryColor: "#f4b400", city: "Praia de Serrambi, SN, Ipojuca — PE 55590-000", logoUrl: SR.logo, instagram: "https://www.instagram.com/serrambiresort", facebook: "https://www.facebook.com/SerrambiResort" },
+    update: {}, // seed só CRIA o hotel; edições no painel PERSISTEM entre deploys
     create: {
       name: "Serrambi Resort",
       slug: "serrambi-resort",
@@ -431,7 +431,7 @@ async function main() {
 
   await db.campaign.upsert({
     where: { hotelId_slug: { hotelId: serrambi.id, slug: "black-friday" } },
-    update: { content: serrambiContent, status: "PUBLISHED", name: "Black Friday" },
+    update: {}, // seed só CRIA a campanha; edições no painel (conteúdo, contador, datas) PERSISTEM entre deploys
     create: {
       hotelId: serrambi.id,
       name: "Black Friday",
@@ -555,7 +555,7 @@ async function main() {
   };
   const samoa = await db.hotel.upsert({
     where: { slug: "samoabeach-resort" },
-    update: { name: "Samoa Beach Resort", shortCode: "SAMOA", primaryColor: "#333d28", secondaryColor: "#b7d05d", city: "Rua MA 1, Lote 1A, Nossa Senhora do Ó — Ipojuca/PE 55590-000", logoUrl: SA.logo, email: "reservas@samoaresort.com.br", instagram: "https://instagram.com/samoaresort", whatsapp: "558125100052" },
+    update: {}, // seed só CRIA o hotel; edições no painel (cores, WhatsApp, logo…) PERSISTEM entre deploys
     create: {
       name: "Samoa Beach Resort",
       slug: "samoabeach-resort",
@@ -658,7 +658,7 @@ async function main() {
 
   await db.campaign.upsert({
     where: { hotelId_slug: { hotelId: samoa.id, slug: "ofertas-exclusivas" } },
-    update: { content: samoaContent, status: "PUBLISHED", name: "Ofertas Exclusivas" },
+    update: {}, // seed só CRIA a campanha; edições no painel (conteúdo, contador, datas) PERSISTEM entre deploys
     create: {
       hotelId: samoa.id,
       name: "Ofertas Exclusivas",
@@ -813,7 +813,7 @@ async function main() {
   };
   const grandoca = await db.hotel.upsert({
     where: { slug: "resort-grand-oca-maragogi" },
-    update: { name: "Grand Oca Maragogi", shortCode: "GRANDOCA", primaryColor: "#3d4247", secondaryColor: "#f2c06a", city: "Rod. AL-101 Norte, s/n — Ponta de Mangue, Maragogi/AL", logoUrl: "/assets/resorts/grand-oca/logo-grand-oca.png", email: "reservas.maragogi@grandoca.com", instagram: "https://www.instagram.com/grandocamaragogiresort", facebook: "https://www.facebook.com/grandocamaragogi" },
+    update: {}, // seed só CRIA o hotel; edições no painel (cores, WhatsApp, logo…) PERSISTEM entre deploys
     create: {
       name: "Grand Oca Maragogi",
       slug: "resort-grand-oca-maragogi",
@@ -904,7 +904,7 @@ async function main() {
 
   await db.campaign.upsert({
     where: { hotelId_slug: { hotelId: grandoca.id, slug: "all-inclusive" } },
-    update: { content: grandocaContent, status: "PUBLISHED", name: "All Inclusive" },
+    update: {}, // seed só CRIA a campanha; edições no painel (conteúdo, contador, datas) PERSISTEM entre deploys
     create: {
       hotelId: grandoca.id,
       name: "All Inclusive",
@@ -989,7 +989,7 @@ async function main() {
   };
   const brisa = await db.hotel.upsert({
     where: { slug: "brisa-exclusive-resort-maragogi" },
-    update: { name: "Maragogi Brisa Exclusive Resort", shortCode: "BRISA", primaryColor: "#0c2a4a", secondaryColor: "#eaa83a", city: "Rod. AL-101 Norte, Praia de Antunes, 1840 — Maragogi/AL · CEP 57955-000", logoUrl: "/assets/resorts/brisa/logo-brisa.png", email: "reservas@brisamaragogi.com.br" },
+    update: {}, // seed só CRIA o hotel; edições no painel (cores, WhatsApp, logo…) PERSISTEM entre deploys
     create: {
       name: "Maragogi Brisa Exclusive Resort",
       slug: "brisa-exclusive-resort-maragogi",
@@ -1086,7 +1086,7 @@ async function main() {
 
   await db.campaign.upsert({
     where: { hotelId_slug: { hotelId: brisa.id, slug: "meia-pensao" } },
-    update: { content: brisaContent, status: "PUBLISHED", name: "Meia Pensão 45% OFF" },
+    update: {}, // seed só CRIA a campanha; edições no painel (conteúdo, contador, datas) PERSISTEM entre deploys
     create: {
       hotelId: brisa.id,
       name: "Meia Pensão 45% OFF",

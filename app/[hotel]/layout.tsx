@@ -2,6 +2,7 @@ import { db } from "@/app/lib/db";
 import { normalizeReservation } from "@/app/lib/content";
 import { whatsappUrl } from "@/app/lib/reservation";
 import { WhatsAppFloat } from "@/app/components/WhatsAppFloat";
+import { MetaPixel } from "@/app/components/MetaPixel";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function HotelLayout({ children, params }: { children: Reac
   const number = (cfgWa || h?.whatsapp || "").trim();
   return (
     <>
+      <MetaPixel />
       {children}
       {number && <WhatsAppFloat href={whatsappUrl(number, FLOAT_MSG)} />}
     </>

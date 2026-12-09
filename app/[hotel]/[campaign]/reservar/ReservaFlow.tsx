@@ -178,6 +178,8 @@ export function ReservaFlow({
     if (!room || !datesValid) return setError("Revise as datas e a acomodação.");
     setSending(true);
     track("reserva_solicitar");
+    // event_id compartilhado p/ deduplicar o Lead do navegador (fbq) com o server-side (CAPI).
+    const eventId = (globalThis.crypto?.randomUUID?.() ?? `lead-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     try {
       const res = await fetch("/api/reservations", {
         method: "POST",
@@ -199,6 +201,7 @@ export function ReservaFlow({
           rooms: roomsQty,
           pet,
           board,
+          eventId,
           website: honey,
         }),
       });
@@ -208,6 +211,8 @@ export function ReservaFlow({
         return setError(data.error || "Não foi possível registrar a solicitação. Tente novamente.");
       }
       track("reserva_registrada");
+      // Lead (navegador) com o mesmo event_id do CAPI → Meta deduplica os dois.
+      try { window.fbq?.("track", "Lead", { currency: "BRL", value: totals ? totals.totalPromoCents / 100 : undefined, content_name: "reserva_whatsapp" }, { eventID: eventId }); } catch {}
       submittedRef.current = true; // já criada no servidor; impede o beacon de duplicar ao sair p/ o WhatsApp
       setDone({ code: data.code!, whatsappUrl: data.whatsappUrl });
       window.location.href = data.whatsappUrl;

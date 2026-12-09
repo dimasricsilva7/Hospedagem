@@ -119,6 +119,7 @@ export const reservationSchema = z.object({
   rooms: z.coerce.number().int().min(1).max(20).default(1),
   pet: z.coerce.boolean().optional(),
   board: z.enum(["meia", "completa"]).optional(),
+  eventId: z.string().max(100).optional(), // dedupe Lead navegador (fbq) × server-side (CAPI); ausente = sem CAPI
   website: z.string().optional(), // honeypot
 });
 
