@@ -318,7 +318,7 @@ export function OfferHighlight({
               <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-white/80">
                 Equivale a {centsToBRL(perNightCents)} / noite
                 {discount > 0 && (
-                  <span className="rounded-full px-2 py-0.5 text-xs font-bold text-black" style={{ backgroundColor: accent }}>{discount}% OFF</span>
+                  <span className="softpop inline-block rounded-full px-2 py-0.5 text-xs font-bold text-black" style={{ backgroundColor: accent }}>{discount}% OFF</span>
                 )}
               </p>
             </div>
@@ -467,7 +467,7 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
               <Reveal key={i} delay={i * 0.04}>
                 <figure className="floaty flex w-36 flex-col items-center text-center sm:w-40" style={{ animationDelay: `${i * 0.45}s` }}>
                   {/* contorno duplo teal com brilho, sobre preto (estilo do print) */}
-                  <div className={`relative ${size} ${shapeCls}`} style={{ ...shapeStyle, background: line, filter: glow }}>
+                  <div className={`relative ${size} ${shapeCls} ${brisa ? "glow-pulse" : ""}`} style={{ ...shapeStyle, background: line, filter: glow }}>
                     <div className={`absolute inset-[3px] ${shapeCls}`} style={{ ...shapeStyle, background: "#000" }}>
                       <div className={`absolute inset-[6px] ${shapeCls}`} style={{ ...shapeStyle, background: line }}>
                         <div className={`absolute inset-[2px] flex flex-col items-center justify-center gap-2 ${shapeCls}`} style={{ ...shapeStyle, background: big ? bigBg : "#000" }}>

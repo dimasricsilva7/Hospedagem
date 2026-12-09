@@ -958,8 +958,8 @@ async function main() {
   const BR = (f: string) => `https://irp.cdn-website.com/b86d4f78/dms3rep/multi/opt/${f}`;
   const GB = {
     hero: ["/assets/resorts/brisa/hero-resort-praia.jpg", BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-86-1920w.png"), BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-2-9fac2ce5-1920w.jpg")], // resort+praia · piscina+coqueiros · aérea piscinas
-    about: BR("Brisa-Maragogi-Agosto-2024-KAIO-FRAGOSO-89-2ce7925d-1920w.jpg"), // aérea das piscinas/parque aquático (seção "O resort")
-    destination: "/assets/resorts/brisa/destino-praia.jpg", // aérea da praia turquesa de Antunes (seção "O destino")
+    about: "/assets/resorts/brisa/resort-piscina.jpg", // resort + piscina/parque aquático (seção "O resort")
+    destination: "/assets/resorts/brisa/destino-antunes.jpg", // aérea da praia turquesa de Antunes (seção "O destino")
     offer: BR("BRISAS_00184-305f378b-1920w.jpg"), // fachada/deck ao entardecer (banda "Natal & Ano Novo")
     finalcta: BR("Brisa-Maragogi-Abril-2024-KAIO-FRAGOSO-31-1920w.jpg"), // rede/deck com coqueiros
     gallery: [

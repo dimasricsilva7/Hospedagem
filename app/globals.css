@@ -146,6 +146,34 @@ h3 {
   }
 }
 
+/* Brilho dourado pulsante dos emblemas (variante brisa de "Por que escolher"). Desligado por prefers-reduced-motion. */
+.glow-pulse {
+  animation: glow-pulse 3.4s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 7px rgba(242, 180, 74, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 17px rgba(242, 180, 74, 0.72));
+  }
+}
+
+/* Pulso sutil (escala) do selo de desconto na oferta de 5 diárias. */
+.softpop {
+  animation: softpop 2.8s ease-in-out infinite;
+}
+@keyframes softpop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
 /* Movimento sutil do fundo do hero (Ken Burns). Desligado por prefers-reduced-motion acima. */
 .kenburns {
   animation: kenburns 26s ease-out both;
