@@ -157,6 +157,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
               totalOriginalCents={cheapest.priceOriginalCents * OFFER_NIGHTS}
               discount={OFFER_DISCOUNT}
               nights={OFFER_NIGHTS}
+              variant={content.theme.variant}
             />
           ) : null,
         ];

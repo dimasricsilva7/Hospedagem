@@ -275,6 +275,7 @@ export function OfferHighlight({
   totalOriginalCents,
   discount,
   nights,
+  variant,
 }: {
   brand: string;
   accent: string;
@@ -285,13 +286,18 @@ export function OfferHighlight({
   totalOriginalCents: number;
   discount: number;
   nights: number;
+  variant?: string;
 }) {
+  // brisa: overlay escuro NEUTRO (menos azulado) p/ o pôr do sol da foto aparecer; demais: tom da marca.
+  const overlay = variant === "brisa"
+    ? "linear-gradient(135deg, rgba(14,18,24,.82) 0%, rgba(0,0,0,.85) 100%)"
+    : `linear-gradient(135deg, color-mix(in srgb, ${brand} 92%, #000) 0%, rgba(0,0,0,.84) 100%)`;
   return (
     <section className="relative overflow-hidden px-5 py-24 text-white">
       <div className="absolute inset-0">
         <HeroBg images={[]} bgDesktop={image} />
       </div>
-      <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${brand} 92%, #000) 0%, rgba(0,0,0,.84) 100%)` }} />
+      <div className="absolute inset-0" style={{ background: overlay }} />
       <DSun className="spin-slow absolute left-4 top-8 z-10 hidden size-12 opacity-80 sm:block sm:left-14 sm:size-16" />
       <DPalm className="sway absolute bottom-8 right-4 z-10 hidden size-14 opacity-80 sm:block sm:right-16 sm:size-20" />
       <Reveal>
@@ -448,15 +454,15 @@ export function Benefits({ data, accent, variant }: { data: CampaignContent["ben
       : variant === "coastal"
         ? "drop-shadow(0 0 12px rgba(207,162,78,.5))"
         : "drop-shadow(0 0 12px rgba(46,204,113,.55))";
-  const sectionBg = brisa ? "#0a2036" : oca ? "#2b2f33" : samoa ? "#1a1f12" : "#06232b"; // brisa: navy do logo; oca: grafite; samoa: olive; coastal: teal
+  const sectionBg = brisa ? "#ffffff" : oca ? "#2b2f33" : samoa ? "#1a1f12" : "#06232b"; // brisa: fundo branco; oca: grafite; samoa: olive; coastal: teal
   const shapeStyle = brisa ? {} : { clipPath: HEX }; // brisa usa círculos; demais, hexágono
   const shapeCls = brisa ? "rounded-full" : "";
-  const bigBg = themed ? sectionBg : "#06201d";
+  const bigBg = brisa ? "#0a2036" : themed ? sectionBg : "#06201d"; // brisa: centro do emblema maior fica navy (contraste no fundo branco)
   return (
-    <section className="bg-black px-5 py-20 text-white" style={themed ? { backgroundColor: sectionBg } : undefined}>
+    <section className={`px-5 py-20 ${brisa ? "bg-white text-[color:var(--color-ink)]" : "bg-black text-white"}`} style={themed ? { backgroundColor: sectionBg } : undefined}>
       <div className="mx-auto max-w-5xl">
         <Reveal>
-          <SectionTitle kicker="Por que escolher" title={data.title} brand={line} light />
+          <SectionTitle kicker="Por que escolher" title={data.title} brand={brisa ? "#0c2a4a" : line} light={!brisa} />
         </Reveal>
         <div className="flex flex-wrap items-start justify-center gap-x-6 gap-y-9 sm:gap-x-9">
           {data.items.map((b, i) => {
