@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LayoutDashboard, Hotel, Megaphone, Users, CalendarCheck, Settings, LogOut, FileText } from "lucide-react";
+import { LayoutDashboard, Hotel, Megaphone, Users, CalendarCheck, Settings, LogOut, FileText, Activity } from "lucide-react";
 import { getSession } from "@/app/server/auth";
 import { logoutAction } from "./actions";
 
@@ -13,6 +13,7 @@ const nav = [
   { href: "/admin/campanhas", label: "Campanhas", icon: Megaphone },
   { href: "/admin/leads", label: "Leads", icon: Users },
   { href: "/admin/solicitacoes", label: "Solicitações", icon: CalendarCheck },
+  { href: "/admin/tracking", label: "Tracking", icon: Activity },
   { href: "/gerador-pdf", label: "Gerador de PDF", icon: FileText },
   { href: "/admin/configuracoes", label: "Configurações", icon: Settings },
 ];

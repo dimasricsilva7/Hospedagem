@@ -123,6 +123,19 @@ export const reservationSchema = z.object({
   website: z.string().optional(), // honeypot
 });
 
+// Evento de tracking first-party enviado pelo navegador (SiteTracker) para /api/track.
+export const trackSchema = z.object({
+  hotelSlug: z.string().trim().min(1).max(80),
+  type: z.enum(["pageview", "click"]),
+  name: z.string().trim().min(1).max(200),
+  path: z.string().trim().max(300).optional(),
+  referrer: z.string().trim().max(500).optional(),
+  utmSource: z.string().trim().max(120).optional(),
+  utmMedium: z.string().trim().max(120).optional(),
+  utmCampaign: z.string().trim().max(120).optional(),
+  device: z.enum(["mobile", "desktop"]).optional(),
+});
+
 // Formas de pagamento que o admin pode registrar (coletado via WhatsApp).
 export const PAYMENT_METHODS = ["PIX", "Boleto", "Cartão parcelado"] as const;
 export const paymentMethodSchema = z.enum(PAYMENT_METHODS).default("PIX");

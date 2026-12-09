@@ -231,3 +231,22 @@ model MediaAsset {
   @@index([hotelId])
   @@index([campaignId])
 }
+
+// Evento de tracking first-party (pageview / clique). hotelSlug = tag do resort (sempre preenchida).
+// Alimenta o painel Admin › Tracking. Sem dados pessoais — só comportamento anônimo de navegação.
+model TrackEvent {
+  id          String   @id @default(cuid())
+  hotelSlug   String   // tag do resort (ex.: "samoabeach-resort")
+  type        String   // "pageview" | "click"
+  name        String   // caminho acessado (pageview) ou nome do clique (ex.: "whatsapp_float")
+  path        String?  // pathname da página
+  referrer    String?  // de onde o cliente veio (document.referrer)
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  device      String?  // "mobile" | "desktop"
+  createdAt   DateTime @default(now())
+
+  @@index([hotelSlug, createdAt])
+  @@index([hotelSlug, type])
+}

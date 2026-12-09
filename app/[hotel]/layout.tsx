@@ -3,6 +3,7 @@ import { normalizeReservation } from "@/app/lib/content";
 import { whatsappUrl } from "@/app/lib/reservation";
 import { WhatsAppFloat } from "@/app/components/WhatsAppFloat";
 import { MetaPixel } from "@/app/components/MetaPixel";
+import { SiteTracker } from "@/app/components/SiteTracker";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,7 @@ export default async function HotelLayout({ children, params }: { children: Reac
   return (
     <>
       <MetaPixel />
+      <SiteTracker hotel={hotel} />
       {children}
       {number && <WhatsAppFloat href={whatsappUrl(number, FLOAT_MSG)} />}
     </>

@@ -120,6 +120,8 @@ export function ReservaFlow({
   useEffect(() => {
     if (step === 1 && roomId) navRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [roomId, step]);
+  // Meta: início do preenchimento da reserva (checkout iniciado) ao abrir a página.
+  useEffect(() => { try { window.fbq?.("track", "InitiateCheckout"); } catch {} }, []);
 
   const nights = nightsBetween(checkIn, checkOut);
   const guests = adults + children;
@@ -322,11 +324,11 @@ export function ReservaFlow({
               Voltar
             </button>
             {step < STEPS.length - 1 ? (
-              <button type="button" onClick={next} disabled={!canNext} className="rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-40" style={{ backgroundColor: brand }}>
+              <button type="button" data-track={step === 0 ? "reserva_buscar" : "reserva_continuar"} onClick={next} disabled={!canNext} className="rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-40" style={{ backgroundColor: brand }}>
                 {step === 0 ? "Buscar acomodações" : "Continuar"}
               </button>
             ) : (
-              <button type="button" onClick={submit} disabled={sending} className="flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60" style={{ backgroundColor: brand }}>
+              <button type="button" data-track="reserva_enviar" onClick={submit} disabled={sending} className="flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110 disabled:opacity-60" style={{ backgroundColor: brand }}>
                 {sending ? <Loader2 className="size-4 animate-spin" /> : null}
                 {config.buttonLabel}
               </button>
