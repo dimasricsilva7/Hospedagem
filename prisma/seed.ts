@@ -53,7 +53,7 @@ async function main() {
   // WhatsApp/e-mail ficam vazios de propósito: configure no painel (não inventar contato do NANNAI).
   const hotel = await db.hotel.upsert({
     where: { slug: "nannai-muroalto" },
-    update: { name: "NANNAI Muro Alto", shortCode: "NANNAI", primaryColor: "#173e38", secondaryColor: "#a58a64", city: "Muro Alto · Ipojuca — Pernambuco", logoUrl: LOGO },
+    update: { name: "NANNAI Muro Alto", shortCode: "NANNAI", primaryColor: "#173e38", secondaryColor: "#a58a64", city: "Muro Alto · Ipojuca — Pernambuco", logoUrl: LOGO, whatsapp: "558125100019" },
     create: {
       name: "NANNAI Muro Alto",
       slug: "nannai-muroalto",
@@ -62,7 +62,7 @@ async function main() {
       logoUrl: LOGO,
       primaryColor: "#173e38",
       secondaryColor: "#a58a64",
-      whatsapp: "5511999999999", // PLACEHOLDER — trocar pelo número de atendimento no painel
+      whatsapp: "558125100019", // WhatsApp de reservas do Nannai (81 2510-0019)
       email: null,
       city: "Muro Alto · Ipojuca — Pernambuco",
       isActive: true,
@@ -555,7 +555,7 @@ async function main() {
   };
   const samoa = await db.hotel.upsert({
     where: { slug: "samoabeach-resort" },
-    update: { name: "Samoa Beach Resort", shortCode: "SAMOA", primaryColor: "#333d28", secondaryColor: "#b7d05d", city: "Rua MA 1, Lote 1A, Nossa Senhora do Ó — Ipojuca/PE 55590-000", logoUrl: SA.logo, email: "reservas@samoaresort.com.br", instagram: "https://instagram.com/samoaresort" },
+    update: { name: "Samoa Beach Resort", shortCode: "SAMOA", primaryColor: "#333d28", secondaryColor: "#b7d05d", city: "Rua MA 1, Lote 1A, Nossa Senhora do Ó — Ipojuca/PE 55590-000", logoUrl: SA.logo, email: "reservas@samoaresort.com.br", instagram: "https://instagram.com/samoaresort", whatsapp: "558125100052" },
     create: {
       name: "Samoa Beach Resort",
       slug: "samoabeach-resort",
@@ -564,7 +564,7 @@ async function main() {
       logoUrl: SA.logo,
       primaryColor: "#333d28", // olive da marca Samoa (oliva-900)
       secondaryColor: "#b7d05d", // lima da marca Samoa (lima-400)
-      whatsapp: "5581982649638", // nº real de reservas do Samoa — troque no painel se quiser outro
+      whatsapp: "558125100052", // WhatsApp de reservas do Samoa (81 2510-0052)
       email: "reservas@samoaresort.com.br",
       instagram: "https://instagram.com/samoaresort",
       facebook: null,

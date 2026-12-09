@@ -87,6 +87,8 @@ export function ReservaFlow({
   const topRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
+  const submittedRef = useRef(false); // evita salvar de novo via beacon quando o envio normal já criou a solicitação
+  const beaconSentRef = useRef(false);
   const [step, setStep] = useState(0);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
@@ -131,6 +133,25 @@ export function ReservaFlow({
 
   const datesValid = nights >= config.minNights && nights <= config.maxNights;
   const canNext = step === 0 ? datesValid && guests >= 1 && guests <= config.maxGuests : step === 1 ? Boolean(room) : true;
+
+  // Captura de abandono: se o cliente preencheu nome + escolheu quarto e datas mas sai sem enviar,
+  // salva a solicitação no admin mesmo assim (sendBeacon no pagehide — só dispara ao sair da página, não ao trocar de aba).
+  useEffect(() => {
+    const onHide = () => {
+      if (submittedRef.current || beaconSentRef.current) return;
+      if (!room || !datesValid || name.trim().length < 2) return;
+      beaconSentRef.current = true;
+      const body = JSON.stringify({
+        campaignId, roomId: room.id, leadId: lead?.id || "",
+        guestName: name, guestPhone: phone, guestEmail: email,
+        checkIn, checkInTime, checkOut, checkOutTime,
+        adults, children, childrenAges, rooms: roomsQty, pet, board, website: "",
+      });
+      navigator.sendBeacon?.("/api/reservations", new Blob([body], { type: "application/json" }));
+    };
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [room, datesValid, name, phone, email, checkIn, checkInTime, checkOut, checkOutTime, adults, children, childrenAges, roomsQty, pet, board, campaignId, lead]);
 
   function setChildrenCount(n: number) {
     const v = Math.max(0, Math.min(10, n));
@@ -187,6 +208,7 @@ export function ReservaFlow({
         return setError(data.error || "Não foi possível registrar a solicitação. Tente novamente.");
       }
       track("reserva_registrada");
+      submittedRef.current = true; // já criada no servidor; impede o beacon de duplicar ao sair p/ o WhatsApp
       setDone({ code: data.code!, whatsappUrl: data.whatsappUrl });
       window.location.href = data.whatsappUrl;
     } catch {
