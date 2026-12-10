@@ -5,7 +5,11 @@ export type TrackStats = Awaited<ReturnType<typeof listTrackStats>>;
 
 // Agrega os eventos de navegação first-party para o painel. slug=null → todos os resorts.
 export async function listTrackStats(slug: string | null, days: number) {
-  const since = new Date(Date.now() - days * 86400_000);
+  // Janela por dia de calendário no horário de Brasília (UTC-3, sem horário de verão).
+  // days=1 → só hoje (desde a meia-noite); days=N → hoje + (N-1) dias anteriores.
+  const BRT = 3 * 3600_000;
+  const todayStart = Math.floor((Date.now() - BRT) / 86400_000) * 86400_000 + BRT;
+  const since = new Date(todayStart - (days - 1) * 86400_000);
   const where = {
     createdAt: { gte: since },
     ...(slug ? { hotelSlug: slug } : {}),
