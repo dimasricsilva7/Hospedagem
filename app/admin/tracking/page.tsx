@@ -2,15 +2,18 @@ import Link from "next/link";
 import { requireAdmin } from "@/app/server/auth";
 import { db } from "@/app/lib/db";
 import { listTrackStats } from "@/app/server/track";
+import AutoRefresh from "./AutoRefresh";
 
 export const dynamic = "force-dynamic";
 
 const PERIODS = [
   { days: 1, label: "Hoje" },
+  { days: 3, label: "3 dias" },
   { days: 7, label: "7 dias" },
+  { days: 10, label: "10 dias" },
   { days: 30, label: "30 dias" },
-  { days: 90, label: "90 dias" },
 ];
+const VALID_DAYS = PERIODS.map((p) => p.days);
 
 type SP = { resort?: string; days?: string };
 
@@ -46,22 +49,31 @@ function List({ title, rows, empty }: { title: string; rows: { label: string; va
 export default async function TrackingPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireAdmin();
   const sp = await searchParams;
-  const days = [1, 7, 30, 90].includes(Number(sp.days)) ? Number(sp.days) : 7;
+  const days = VALID_DAYS.includes(Number(sp.days)) ? Number(sp.days) : 7;
   const resort = sp.resort || "";
 
   const [hotels, stats] = await Promise.all([
-    db.hotel.findMany({ orderBy: { name: "asc" }, select: { slug: true, name: true } }),
+    db.hotel.findMany({ orderBy: { name: "asc" }, select: { id: true, slug: true, name: true } }),
     listTrackStats(resort || null, days),
   ]);
   const hotelName = new Map(hotels.map((h) => [h.slug, h.name]));
+  const idToSlug = new Map(hotels.map((h) => [h.id, h.slug]));
 
-  // Pageviews/cliques por resort (só faz sentido na visão geral).
-  const perResort = new Map<string, { pv: number; cl: number }>();
+  // Pageviews/cliques/leads por resort (só faz sentido na visão geral).
+  const perResort = new Map<string, { pv: number; cl: number; ld: number }>();
+  const bump = (slug: string) => {
+    const cur = perResort.get(slug) ?? { pv: 0, cl: 0, ld: 0 };
+    perResort.set(slug, cur);
+    return cur;
+  };
   for (const r of stats.byResort) {
-    const cur = perResort.get(r.hotelSlug) ?? { pv: 0, cl: 0 };
+    const cur = bump(r.hotelSlug);
     if (r.type === "pageview") cur.pv += r._count._all;
     else cur.cl += r._count._all;
-    perResort.set(r.hotelSlug, cur);
+  }
+  for (const l of stats.leadsByHotel) {
+    const slug = idToSlug.get(l.hotelId);
+    if (slug) bump(slug).ld += l._count._all;
   }
 
   const link = (next: Partial<SP>) => {
@@ -76,9 +88,10 @@ export default async function TrackingPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-8">
+      <AutoRefresh seconds={10} />
       <div>
         <h1 className="font-display text-2xl font-bold">Tracking</h1>
-        <p className="mt-1 text-sm text-slate-500">Navegação anônima dos visitantes: de onde vieram, o que acessaram e onde clicaram — por resort.</p>
+        <p className="mt-1 text-sm text-slate-500">Navegação anônima dos visitantes: de onde vieram, o que acessaram, onde clicaram e leads — por resort. Atualiza a cada 10s.</p>
       </div>
 
       {/* Filtro por resort (tag) */}
@@ -105,15 +118,19 @@ export default async function TrackingPage({ searchParams }: { searchParams: Pro
           <p className="text-sm text-slate-500">Cliques (CTAs)</p>
           <p className="mt-1 text-3xl font-bold tabular-nums">{stats.clicks}</p>
         </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <p className="text-sm text-slate-500">Leads (reservas)</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums">{stats.leads}</p>
+        </div>
       </div>
 
       {!resort && (
         <List
-          title="Por resort (páginas vistas · cliques)"
+          title="Por resort (páginas vistas · cliques · leads)"
           empty="Sem dados ainda."
           rows={[...perResort.entries()]
             .sort((a, b) => b[1].pv - a[1].pv)
-            .map(([slug, v]) => ({ label: `${hotelName.get(slug) ?? slug} — ${v.cl} cliques`, value: v.pv }))}
+            .map(([slug, v]) => ({ label: `${hotelName.get(slug) ?? slug} — ${v.cl} cliques · ${v.ld} leads`, value: v.pv }))}
         />
       )}
 
