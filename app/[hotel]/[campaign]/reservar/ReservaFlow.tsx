@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Baby, BedDouble, Calendar as CalIcon, Check, ChevronLeft, ChevronRight, Gift, ImageIcon, Loader2, Minus, Plus, ShieldCheck, X } from "lucide-react";
 import { maskPhone } from "@/app/lib/format";
-import { centsToBRL, computeTotals, nightsBetween, offerNightlyCents, OFFER_NIGHTS, OFFER_DISCOUNT } from "@/app/lib/reservation";
+import { centsToBRL, computeTotals, extraGuestFactor, nightsBetween, offerNightlyCents, partyNightlyCents, OFFER_NIGHTS, OFFER_DISCOUNT } from "@/app/lib/reservation";
 
 export type RoomDTO = {
   id: string;
@@ -73,6 +73,7 @@ export function ReservaFlow({
   config,
   lead,
   embedded = false,
+  allInclusive = false,
 }: {
   brand: string;
   hotelName: string;
@@ -82,6 +83,7 @@ export function ReservaFlow({
   config: Config;
   lead: Lead | null;
   embedded?: boolean;
+  allInclusive?: boolean;
 }) {
   const reduce = useReducedMotion();
   const topRef = useRef<HTMLDivElement>(null);
@@ -127,11 +129,13 @@ export function ReservaFlow({
   const guests = adults + children;
   const room = rooms.find((r) => r.id === roomId) || null;
   const hasBoard = rooms.some((r) => r.pensaoCompletaCents); // resort oferece opção meia × pensão completa
+  // Hóspedes extras (além de 2/quarto) somam % sobre a diária — mesma conta do servidor.
+  const xf = extraGuestFactor(adults, childrenAges, roomsQty);
   // Preços pela escolha de regime (pensão completa = meia + acréscimo) e pela oferta de 4 noites (50% sobre o "de").
   const boardDelta = (r: RoomDTO) => (board === "completa" && r.pensaoCompletaCents ? r.pensaoCompletaCents - r.pricePromoCents : 0);
-  const effPromo = (r: RoomDTO) => offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights) + boardDelta(r);
-  const effOriginal = (r: RoomDTO) => r.priceOriginalCents + boardDelta(r);
-  const totals = room && nights > 0 ? computeTotals({ priceOriginalCents: effOriginal(room), pricePromoCents: effPromo(room), nights, rooms: roomsQty }) : null;
+  const effPromo = (r: RoomDTO) => partyNightlyCents(offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights) + boardDelta(r), roomsQty, xf);
+  const effOriginal = (r: RoomDTO) => partyNightlyCents(r.priceOriginalCents + boardDelta(r), roomsQty, xf);
+  const totals = room && nights > 0 ? computeTotals({ priceOriginalCents: effOriginal(room), pricePromoCents: effPromo(room), nights, rooms: 1 }) : null;
 
   const datesValid = nights >= config.minNights && nights <= config.maxNights;
   const canNext = step === 0 ? datesValid && guests >= 1 && guests <= config.maxGuests : step === 1 ? Boolean(room) : true;
@@ -304,7 +308,7 @@ export function ReservaFlow({
                 </>
               )}
               {step === 1 && (
-                <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} roomId={roomId} setRoomId={setRoomId} board={board} setBoard={setBoard} hasBoard={hasBoard} openGallery={(images, index) => setLightbox({ images, index })} />
+                <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} extraFactor={xf} allInclusive={allInclusive} roomId={roomId} setRoomId={setRoomId} board={board} setBoard={setBoard} hasBoard={hasBoard} openGallery={(images, index) => setLightbox({ images, index })} />
               )}
               {step === 2 && (
                 <StepReview brand={brand} name={name} setName={setName} phone={phone} setPhone={(v) => setPhone(maskPhone(v))} email={email} setEmail={setEmail} rules={config.rules} />
@@ -598,6 +602,8 @@ function StepRooms({
   nights,
   roomsQty,
   guests,
+  extraFactor,
+  allInclusive,
   roomId,
   setRoomId,
   board,
@@ -610,6 +616,8 @@ function StepRooms({
   nights: number;
   roomsQty: number;
   guests: number;
+  extraFactor: number;
+  allInclusive: boolean;
   roomId: string;
   setRoomId: (id: string) => void;
   board: "meia" | "completa";
@@ -617,6 +625,8 @@ function StepRooms({
   hasBoard: boolean;
   openGallery: (images: string[], index: number) => void;
 }) {
+  // Rótulo de regime exibido em cada acomodação.
+  const regimeLabel = allInclusive ? "All inclusive" : hasBoard ? (board === "completa" ? "Pensão completa" : "Meia pensão") : "Meia pensão";
   return (
     <section>
       <h2 className="font-display text-2xl font-semibold">Escolha a acomodação</h2>
@@ -652,9 +662,9 @@ function StepRooms({
           const capacity = (r.maxAdults + r.maxChildren) * roomsQty;
           const fits = guests <= capacity;
           const delta = board === "completa" && r.pensaoCompletaCents ? r.pensaoCompletaCents - r.pricePromoCents : 0;
-          const promoC = offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights) + delta;
-          const origC = r.priceOriginalCents + delta;
-          const t = nights > 0 ? computeTotals({ priceOriginalCents: origC, pricePromoCents: promoC, nights, rooms: roomsQty }) : null;
+          const promoC = partyNightlyCents(offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights) + delta, roomsQty, extraFactor);
+          const origC = partyNightlyCents(r.priceOriginalCents + delta, roomsQty, extraFactor);
+          const t = nights > 0 ? computeTotals({ priceOriginalCents: origC, pricePromoCents: promoC, nights, rooms: 1 }) : null;
           const discPct = t?.discountPercent ?? r.discountPercent;
           const selected = roomId === r.id;
           const gallery = [r.mainImage, ...r.images].filter(Boolean) as string[];
@@ -677,7 +687,10 @@ function StepRooms({
                 <div className="p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-display text-xl font-semibold">{r.name}</h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-display text-xl font-semibold">{r.name}</h3>
+                        <span className="rounded-full px-2 py-0.5 text-[11px] font-bold text-white" style={{ backgroundColor: allInclusive ? "#166534" : brand }}>{regimeLabel}</span>
+                      </div>
                       <p className="mt-0.5 text-sm text-[color:var(--color-mute)]">{r.beds ? `${r.beds} · ` : ""}até {r.maxAdults + r.maxChildren} hóspedes/quarto</p>
                     </div>
                     {r.badgeCount && r.badgeCount > 0 ? <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200">Restam apenas {r.badgeCount}</span> : null}
@@ -691,7 +704,8 @@ function StepRooms({
                   <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
                     <div>
                       {origC > promoC && <div className="text-sm text-slate-400 line-through">{centsToBRL(origC)}</div>}
-                      <div className="text-2xl font-bold" style={{ color: brand }}>{centsToBRL(promoC)}<span className="text-sm font-normal text-[color:var(--color-mute)]"> /noite{hasBoard ? (board === "completa" ? " · pensão completa" : " · meia pensão") : ""}</span></div>
+                      <div className="text-2xl font-bold" style={{ color: brand }}>{centsToBRL(promoC)}<span className="text-sm font-normal text-[color:var(--color-mute)]"> /noite · {regimeLabel.toLowerCase()}</span></div>
+                      <div className="mt-0.5 text-xs font-semibold" style={{ color: brand }}>Valor para {guests} {guests === 1 ? "pessoa" : "pessoas"}</div>
                       {t && <div className="mt-0.5 text-sm text-[color:var(--color-mute)]">Total: <strong className="text-[color:var(--color-ink)]">{centsToBRL(t.totalPromoCents)}</strong> · economia {centsToBRL(t.savingsCents)}</div>}
                     </div>
                     <button type="button" onClick={() => fits && setRoomId(r.id)} disabled={!fits} className="rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: selected ? brand : "#0f172a" }}>

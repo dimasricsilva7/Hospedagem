@@ -86,6 +86,29 @@ export function offerNightlyCents(originalCents: number, normalPromoCents: numbe
   return nights === OFFER_NIGHTS ? Math.round((originalCents * (100 - OFFER_DISCOUNT)) / 100) : normalPromoCents;
 }
 
+/**
+ * Acréscimo por hóspede EXTRA no mesmo quarto (além dos 2 pagantes-base por quarto).
+ * % sobre a diária: adulto e 17 anos = 35%; 13–16 anos = 20%; até 12 anos = grátis.
+ * Os 2 primeiros pagantes de CADA quarto são a base; adultos entram na base antes das crianças.
+ * Retorna o FATOR somado dos extras (ex.: 0.55 = +55% sobre a diária de 1 quarto).
+ */
+export function extraGuestFactor(adults: number, childrenAges: number[], rooms = 1): number {
+  const pays: number[] = [];
+  for (let i = 0; i < Math.max(0, adults); i++) pays.push(0.35);
+  for (const age of childrenAges || []) {
+    if (age >= 17) pays.push(0.35);
+    else if (age >= 13) pays.push(0.2);
+    // até 12 anos: grátis (não soma)
+  }
+  const baseSlots = 2 * Math.max(1, rooms);
+  return pays.slice(baseSlots).reduce((s, p) => s + p, 0);
+}
+
+/** Diária da reserva inteira: base × quartos + extras (hóspedes a mais). perRoom já inclui regime/oferta. */
+export function partyNightlyCents(perRoomCents: number, rooms: number, extraFactor: number): number {
+  return perRoomCents * Math.max(1, rooms) + Math.round(perRoomCents * extraFactor);
+}
+
 /** Telefone → só dígitos com DDI. Assume Brasil (55) quando vier sem DDI (10–11 dígitos). */
 export function normalizePhoneIntl(phone: string, defaultDdi = "55"): string {
   const d = (phone || "").replace(/\D/g, "");

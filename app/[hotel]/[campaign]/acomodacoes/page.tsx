@@ -51,7 +51,7 @@ export default async function AcomodacoesPage({ params }: { params: Promise<Para
 
   return (
     <main className="min-h-screen bg-[color:var(--color-sand)] text-[color:var(--color-ink)]" style={{ ["--color-brand" as string]: brand }}>
-      <header className="sticky top-0 z-30 border-b border-[color:var(--color-line)] bg-white/90 backdrop-blur">
+      <header className="sticky top-11 z-30 border-b border-[color:var(--color-line)] bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
           <Link href={`/${hotel}/${campaign}`} className="text-sm text-[color:var(--color-mute)] transition hover:text-[color:var(--color-ink)]">
             ← Voltar

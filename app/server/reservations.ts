@@ -8,8 +8,10 @@ import {
   applyDiscount,
   buildWhatsappMessage,
   computeTotals,
+  extraGuestFactor,
   nightsBetween,
   offerNightlyCents,
+  partyNightlyCents,
   reaisToCents,
   sanitizePrefix,
   whatsappUrl,
@@ -67,11 +69,15 @@ export async function createReservation(input: ReservationInput): Promise<Create
   const board = cfg.pensaoCompletaDeltaCents > 0 ? (input.board === "completa" ? "completa" : "meia") : undefined;
   // Oferta 5 dias / 4 noites: 50% sobre o "de"; fora disso, o promo normal da campanha.
   const normalPromo = applyDiscount(room.priceOriginalCents, room.pricePromoCents, cfg.discountPercent);
+  // Hóspedes extras (além de 2/quarto) somam % sobre a diária; dobra em quartos + extras numa única diária da reserva.
+  const xf = extraGuestFactor(input.adults, input.childrenAges || [], input.rooms);
+  const perRoomPromo = offerNightlyCents(room.priceOriginalCents, normalPromo, nights) + boardDelta;
+  const perRoomOrig = room.priceOriginalCents + boardDelta;
   const totals = computeTotals({
-    priceOriginalCents: room.priceOriginalCents + boardDelta,
-    pricePromoCents: offerNightlyCents(room.priceOriginalCents, normalPromo, nights) + boardDelta,
+    priceOriginalCents: partyNightlyCents(perRoomOrig, input.rooms, xf),
+    pricePromoCents: partyNightlyCents(perRoomPromo, input.rooms, xf),
     nights,
-    rooms: input.rooms,
+    rooms: 1,
   });
 
   const prefix = sanitizePrefix(campaign.hotel.shortCode || campaign.hotel.name);
