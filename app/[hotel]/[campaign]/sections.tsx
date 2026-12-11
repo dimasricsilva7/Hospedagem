@@ -262,6 +262,40 @@ export function UrgencyBand({ brand, accent, reservarPath, reserveFirst, image }
   );
 }
 
+// ── CTA de reserva pelo WhatsApp (logo no início) ─────────────────────────────
+// Gancho forte + botão verde WhatsApp que leva ao número configurado do resort.
+export function WhatsAppCta({ brand, accent, href }: { brand: string; accent: string; href: string }) {
+  return (
+    <section className="relative overflow-hidden px-5 py-12 text-center text-white" style={{ background: `linear-gradient(120deg, color-mix(in srgb, ${brand} 85%, #000), ${brand})` }}>
+      <DHibiscus className="sway absolute right-4 top-4 z-0 size-12 opacity-80 sm:size-16" />
+      <DStar className="pulse-soft absolute left-5 top-1/2 z-0 hidden size-10 opacity-80 sm:block" />
+      <Reveal>
+        <div className="relative z-10 mx-auto max-w-2xl">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] ring-1 ring-white/20">
+            <MessageCircle className="size-4" style={{ color: accent }} /> Reserva pelo WhatsApp
+          </p>
+          <h2 className="font-display text-2xl font-bold leading-tight sm:text-3xl">
+            Garanta suas datas falando <span style={{ color: accent }}>agora pelo WhatsApp</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-white/85">
+            Atendimento rápido e sem compromisso. Tire suas dúvidas e garanta a melhor condição antes que as acomodações se esgotem.
+          </p>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp_cta_topo"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110"
+            style={{ backgroundColor: "#25D366" }}
+          >
+            <MessageCircle className="size-5" /> Reservar pelo WhatsApp
+          </a>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
 // ── Oferta em destaque: pacote 5 dias / 4 noites ──────────────────────────────
 // Preço "a partir de" derivado do quarto mais barato × noites (verídico por resort);
 // o CTA leva à página de reserva, onde o hóspede escolhe as datas reais.

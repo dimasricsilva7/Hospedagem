@@ -6,7 +6,7 @@ import { normalizeContent, normalizeForm, normalizeTracking, normalizeReservatio
 import { Tracking } from "@/app/components/Tracking";
 import { VideoSection } from "@/app/components/VideoSection";
 import { listActiveRooms } from "@/app/server/reservations";
-import { applyDiscount, discountPercent, OFFER_NIGHTS, OFFER_DISCOUNT } from "@/app/lib/reservation";
+import { applyDiscount, discountPercent, OFFER_NIGHTS, OFFER_DISCOUNT, whatsappUrl } from "@/app/lib/reservation";
 import Link from "next/link";
 import { type RoomDTO } from "./reservar/ReservaFlow";
 import * as S from "./sections";
@@ -88,6 +88,10 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
   });
   const canReserve = cfg.enabled && roomDTOs.length > 0;
 
+  // CTA de WhatsApp (logo no início): usa o número da campanha ou do hotel.
+  const waNumber = (cfg.whatsapp || c.hotel.whatsapp || "").trim();
+  const waHref = waNumber ? whatsappUrl(waNumber, `Olá! Quero reservar no ${c.hotel.name}. Pode me ajudar com as datas e os valores?`) : "";
+
   // Oferta em destaque: pacote 5 dias / 4 noites, 50% OFF sobre o valor "de" do quarto mais barato.
   const cheapest = canReserve ? roomDTOs.reduce((m, r) => (r.priceOriginalCents < m.priceOriginalCents ? r : m)) : null;
   const offerPerNight = cheapest ? Math.round((cheapest.priceOriginalCents * (100 - OFFER_DISCOUNT)) / 100) : 0;
@@ -127,6 +131,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
       case "hero":
         return [
           <S.Hero key="hero" data={content.hero} countdown={content.countdown} showCountdown={showCountdown} hotel={hotelInfo} accent={accent} trust={trust} reservarPath={reserveHref} reserveFirst={canReserve} variant={content.theme.variant} />,
+          waHref ? <S.WhatsAppCta key="waCta" brand={brand} accent={accent} href={waHref} /> : null,
           content.theme.variant === "samoa" ? (
             <S.Seals
               key="seals"

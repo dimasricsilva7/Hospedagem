@@ -1163,6 +1163,30 @@ async function main() {
     console.log("Maragogi Brisa Exclusive instalado (hotel + campanha meia-pensao + 10 acomodações, preços reais, layout brisa).");
   }
 
+  // Contato do PROPRIETÁRIO por resort (uma vez, flag). Sobrescreve o WhatsApp no hotel E em TODAS as campanhas
+  // (o funil/float usam cfg.whatsapp || hotel.whatsapp — por isso os dois). Também reverte o logo do Nannai para o
+  // arquivo original. Para reaplicar depois de novas edições erradas no painel, basta trocar a chave da flag.
+  const contatoFlag = await db.setting.findUnique({ where: { key: "contatoProprietarioV2" } }).catch(() => null);
+  if (!contatoFlag) {
+    const waFix: { slug: string; wa: string }[] = [
+      { slug: "nannai-muroalto", wa: "558125100019" },
+      { slug: "resort-grand-oca-maragogi", wa: "558231420543" },
+      { slug: "samoabeach-resort", wa: "558125100052" },
+    ];
+    for (const f of waFix) {
+      const h = await db.hotel.findUnique({ where: { slug: f.slug }, select: { id: true } });
+      if (!h) continue;
+      await db.hotel.update({ where: { id: h.id }, data: { whatsapp: f.wa } });
+      const camps = await db.campaign.findMany({ where: { hotelId: h.id }, select: { id: true, reservationConfig: true } });
+      for (const camp of camps) {
+        await db.campaign.update({ where: { id: camp.id }, data: { reservationConfig: { ...normalizeReservation(camp.reservationConfig), whatsapp: f.wa } } });
+      }
+    }
+    await db.hotel.updateMany({ where: { slug: "nannai-muroalto" }, data: { logoUrl: LOGO } });
+    await db.setting.upsert({ where: { key: "contatoProprietarioV2" }, update: {}, create: { key: "contatoProprietarioV2", value: true } });
+    console.log("WhatsApp do proprietário aplicado (hotel + campanhas) e logo Nannai revertido (contatoProprietarioV2).");
+  }
+
   // Admin inicial a partir das envs (idempotente). Cria se não existir; reseta a senha só com ADMIN_RESET=1.
   // Não commitar senha: ADMIN_EMAIL/ADMIN_INITIAL_PASSWORD ficam nas variáveis de ambiente do Vercel.
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
