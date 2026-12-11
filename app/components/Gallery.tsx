@@ -34,7 +34,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             className={`group relative overflow-hidden rounded-xl ring-1 ring-black/5 ${SPAN[i % SPAN.length]}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={im.url} alt={im.caption || "Foto do resort"} className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
+            <img src={im.url} alt={im.caption || "Foto do resort"} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 transition group-hover:opacity-100" />
             {im.caption && (
               <span className="absolute inset-x-0 bottom-0 p-3 text-left text-sm font-medium text-white sm:p-4">{im.caption}</span>

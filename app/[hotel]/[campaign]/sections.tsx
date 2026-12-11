@@ -690,7 +690,6 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
                         {c.pensaoCompletaCents ? (
                           <p className="mt-1 text-sm font-medium text-[color:var(--color-ink)]">Pensão completa: {centsToBRL(c.pensaoCompletaCents)}<span className="font-normal text-[color:var(--color-mute)]"> / noite</span></p>
                         ) : null}
-                        <p className="mt-1 text-xs text-[color:var(--color-mute)]">Cada hóspede extra: +20% a +35% sobre a diária (crianças até 12 anos grátis).</p>
                       </div>
                     ) : c.promoCents || c.priceText ? (
                       <div className="mt-4">
@@ -700,7 +699,6 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
                             {c.promoCents ? centsToBRL(c.promoCents) : c.priceText} <span className="font-normal text-[color:var(--color-mute)]">/ noite · para até 2 pessoas</span>
                           </span>
                         </p>
-                        <p className="mt-1 text-xs text-[color:var(--color-mute)]">Cada hóspede extra: +20% a +35% sobre a diária (crianças até 12 anos grátis).</p>
                       </div>
                     ) : null}
                   </div>

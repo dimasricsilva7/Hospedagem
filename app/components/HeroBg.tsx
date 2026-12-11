@@ -36,6 +36,9 @@ export function HeroBg({ images, bgDesktop, bgMobile, videoUrl, kenburns }: { im
           src={src}
           alt=""
           aria-hidden
+          decoding="async"
+          loading={idx === 0 ? "eager" : "lazy"}
+          fetchPriority={idx === 0 ? "high" : "low"}
           className={`absolute inset-0 size-full object-cover transition-opacity duration-[1200ms] ${kenburns && !reduce ? "kenburns" : ""}`}
           style={{ opacity: idx === i ? 1 : 0 }}
         />
