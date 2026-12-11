@@ -2,7 +2,6 @@ import { db } from "@/app/lib/db";
 import { normalizeReservation } from "@/app/lib/content";
 import { whatsappUrl } from "@/app/lib/reservation";
 import { WhatsAppFloat } from "@/app/components/WhatsAppFloat";
-import { WhatsAppTopBar } from "@/app/components/WhatsAppTopBar";
 import { MetaPixel } from "@/app/components/MetaPixel";
 import { SiteTracker } from "@/app/components/SiteTracker";
 
@@ -27,7 +26,6 @@ export default async function HotelLayout({ children, params }: { children: Reac
     <>
       <MetaPixel />
       <SiteTracker hotel={hotel} />
-      {number && <WhatsAppTopBar href={whatsappUrl(number, FLOAT_MSG)} />}
       {children}
       {number && <WhatsAppFloat href={whatsappUrl(number, FLOAT_MSG)} />}
     </>

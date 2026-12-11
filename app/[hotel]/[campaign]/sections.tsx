@@ -686,18 +686,22 @@ export function Accommodations({ data, brand, rooms }: { data: CampaignContent["
                           <span className="text-sm text-slate-400 line-through">{centsToBRL(c.originalCents!)}</span>
                           <span className="rounded-full px-2 py-0.5 text-xs font-bold text-white" style={{ backgroundColor: brand }}>{c.discount}% OFF</span>
                         </div>
-                        <span className="text-xs text-[color:var(--color-mute)]">{c.pensaoCompletaCents ? "meia pensão · por noite" : "por noite"}</span>
+                        <span className="text-xs text-[color:var(--color-mute)]">{c.pensaoCompletaCents ? "meia pensão · por noite · para até 2 pessoas" : "por noite · para até 2 pessoas"}</span>
                         {c.pensaoCompletaCents ? (
                           <p className="mt-1 text-sm font-medium text-[color:var(--color-ink)]">Pensão completa: {centsToBRL(c.pensaoCompletaCents)}<span className="font-normal text-[color:var(--color-mute)]"> / noite</span></p>
                         ) : null}
+                        <p className="mt-1 text-xs text-[color:var(--color-mute)]">Cada hóspede extra: +20% a +35% sobre a diária (crianças até 12 anos grátis).</p>
                       </div>
                     ) : c.promoCents || c.priceText ? (
-                      <p className="mt-4 text-xs uppercase tracking-wide text-[color:var(--color-mute)]">
-                        Diária a partir de
-                        <span className="mt-0.5 block text-xl font-bold normal-case tracking-normal" style={{ color: brand }}>
-                          {c.promoCents ? centsToBRL(c.promoCents) : c.priceText} <span className="font-normal text-[color:var(--color-mute)]">/ noite</span>
-                        </span>
-                      </p>
+                      <div className="mt-4">
+                        <p className="text-xs uppercase tracking-wide text-[color:var(--color-mute)]">
+                          Diária a partir de
+                          <span className="mt-0.5 block text-xl font-bold normal-case tracking-normal" style={{ color: brand }}>
+                            {c.promoCents ? centsToBRL(c.promoCents) : c.priceText} <span className="font-normal text-[color:var(--color-mute)]">/ noite · para até 2 pessoas</span>
+                          </span>
+                        </p>
+                        <p className="mt-1 text-xs text-[color:var(--color-mute)]">Cada hóspede extra: +20% a +35% sobre a diária (crianças até 12 anos grátis).</p>
+                      </div>
                     ) : null}
                   </div>
                 </article>
