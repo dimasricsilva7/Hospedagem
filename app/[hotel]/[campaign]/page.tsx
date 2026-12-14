@@ -6,7 +6,7 @@ import { normalizeContent, normalizeForm, normalizeTracking, normalizeReservatio
 import { Tracking } from "@/app/components/Tracking";
 import { VideoSection } from "@/app/components/VideoSection";
 import { listActiveRooms } from "@/app/server/reservations";
-import { applyDiscount, discountPercent, OFFER_NIGHTS, OFFER_DISCOUNT, whatsappUrl } from "@/app/lib/reservation";
+import { applyDiscount, discountPercent, OFFER_NIGHTS, whatsappUrl } from "@/app/lib/reservation";
 import Link from "next/link";
 import { type RoomDTO } from "./reservar/ReservaFlow";
 import * as S from "./sections";
@@ -94,9 +94,14 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
 
   // Oferta em destaque: pacote 5 dias / 4 noites, 50% OFF sobre o valor "de" do quarto mais barato.
   const cheapest = canReserve ? roomDTOs.reduce((m, r) => (r.priceOriginalCents < m.priceOriginalCents ? r : m)) : null;
-  const offerPerNight = cheapest ? Math.round((cheapest.priceOriginalCents * (100 - OFFER_DISCOUNT)) / 100) : 0;
+  const offerDiscount = cfg.offerDiscountPercent;
+  const offerPerNight = cheapest ? Math.round((cheapest.priceOriginalCents * (100 - offerDiscount)) / 100) : 0;
   // Imagem própria por resort (galeria/quarto), diferente da foto do hero.
   const offerImg = content.gallery.images[0]?.url || content.about.images[0] || cheapest?.mainImage || content.destination.images[0] || content.offerBg || content.hero.bgDesktop;
+  // O "% OFF" do hero acompanha o desconto da oferta configurado no admin.
+  const heroData = cheapest
+    ? { ...content.hero, offer: content.hero.offer?.replace(/\d{1,3}\s*%\s*OFF/i, `${offerDiscount}% OFF`) }
+    : content.hero;
 
   const reservarFull = `/${hotel}/${campaign}/reservar`;
   const acomodacoesFull = `/${hotel}/${campaign}/acomodacoes`;
@@ -130,7 +135,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
         return null; // consumida pelo hero
       case "hero":
         return [
-          <S.Hero key="hero" data={content.hero} countdown={content.countdown} showCountdown={showCountdown} hotel={hotelInfo} accent={accent} trust={trust} reservarPath={reserveHref} reserveFirst={canReserve} variant={content.theme.variant} />,
+          <S.Hero key="hero" data={heroData} countdown={content.countdown} showCountdown={showCountdown} hotel={hotelInfo} accent={accent} trust={trust} reservarPath={reserveHref} reserveFirst={canReserve} variant={content.theme.variant} />,
           waHref ? <S.WhatsAppCta key="waCta" brand={brand} accent={accent} href={waHref} /> : null,
           content.theme.variant === "samoa" ? (
             <S.Seals
@@ -160,7 +165,7 @@ export default async function LandingPage({ params, searchParams }: { params: Pr
               perNightCents={offerPerNight}
               totalPromoCents={offerPerNight * OFFER_NIGHTS}
               totalOriginalCents={cheapest.priceOriginalCents * OFFER_NIGHTS}
-              discount={OFFER_DISCOUNT}
+              discount={offerDiscount}
               nights={OFFER_NIGHTS}
               variant={content.theme.variant}
             />

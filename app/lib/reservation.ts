@@ -82,8 +82,8 @@ export const OFFER_NIGHTS = 4;
 export const OFFER_DISCOUNT = 50;
 
 /** Preço promocional/noite aplicando a oferta de 4 noites (50% do valor "de"); fora dela mantém o promo normal. */
-export function offerNightlyCents(originalCents: number, normalPromoCents: number, nights: number): number {
-  return nights === OFFER_NIGHTS ? Math.round((originalCents * (100 - OFFER_DISCOUNT)) / 100) : normalPromoCents;
+export function offerNightlyCents(originalCents: number, normalPromoCents: number, nights: number, offerDiscount = OFFER_DISCOUNT): number {
+  return nights === OFFER_NIGHTS ? Math.round((originalCents * (100 - offerDiscount)) / 100) : normalPromoCents;
 }
 
 /**
@@ -201,7 +201,7 @@ export function buildWhatsappMessage(t: Ticket): string {
   L.push(`Animal de estimação: ${t.pet ? "Sim" : "Não"}`);
   L.push(sep);
   L.push("💰 RESUMO DOS VALORES");
-  if (t.totals.nights === OFFER_NIGHTS) L.push("🎁 Oferta 5 dias / 4 noites — 50% OFF aplicado");
+  if (t.totals.nights === OFFER_NIGHTS) L.push("🎁 Oferta 5 dias / 4 noites aplicada");
   L.push(`Diária original: ${centsToBRL(t.totals.priceOriginalCents)}`);
   L.push(`Diária promocional: ${centsToBRL(t.totals.pricePromoCents)}`);
   L.push(`Diárias: ${t.totals.nights}`);

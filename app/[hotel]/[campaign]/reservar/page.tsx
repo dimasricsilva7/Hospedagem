@@ -112,6 +112,7 @@ export default async function ReservarPage({
             maxGuests: cfg.maxGuests,
             buttonLabel: cfg.buttonLabel,
             rules: cfg.rules,
+            offerDiscountPercent: cfg.offerDiscountPercent,
           }}
           lead={lead ? { id: lead.id, name: lead.name, phone: lead.phone || "", email: lead.email || "" } : null}
           allInclusive={content.allInclusive}

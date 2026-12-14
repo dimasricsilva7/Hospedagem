@@ -46,6 +46,12 @@ export function ReservaConfigForm({ id, values, hotelWhatsapp, saved }: { id: st
       </label>
 
       <label className="block">
+        <span className={label}>Desconto da oferta 5 dias / 4 noites (%)</span>
+        <input name="offerDiscountPercent" type="number" min={0} max={95} defaultValue={v.offerDiscountPercent} className={input} />
+        <span className="mt-1 block text-xs text-slate-500">Ex.: 50. Desconto do pacote de 4 noites (seção “Oferta 5 dias / 4 noites” e selo “% OFF” do topo).</span>
+      </label>
+
+      <label className="block">
         <span className={label}>Texto do botão de reserva</span>
         <input name="buttonLabel" defaultValue={v.buttonLabel} className={input} />
       </label>

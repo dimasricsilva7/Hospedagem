@@ -27,6 +27,7 @@ export async function saveReservationConfig(_prev: ReservaConfigState, formData:
     buttonLabel: formData.get("buttonLabel"),
     rules: formData.get("rules"),
     discountPercent: formData.get("discountPercent"),
+    offerDiscountPercent: formData.get("offerDiscountPercent"),
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
 

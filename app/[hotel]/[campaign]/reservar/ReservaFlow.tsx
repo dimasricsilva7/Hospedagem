@@ -4,7 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Baby, BedDouble, Calendar as CalIcon, Check, ChevronLeft, ChevronRight, Gift, ImageIcon, Loader2, Minus, Plus, ShieldCheck, X } from "lucide-react";
 import { maskPhone } from "@/app/lib/format";
-import { centsToBRL, computeTotals, extraGuestFactor, nightsBetween, offerNightlyCents, partyNightlyCents, OFFER_NIGHTS, OFFER_DISCOUNT } from "@/app/lib/reservation";
+import { centsToBRL, computeTotals, extraGuestFactor, nightsBetween, offerNightlyCents, partyNightlyCents, OFFER_NIGHTS } from "@/app/lib/reservation";
 
 export type RoomDTO = {
   id: string;
@@ -34,6 +34,7 @@ type Config = {
   maxGuests: number;
   buttonLabel: string;
   rules: string;
+  offerDiscountPercent: number;
 };
 
 type Lead = { id: string; name: string; phone: string; email: string };
@@ -133,7 +134,7 @@ export function ReservaFlow({
   const xf = extraGuestFactor(adults, childrenAges, roomsQty);
   // Preços pela escolha de regime (pensão completa = meia + acréscimo) e pela oferta de 4 noites (50% sobre o "de").
   const boardDelta = (r: RoomDTO) => (board === "completa" && r.pensaoCompletaCents ? r.pensaoCompletaCents - r.pricePromoCents : 0);
-  const effPromo = (r: RoomDTO) => partyNightlyCents(offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights) + boardDelta(r), roomsQty, xf);
+  const effPromo = (r: RoomDTO) => partyNightlyCents(offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights, config.offerDiscountPercent) + boardDelta(r), roomsQty, xf);
   const effOriginal = (r: RoomDTO) => partyNightlyCents(r.priceOriginalCents + boardDelta(r), roomsQty, xf);
   const totals = room && nights > 0 ? computeTotals({ priceOriginalCents: effOriginal(room), pricePromoCents: effPromo(room), nights, rooms: 1 }) : null;
 
@@ -308,7 +309,7 @@ export function ReservaFlow({
                 </>
               )}
               {step === 1 && (
-                <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} extraFactor={xf} allInclusive={allInclusive} roomId={roomId} setRoomId={setRoomId} board={board} setBoard={setBoard} hasBoard={hasBoard} openGallery={(images, index) => setLightbox({ images, index })} />
+                <StepRooms brand={brand} rooms={rooms} nights={nights} roomsQty={roomsQty} guests={guests} extraFactor={xf} allInclusive={allInclusive} roomId={roomId} setRoomId={setRoomId} board={board} setBoard={setBoard} hasBoard={hasBoard} offerDiscount={config.offerDiscountPercent} openGallery={(images, index) => setLightbox({ images, index })} />
               )}
               {step === 2 && (
                 <StepReview brand={brand} name={name} setName={setName} phone={phone} setPhone={(v) => setPhone(maskPhone(v))} email={email} setEmail={setEmail} rules={config.rules} />
@@ -609,6 +610,7 @@ function StepRooms({
   board,
   setBoard,
   hasBoard,
+  offerDiscount,
   openGallery,
 }: {
   brand: string;
@@ -623,6 +625,7 @@ function StepRooms({
   board: "meia" | "completa";
   setBoard: (v: "meia" | "completa") => void;
   hasBoard: boolean;
+  offerDiscount: number;
   openGallery: (images: string[], index: number) => void;
 }) {
   // Rótulo de regime exibido em cada acomodação.
@@ -635,7 +638,7 @@ function StepRooms({
         <div className="mt-5 flex items-center gap-3 rounded-2xl border px-5 py-3.5" style={{ borderColor: `${brand}40`, backgroundColor: `${brand}0d` }}>
           <Gift className="size-6 shrink-0" style={{ color: brand }} />
           <p className="text-sm font-semibold text-[color:var(--color-ink)]">
-            Oferta 5 dias / 4 noites ativa — <span style={{ color: brand }}>{OFFER_DISCOUNT}% OFF</span> em todas as acomodações.
+            Oferta 5 dias / 4 noites ativa — <span style={{ color: brand }}>{offerDiscount}% OFF</span> em todas as acomodações.
           </p>
         </div>
       )}
@@ -662,7 +665,7 @@ function StepRooms({
           const capacity = (r.maxAdults + r.maxChildren) * roomsQty;
           const fits = guests <= capacity;
           const delta = board === "completa" && r.pensaoCompletaCents ? r.pensaoCompletaCents - r.pricePromoCents : 0;
-          const promoC = partyNightlyCents(offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights) + delta, roomsQty, extraFactor);
+          const promoC = partyNightlyCents(offerNightlyCents(r.priceOriginalCents, r.pricePromoCents, nights, offerDiscount) + delta, roomsQty, extraFactor);
           const origC = partyNightlyCents(r.priceOriginalCents + delta, roomsQty, extraFactor);
           const t = nights > 0 ? computeTotals({ priceOriginalCents: origC, pricePromoCents: promoC, nights, rooms: 1 }) : null;
           const discPct = t?.discountPercent ?? r.discountPercent;

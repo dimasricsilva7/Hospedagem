@@ -99,6 +99,7 @@ export type ReservationConfig = {
   buttonLabel: string;
   rules: string; // regras/observações da hospedagem
   discountPercent: number; // desconto global (%) aplicado a TODOS os quartos; 0 = usa o promo de cada quarto
+  offerDiscountPercent: number; // desconto (%) da seção "Oferta 5 dias / 4 noites" (pacote); default 50
   pensaoCompletaDeltaCents: number; // acréscimo/noite da pensão completa sobre a meia pensão; 0 = resort não oferece opção
 };
 
@@ -169,6 +170,7 @@ export function defaultReservation(): ReservationConfig {
     buttonLabel: "Solicitar reserva pelo WhatsApp",
     rules: "",
     discountPercent: 36,
+    offerDiscountPercent: 50,
     pensaoCompletaDeltaCents: 0,
   };
 }
@@ -233,6 +235,7 @@ export function normalizeReservation(raw: unknown): ReservationConfig {
     buttonLabel: c.buttonLabel || d.buttonLabel,
     rules: c.rules ?? d.rules,
     discountPercent: Number.isFinite(Number(c.discountPercent)) ? Math.min(95, Math.max(0, Math.round(Number(c.discountPercent)))) : d.discountPercent,
+    offerDiscountPercent: Number.isFinite(Number(c.offerDiscountPercent)) ? Math.min(95, Math.max(0, Math.round(Number(c.offerDiscountPercent)))) : d.offerDiscountPercent,
     pensaoCompletaDeltaCents: Number(c.pensaoCompletaDeltaCents) > 0 ? Math.round(Number(c.pensaoCompletaDeltaCents)) : d.pensaoCompletaDeltaCents,
   };
 }

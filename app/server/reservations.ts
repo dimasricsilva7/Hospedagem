@@ -71,7 +71,7 @@ export async function createReservation(input: ReservationInput): Promise<Create
   const normalPromo = applyDiscount(room.priceOriginalCents, room.pricePromoCents, cfg.discountPercent);
   // Hóspedes extras (além de 2/quarto) somam % sobre a diária; dobra em quartos + extras numa única diária da reserva.
   const xf = extraGuestFactor(input.adults, input.childrenAges || [], input.rooms);
-  const perRoomPromo = offerNightlyCents(room.priceOriginalCents, normalPromo, nights) + boardDelta;
+  const perRoomPromo = offerNightlyCents(room.priceOriginalCents, normalPromo, nights, cfg.offerDiscountPercent) + boardDelta;
   const perRoomOrig = room.priceOriginalCents + boardDelta;
   const totals = computeTotals({
     priceOriginalCents: partyNightlyCents(perRoomOrig, input.rooms, xf),
@@ -269,13 +269,14 @@ export async function createAdminReservation(input: AdminReservationInput): Prom
   if (nights <= 0) return { ok: false, error: "O check-out precisa ser depois do check-in." };
 
   const campaign = await db.campaign.findFirst({ where: { hotelId: hotel.id }, orderBy: { createdAt: "asc" }, select: { id: true, reservationConfig: true } });
-  const discountPercent = campaign ? normalizeReservation(campaign.reservationConfig).discountPercent : 0;
+  const quoteCfg = campaign ? normalizeReservation(campaign.reservationConfig) : null;
+  const discountPercent = quoteCfg?.discountPercent ?? 0;
 
-  // Oferta 5 dias / 4 noites: 50% sobre o "de"; fora disso, o promo normal da campanha.
+  // Oferta 5 dias / 4 noites: desconto configurado sobre o "de"; fora disso, o promo normal da campanha.
   const normalPromo = applyDiscount(room.priceOriginalCents, room.pricePromoCents, discountPercent);
   const totals = computeTotals({
     priceOriginalCents: room.priceOriginalCents,
-    pricePromoCents: offerNightlyCents(room.priceOriginalCents, normalPromo, nights),
+    pricePromoCents: offerNightlyCents(room.priceOriginalCents, normalPromo, nights, quoteCfg?.offerDiscountPercent),
     nights,
     rooms: input.rooms,
   });
