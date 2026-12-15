@@ -19,12 +19,30 @@
 
 [![Apartamento Jardim 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/1.jpg)
 
+[![Apartamento Jardim 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/2.jpg)
+
+[![Apartamento Jardim 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/3.jpg)
+
+[![Apartamento Jardim 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/4.jpg)
+
+[![Apartamento Jardim 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/5.jpg)
+
+[![Apartamento Jardim 6](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/6.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/31/6.jpg)
+
 ### 2. Apartamento Vista Mar
 - **Valor/noite:** R$ 4.400,00  ~~R$ 8.148,15~~ *(estimado)*
 - **Descrição:** 55 m² · até 2 adultos + 2 crianças. Apartamento espaçoso com duas varandas (lateral e frontal) para contemplar o mar de Muro Alto.
 - **Fotos (segure na imagem p/ salvar; ou copie o link):**
 
 [![Apartamento Vista Mar 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/1.jpg)
+
+[![Apartamento Vista Mar 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/2.jpg)
+
+[![Apartamento Vista Mar 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/3.jpg)
+
+[![Apartamento Vista Mar 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/4.jpg)
+
+[![Apartamento Vista Mar 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/32/5.jpg)
 
 ### 3. Bangalô Jardim
 - **Valor/noite:** R$ 7.735,50  ~~R$ 14.325,00~~
@@ -33,12 +51,28 @@
 
 [![Bangalô Jardim 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/1.jpg)
 
+[![Bangalô Jardim 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/2.jpg)
+
+[![Bangalô Jardim 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/3.jpg)
+
+[![Bangalô Jardim 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/4.jpg)
+
+[![Bangalô Jardim 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/33/5.jpg)
+
 ### 4. Bangalô Piscina
 - **Valor/noite:** R$ 5.245,50  ~~R$ 9.713,89~~
 - **Descrição:** 64 m² · até 3 adultos (ou 2 + 1 criança). Bangalô entre jardins e espelhos d'água ligados à piscina principal; varanda ampla e sala de estar.
 - **Fotos (segure na imagem p/ salvar; ou copie o link):**
 
 [![Bangalô Piscina 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/1.jpg)
+
+[![Bangalô Piscina 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/2.jpg)
+
+[![Bangalô Piscina 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/3.jpg)
+
+[![Bangalô Piscina 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/4.jpg)
+
+[![Bangalô Piscina 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/35/5.jpg)
 
 ### 5. Bangalô Vista Mar
 - **Valor/noite:** R$ 6.520,00  ~~R$ 12.074,07~~
@@ -47,12 +81,40 @@
 
 [![Bangalô Vista Mar 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/1.jpg)
 
+[![Bangalô Vista Mar 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/2.jpg)
+
+[![Bangalô Vista Mar 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/3.jpg)
+
+[![Bangalô Vista Mar 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/4.jpg)
+
+[![Bangalô Vista Mar 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/5.jpg)
+
+[![Bangalô Vista Mar 6](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/6.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/6.jpg)
+
+[![Bangalô Vista Mar 7](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/7.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/34/7.jpg)
+
 ### 6. Bangalô Beira Mar
 - **Valor/noite:** R$ 7.175,00  ~~R$ 13.287,04~~
 - **Descrição:** 64 m² · até 2 adultos. Vista desimpedida para a praia, varanda ampla, gazebo, piscina privativa e serviço de mordomia. Meia pensão.
 - **Fotos (segure na imagem p/ salvar; ou copie o link):**
 
 [![Bangalô Beira Mar 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/1.jpg)
+
+[![Bangalô Beira Mar 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/2.jpg)
+
+[![Bangalô Beira Mar 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/3.jpg)
+
+[![Bangalô Beira Mar 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/4.jpg)
+
+[![Bangalô Beira Mar 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/5.jpg)
+
+[![Bangalô Beira Mar 6](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/6.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/6.jpg)
+
+[![Bangalô Beira Mar 7](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/7.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/7.jpg)
+
+[![Bangalô Beira Mar 8](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/8.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/8.jpg)
+
+[![Bangalô Beira Mar 9](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/9.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/36/9.jpg)
 
 ### 7. Suíte Villa
 - **Valor/noite:** R$ 6.411,00  ~~R$ 11.872,22~~
@@ -61,12 +123,34 @@
 
 [![Suíte Villa 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/1.jpg)
 
+[![Suíte Villa 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/2.jpg)
+
+[![Suíte Villa 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/3.jpg)
+
+[![Suíte Villa 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/4.jpg)
+
+[![Suíte Villa 5](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/5.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/5.jpg)
+
+[![Suíte Villa 6](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/6.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/6.jpg)
+
+[![Suíte Villa 7](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/7.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/7.jpg)
+
+[![Suíte Villa 8](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/8.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/8.jpg)
+
+[![Suíte Villa 9](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/9.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/38/9.jpg)
+
 ### 8. Bangalô Master
 - **Valor/noite:** R$ 11.000,00  ~~R$ 20.370,37~~ *(estimado)*
 - **Descrição:** 130 m² duplex · até 3 adultos + 3 crianças. Frente ao mar, piscina interna com hidromassagem, banheira e chuveiro externos, mordomia. Apenas 2 unidades. Meia pensão.
 - **Fotos (segure na imagem p/ salvar; ou copie o link):**
 
 [![Bangalô Master 1](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/1.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/1.jpg)
+
+[![Bangalô Master 2](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/2.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/2.jpg)
+
+[![Bangalô Master 3](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/3.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/3.jpg)
+
+[![Bangalô Master 4](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/4.jpg)](https://letsimage.s3.amazonaws.com/letsbook/237/quartos/37/4.jpg)
 
 ---
 
