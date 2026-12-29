@@ -46,6 +46,7 @@ export type VoucherData = {
   guestCpf?: string | null;
   guestPhone?: string | null;
   guestEmail?: string | null;
+  guestsList?: string | null; // nomes dos demais hóspedes (acompanhantes), um por linha
   adults: number;
   children: number;
   checkIn: string;
@@ -160,7 +161,7 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr, theme = DEFAULT_THEME
   } as React.CSSProperties;
 
   return (
-    <article style={{ ...vars, backgroundColor: theme.paper }} className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm print:max-w-full print:rounded-none print:border-0 print:text-[11px] print:shadow-none">
+    <article style={{ ...vars, backgroundColor: theme.paper, printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }} className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm print:max-w-full print:rounded-none print:border-0 print:text-[11px] print:shadow-none">
       {/* Cabeçalho */}
       <header className="relative overflow-hidden px-6 py-5 sm:px-8" style={headerBackground(theme)}>
         {theme.shapes && (
@@ -237,6 +238,12 @@ export function VoucherDoc({ r, confirmed, consultUrl, qr, theme = DEFAULT_THEME
               <Field label="E-mail" value={r.guestEmail} />
               <Field label="Telefone" value={r.guestPhone} />
             </div>
+            {r.guestsList?.trim() ? (
+              <div className="mt-4">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Demais hóspedes</p>
+                <p className="mt-0.5 whitespace-pre-line text-sm font-medium text-slate-800">{r.guestsList.trim()}</p>
+              </div>
+            ) : null}
           </section>
 
           <section className="rounded-xl border border-slate-200 bg-white p-4">

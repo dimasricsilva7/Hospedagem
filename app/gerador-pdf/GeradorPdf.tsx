@@ -43,8 +43,11 @@ export function GeradorPdf({ prefill }: { prefill: Prefill }) {
   const [tab, setTab] = useState<"dados" | "template">("dados");
   const [qr, setQr] = useState("");
 
-  // Documento
-  const [code, setCode] = useState(randomCode());
+  // Documento — código gerado só no cliente (evita divergência de hidratação SSR × cliente).
+  const [code, setCode] = useState("");
+  // Código aleatório só no cliente (Math.random difere entre SSR e cliente → hidratação).
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { setCode((c) => c || randomCode()); }, []);
   const [confirmed, setConfirmed] = useState(true);
   const [consultUrl, setConsultUrl] = useState("");
 
@@ -63,6 +66,7 @@ export function GeradorPdf({ prefill }: { prefill: Prefill }) {
   const [guestCpf, setGuestCpf] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
+  const [guestsList, setGuestsList] = useState("");
 
   // Pagamento
   const [paymentMethod, setPaymentMethod] = useState<string>("PIX");
@@ -109,7 +113,7 @@ export function GeradorPdf({ prefill }: { prefill: Prefill }) {
     code: code || "—",
     hotelName, hotelCity, hotelLogoUrl, hotelWhatsapp: hotelPhone,
     hotelCnpj, hotelEmail, hotelPhone, hotelAddress, hotelLocation,
-    guestName, guestCpf, guestEmail, guestPhone,
+    guestName, guestCpf, guestEmail, guestPhone, guestsList,
     adults: Number(adults) || 0, children: Number(children) || 0,
     checkIn, checkInTime, checkOut, checkOutTime,
     rooms: Number(rooms) || 1, nights,
@@ -146,7 +150,13 @@ export function GeradorPdf({ prefill }: { prefill: Prefill }) {
             <>
               <Card title="Documento">
                 <Txt label="Nº da reserva" value={code} onChange={setCode} placeholder="NANNAI-123456" />
-                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} /> Reserva confirmada (mostra selo de autenticidade)</label>
+                <label className="block">
+                  <span className={lbl}>Tipo de documento</span>
+                  <select value={confirmed ? "confirmada" : "pre"} onChange={(e) => setConfirmed(e.target.value === "confirmada")} className={inp}>
+                    <option value="confirmada">Reserva confirmada (cliente já pagou)</option>
+                    <option value="pre">Pré-reserva (reservou a data, pagamento pendente)</option>
+                  </select>
+                </label>
                 <Txt label="URL de verificação (QR)" value={consultUrl} onChange={setConsultUrl} placeholder="https://www.facasuareserva.online/comprovante/..." />
               </Card>
 
@@ -172,6 +182,7 @@ export function GeradorPdf({ prefill }: { prefill: Prefill }) {
                   <Txt label="Telefone" value={guestPhone} onChange={setGuestPhone} />
                 </div>
                 <Txt label="E-mail" value={guestEmail} onChange={setGuestEmail} />
+                <label className="block"><span className={lbl}>Outros hóspedes (um nome por linha)</span><textarea value={guestsList} onChange={(e) => setGuestsList(e.target.value)} rows={3} className={inp} placeholder={"Ex.:\nMaria Souza\nPedro Souza"} /></label>
               </Card>
 
               <Card title="Pagamento">
@@ -259,7 +270,7 @@ export function GeradorPdf({ prefill }: { prefill: Prefill }) {
 
         {/* Preview + impressão */}
         <div className="print:m-0">
-          <style>{`@media print { .no-print { display:none !important; } @page { margin: 12mm; } body { background:#fff; } }`}</style>
+          <style>{`@media print { .no-print { display:none !important; } @page { margin: 12mm; } body { background:#fff; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }`}</style>
           <VoucherDoc r={data} confirmed={confirmed} consultUrl={consultUrl} qr={qr} theme={theme} />
         </div>
       </div>
